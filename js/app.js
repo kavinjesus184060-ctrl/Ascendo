@@ -1,0 +1,320 @@
+/* ASCENDO — shop logic: catalogue, cart, checkout (UPI + WhatsApp). No server needed. */
+(function () {
+  "use strict";
+  const C = window.ASCENDO_CONFIG;
+  const P = window.ASCENDO_POSTERS;
+  const byId = Object.fromEntries(P.map(p => [p.id, p]));
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const rs = n => "₹" + n.toLocaleString("en-IN");
+  const img = (id, size) => `assets/posters/${id}${size === "sm" ? "-sm" : ""}.webp`;
+  const catLabel = c => (c === "money" ? "MONEY" : "MOTIVATION");
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const isPlaceholder = () => /X/.test(C.whatsappNumber) || /yourname/.test(C.upiId);
+
+  /* ---------- storage (safe) ---------- */
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+
+  /* ---------- static bits ---------- */
+  $("#year").textContent = new Date().getFullYear();
+  $("#statCount").textContent = P.length;
+  $$("[data-count]").forEach(el => { el.textContent = P.filter(p => p.cat === el.dataset.count).length; });
+  const hasBundle = C.bundleQty > 1 && C.bundlePrice > 0;
+  $$(".js-price").forEach(el => (el.textContent = rs(C.price)));
+  $$(".js-delivery").forEach(el => (el.textContent = rs(C.delivery)));
+  $$(".js-bundle").forEach(el => (el.textContent = rs(C.bundlePrice)));
+  $$(".js-bundle-qty").forEach(el => (el.textContent = C.bundleQty));
+  $$(".js-free-qty").forEach(el => (el.textContent = C.freeDeliveryQty));
+  const waBase = `https://wa.me/${C.whatsappNumber}`;
+  const igUrl = `https://instagram.com/${C.instagram}`;
+  $("#faqWhatsapp").href = waBase + "?text=" + encodeURIComponent("Hi ASCENDO! I have a question about your posters.");
+  $$("[data-whatsapp]").forEach(a => { a.href = waBase; a.target = "_blank"; a.rel = "noopener"; });
+  $$("[data-instagram]").forEach(a => (a.href = igUrl));
+  $("#customWa").href = waBase + "?text=" + encodeURIComponent("Hi ASCENDO! I'd like a custom A4 poster.\n\nI'll send my photo / design here.\nNumber of copies: \nDelivery area (Chennai): ");
+  $("#igLink").href = igUrl;
+  $("#igLink").textContent = "Follow @" + C.instagram;
+
+  /* hero fan */
+  const fanIds = ["think-like-an-owner-chessboard", "dont-follow-the-crowd", "broken-not-finished-golden-resolve"];
+  $("#heroFan").innerHTML = fanIds.map((id, i) => `<img src="${img(id)}" alt="" ${i === 1 ? 'fetchpriority="high"' : ""}>`).join("");
+
+  /* featured drop */
+  $("#dropGrid").innerHTML = P.filter(p => p.featured).map(p => `
+    <article class="feature" data-open="${p.id}" tabindex="0" aria-label="${esc(p.title)}">
+      <span class="badge">NEW</span>
+      <div class="feature__img"><img src="${img(p.id)}" alt="${esc(p.title)} poster" loading="lazy"></div>
+      <div class="feature__body">
+        <p class="eyebrow">${catLabel(p.cat)}</p>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.line)}</p>
+        <div class="feature__row"><span class="price">${rs(C.price)}</span><button class="btn btn--gold" data-add="${p.id}">Add to cart</button></div>
+      </div>
+    </article>`).join("");
+
+  /* ---------- catalogue grid ---------- */
+  let filter = "all", query = "";
+  function renderGrid() {
+    const q = query.trim().toLowerCase();
+    const list = P.filter(p => (filter === "all" || p.cat === filter) && (!q || (p.title + " " + p.line + " " + p.cat).toLowerCase().includes(q)));
+    $("#grid").innerHTML = list.map(p => `
+      <article class="card">
+        <div class="card__img" data-open="${p.id}">
+          <img src="${img(p.id, "sm")}" alt="${esc(p.title)} poster" loading="lazy" width="360" height="504">
+          <span class="card__cat">${catLabel(p.cat)}</span>
+          <button class="card__quick" data-add="${p.id}" aria-label="Add ${esc(p.title)} to cart">QUICK ADD <span aria-hidden="true">+</span></button>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title" data-open="${p.id}">${esc(p.title)}</h3>
+          <p class="card__line">${esc(p.line)}</p>
+          <div class="card__foot"><span class="price">${rs(C.price)}</span><span class="card__size">A4</span></div>
+        </div>
+      </article>`).join("");
+    $("#empty").hidden = list.length > 0;
+    $("#shopCount").textContent = `(${list.length})`;
+  }
+  function setFilter(f) {
+    filter = f;
+    $$(".tab").forEach(t => { const on = t.dataset.filter === f; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", on); });
+    renderGrid();
+  }
+  $$(".tab").forEach(t => t.addEventListener("click", () => setFilter(t.dataset.filter)));
+  $$("[data-filter-link]").forEach(a => a.addEventListener("click", () => { setFilter(a.dataset.filterLink); closeMenu(); }));
+  $("#searchInput").addEventListener("input", e => { query = e.target.value; renderGrid(); });
+  $("#searchBtn").addEventListener("click", () => { $("#shop").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("#searchInput").focus({ preventScroll: true }), 450); });
+  renderGrid();
+
+  /* ---------- mobile menu ---------- */
+  const nav = $("#nav"), menuBtn = $("#menuBtn");
+  function closeMenu() { nav.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); }
+  menuBtn.addEventListener("click", () => { const open = nav.classList.toggle("is-open"); menuBtn.setAttribute("aria-expanded", open); });
+  nav.addEventListener("click", e => { if (e.target.closest("a")) closeMenu(); });
+
+  /* ---------- cart ---------- */
+  let cart = store.get("ascendo-cart", {});
+  Object.keys(cart).forEach(id => { if (!byId[id]) delete cart[id]; });
+
+  function totals() {
+    const units = Object.values(cart).reduce((a, b) => a + b, 0);
+    const bundles = hasBundle ? Math.floor(units / C.bundleQty) : 0;
+    const rest = hasBundle ? units % C.bundleQty : units;
+    const subtotal = bundles * C.bundlePrice + rest * C.price;
+    const mrp = units * C.price;
+    const delivery = units === 0 ? 0 : units >= C.freeDeliveryQty ? 0 : C.delivery;
+    return { units, bundles, rest, subtotal, mrp, save: mrp - subtotal, delivery, total: subtotal + delivery };
+  }
+  function save() { store.set("ascendo-cart", cart); }
+  function add(id, n = 1) {
+    cart[id] = (cart[id] || 0) + n; save(); renderCart();
+    toast(`Added “${byId[id].title}”`, true);
+  }
+  function setQty(id, n) { if (n <= 0) delete cart[id]; else cart[id] = Math.min(n, 20); save(); renderCart(); }
+
+  function renderCart() {
+    const t = totals();
+    const count = $("#cartCount");
+    count.hidden = t.units === 0; count.textContent = t.units;
+    const ids = Object.keys(cart);
+    $("#cartList").innerHTML = ids.map(id => {
+      const p = byId[id], q = cart[id];
+      return `<li class="citem">
+        <img src="${img(id, "sm")}" alt="">
+        <div>
+          <p class="citem__title">${esc(p.title)}</p>
+          <p class="citem__meta">A4 · ${catLabel(p.cat).toLowerCase()}</p>
+          <div class="qty"><button type="button" data-dec="${id}" aria-label="Less">−</button><span>${q}</span><button type="button" data-inc="${id}" aria-label="More">+</button></div>
+        </div>
+        <div class="citem__right"><span class="citem__price">${rs(q * C.price)}</span><button type="button" class="citem__remove" data-rm="${id}">Remove</button></div>
+      </li>`;
+    }).join("");
+    $("#cartEmpty").hidden = ids.length > 0;
+
+    // nudge toward bundle / free delivery
+    let nudge = "";
+    if (t.units > 0) {
+      const need = hasBundle ? (C.bundleQty - (t.units % C.bundleQty)) % C.bundleQty : 0;
+      if (need > 0 && t.units < C.bundleQty) nudge = `Add <strong>${need} more</strong> poster${need > 1 ? "s" : ""} to unlock <strong>any ${C.bundleQty} for ${rs(C.bundlePrice)} + free delivery</strong>.`;
+      else if (need > 0) nudge = `Add <strong>${need} more</strong> poster${need > 1 ? "s" : ""} to get another <strong>${C.bundleQty} for ${rs(C.bundlePrice)}</strong>.`;
+      else if (t.delivery > 0) { const more = C.freeDeliveryQty - t.units; nudge = `Add <strong>${more} more poster${more > 1 ? "s" : ""}</strong> to get <strong>free delivery</strong>.`; }
+      else nudge = hasBundle ? `🎉 Bundle price and <strong>free delivery</strong> unlocked.` : `🎉 You have unlocked <strong>free delivery</strong>.`;
+    }
+    $("#nudge").innerHTML = nudge;
+
+    $("#totals").innerHTML = t.units === 0 ? "" : `
+      <dt>Posters (${t.units})</dt><dd>${rs(t.mrp)}</dd>
+      ${t.save > 0 ? `<dt>Bundle offer</dt><dd class="save">−${rs(t.save)}</dd>` : ""}
+      <dt>Chennai delivery</dt><dd>${t.delivery ? rs(t.delivery) : '<span class="save">FREE</span>'}</dd>
+      <dt class="grand">Total</dt><dd class="grand">${rs(t.total)}</dd>`;
+    $("#drawerFoot").hidden = t.units === 0 && step === "cart";
+    $("#nextBtn").disabled = t.units === 0;
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-add]"); if (a) { e.stopPropagation(); add(a.dataset.add); return; }
+    const o = e.target.closest("[data-open]"); if (o) { openModal(o.dataset.open); return; }
+    const inc = e.target.closest("[data-inc]"); if (inc) { setQty(inc.dataset.inc, cart[inc.dataset.inc] + 1); return; }
+    const dec = e.target.closest("[data-dec]"); if (dec) { setQty(dec.dataset.dec, cart[dec.dataset.dec] - 1); return; }
+    const rm = e.target.closest("[data-rm]"); if (rm) { setQty(rm.dataset.rm, 0); return; }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.matches(".feature")) openModal(e.target.dataset.open);
+  });
+
+  /* ---------- toast ---------- */
+  let toastTimer;
+  function toast(msg, withCart) {
+    const el = $("#toast");
+    el.innerHTML = `<span>${esc(msg)}</span>${withCart ? '<button type="button" id="toastCart">View cart</button>' : ""}`;
+    el.hidden = false;
+    if (withCart) $("#toastCart").onclick = () => { el.hidden = true; openCart(); };
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => (el.hidden = true), 2800);
+  }
+
+  /* ---------- overlays (modal + drawer) ---------- */
+  let lastFocus = null;
+  function lock(on) { document.body.classList.toggle("is-locked", on); }
+
+  const modal = $("#modal"); let modalId = null, modalQty = 1;
+  function openModal(id, fromLink) {
+    const p = byId[id]; if (!p) return;
+    if (!fromLink && location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+    modalId = id; modalQty = 1; lastFocus = document.activeElement;
+    $("#modalImg").src = img(id); $("#modalImg").alt = p.title + " poster";
+    $("#modalCat").textContent = catLabel(p.cat) + " POSTER";
+    $("#modalTitle").textContent = p.title;
+    $("#modalLine").textContent = p.line;
+    $("#modalPrice").textContent = rs(C.price);
+    $("#qtyVal").textContent = 1;
+    modal.hidden = false; lock(true); $(".modal__close").focus();
+  }
+  function closeModal() {
+    modal.hidden = true; lock(false);
+    if (byId[location.hash.slice(1)]) history.replaceState(null, "", location.pathname + location.search);
+    lastFocus && lastFocus.focus && lastFocus.focus();
+  }
+  $("#qtyMinus").onclick = () => { modalQty = Math.max(1, modalQty - 1); $("#qtyVal").textContent = modalQty; };
+  $("#qtyPlus").onclick = () => { modalQty = Math.min(20, modalQty + 1); $("#qtyVal").textContent = modalQty; };
+  $("#modalAdd").onclick = () => { add(modalId, modalQty); closeModal(); };
+  $$("[data-close]", modal).forEach(b => b.addEventListener("click", closeModal));
+
+  const drawer = $("#drawer"); let step = "cart";
+  function openCart() { lastFocus = document.activeElement; drawer.hidden = false; lock(true); goStep(step === "pay" ? "pay" : "cart"); $(".drawer__head .iconbtn").focus(); }
+  function closeCart() { drawer.hidden = true; lock(false); lastFocus && lastFocus.focus && lastFocus.focus(); }
+  $("#cartBtn").addEventListener("click", openCart);
+  $$("[data-close-cart]", drawer).forEach(b => b.addEventListener("click", closeCart));
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (!modal.hidden) closeModal(); else if (!drawer.hidden) closeCart();
+  });
+
+  /* ---------- checkout steps ---------- */
+  const form = $("#detailsForm");
+  const saved = store.get("ascendo-customer", {});
+  Object.entries(saved).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; });
+
+  function goStep(s) {
+    step = s;
+    $$("[data-view]", drawer).forEach(v => (v.hidden = v.dataset.view !== s));
+    const order = ["cart", "details", "pay"];
+    $$("#steps li").forEach(li => li.classList.toggle("is-on", order.indexOf(li.dataset.step) <= order.indexOf(s)));
+    $("#backBtn").hidden = s === "cart";
+    $("#nextBtn").hidden = s === "pay";
+    $("#nextBtn").textContent = s === "cart" ? "Checkout" : "Continue to payment";
+    $("#totals").hidden = s === "pay";
+    renderCart();
+    if (s === "pay") buildPay();
+  }
+  $("#backBtn").onclick = () => goStep(step === "pay" ? "details" : "cart");
+  $("#nextBtn").onclick = () => {
+    if (step === "cart") return goStep("details");
+    if (step === "details" && validate()) goStep("pay");
+  };
+
+  function validate() {
+    const f = form.elements, err = $("#formError");
+    const data = Object.fromEntries(["name", "phone", "address", "area", "pincode", "landmark"].map(k => [k, f[k].value.trim()]));
+    $$("input", form).forEach(i => i.classList.remove("is-bad"));
+    let msg = "";
+    const bad = k => { f[k].classList.add("is-bad"); if (!msg) f[k].focus(); };
+    if (!data.name) { bad("name"); msg = msg || "Please enter your name."; }
+    const phone = data.phone.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+    if (!/^[6-9]\d{9}$/.test(phone)) { bad("phone"); msg = msg || "Please enter a valid 10-digit mobile number."; }
+    if (!data.address) { bad("address"); msg = msg || "Please enter your house / street."; }
+    if (!data.area) { bad("area"); msg = msg || "Please enter your area."; }
+    if (!/^\d{6}$/.test(data.pincode)) { bad("pincode"); msg = msg || "Please enter a 6-digit pincode."; }
+    else if (!C.pincodePrefixes.some(p => data.pincode.startsWith(p))) { bad("pincode"); msg = msg || "Sorry, we deliver only within Chennai right now."; }
+    err.textContent = msg; err.hidden = !msg;
+    if (!msg) { data.phone = phone; store.set("ascendo-customer", data); }
+    return !msg;
+  }
+
+  let orderId = store.get("ascendo-order-id", "");
+  function newOrderId() {
+    const d = new Date(), pad = n => String(n).padStart(2, "0");
+    return `ASC-${String(d.getFullYear()).slice(2)}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+  }
+
+  function buildPay() {
+    const t = totals();
+    const sig = JSON.stringify(cart);
+    if (!orderId || store.get("ascendo-order-sig", "") !== sig) { orderId = newOrderId(); store.set("ascendo-order-id", orderId); store.set("ascendo-order-sig", sig); }
+    $("#orderId").textContent = orderId;
+    $("#payAmount").textContent = rs(t.total);
+    $("#vpa").textContent = C.upiId;
+    const upi = `upi://pay?pa=${encodeURIComponent(C.upiId)}&pn=${encodeURIComponent(C.upiName)}&am=${t.total.toFixed(2)}&cu=INR&tn=${encodeURIComponent(orderId)}`;
+    $("#upiBtn").href = upi;
+    const qrEl = $("#qr");
+    if (window.qrcode) {
+      const qr = window.qrcode(0, "M"); qr.addData(upi); qr.make();
+      qrEl.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    } else { qrEl.innerHTML = ""; $("#qrWrap").querySelector("p").textContent = "Open this page on your phone to pay by UPI."; }
+    $("#cfgWarn").hidden = !isPlaceholder();
+    updateWa();
+  }
+  function updateWa() {
+    const t = totals(), c = store.get("ascendo-customer", {});
+    const lines = Object.keys(cart).map(id => `• ${byId[id].title} × ${cart[id]}`);
+    const utr = $("#utr").value.trim();
+    const msg = [
+      `*New ASCENDO order* — ${orderId}`,
+      "",
+      ...lines,
+      "",
+      `Posters: ${t.units}  |  Subtotal: ${rs(t.subtotal)}${t.save ? ` (saved ${rs(t.save)})` : ""}`,
+      `Delivery: ${t.delivery ? rs(t.delivery) : "FREE"}`,
+      `*Total paid: ${rs(t.total)}* via UPI${utr ? ` (UTR ${utr})` : ""}`,
+      "",
+      `*Deliver to:*`,
+      c.name, `${c.address}, ${c.area}`, `Chennai ${c.pincode}`, c.landmark ? `Landmark: ${c.landmark}` : null, `Phone: ${c.phone}`
+    ].filter(l => l !== undefined && l !== null).join("\n").replace(/\n{3,}/g, "\n\n");
+    $("#waBtn").href = `${waBase}?text=${encodeURIComponent(msg)}`;
+  }
+  $("#utr").addEventListener("input", updateWa);
+  $("#copyVpa").onclick = async () => {
+    try { await navigator.clipboard.writeText(C.upiId); toast("UPI ID copied"); } catch { toast("UPI ID: " + C.upiId); }
+  };
+  $("#waBtn").addEventListener("click", () => {
+    // After sending, start a fresh cart next time.
+    setTimeout(() => {
+      cart = {}; save(); store.set("ascendo-order-id", ""); orderId = "";
+      goStep("cart"); closeCart(); toast("Thank you! We'll confirm your order on WhatsApp.");
+    }, 800);
+  });
+
+  renderCart();
+
+  /* ---------- deep links ---------- */
+  // ?cat=motivation|money  -> filter the shop.  #<poster-id> -> open that poster.  #cart -> open the cart.
+  const params = new URLSearchParams(location.search);
+  if (["motivation", "money"].includes(params.get("cat"))) setFilter(params.get("cat"));
+  function fromHash() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (byId[h]) openModal(h, true);
+    else if (h === "cart") openCart();
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+
+  if (isPlaceholder()) console.info("ASCENDO: set whatsappNumber and upiId in js/config.js before going live.");
+})();
