@@ -7,7 +7,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 from layout import SITE, UPDATED_ISO
-import policies, blog
+import policies, blog, catalog
+from posters_data import POSTERS
 
 def write(path, content):
     full = os.path.join(ROOT, path.strip("/").replace("/", os.sep), "index.html")
@@ -28,14 +29,32 @@ for p in blog.POSTS:
     url, html = blog.article(p)
     pages[url] = html
 
+# catalogue: categories, all posters, custom, one page per poster
+for fn in (lambda: catalog.category("motivation"), lambda: catalog.category("money"), catalog.all_posters, catalog.custom):
+    url, html = fn()
+    pages[url] = html
+for p in POSTERS:
+    url, html = catalog.poster(p)
+    pages[url] = html
+
 for path, html in pages.items():
     write(path, html)
 
+# shop data for the home page
+with open(os.path.join(ROOT, "js", "posters.js"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(catalog.posters_js())
+print("wrote js/posters.js")
+
 # sitemap + robots
 urls = ["/"] + list(pages.keys())
-prio = {"/": "1.0", "/blog/": "0.7"}
+def priority(u):
+    if u == "/": return "1.0"
+    if u in ("/motivational-posters/", "/money-posters/", "/custom-posters/", "/posters/"): return "0.9"
+    if u.startswith("/posters/"): return "0.8"
+    if u.startswith("/blog/"): return "0.6"
+    return "0.4"
 items = "\n".join(
-    f"  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED_ISO}</lastmod><priority>{prio.get(u, '0.6' if u.startswith('/blog/') else '0.4')}</priority></url>"
+    f"  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED_ISO}</lastmod><priority>{priority(u)}</priority></url>"
     for u in urls)
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
     f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}\n</urlset>\n')

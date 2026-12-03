@@ -185,6 +185,7 @@
     $("#modalTitle").textContent = p.title;
     $("#modalLine").textContent = p.line;
     $("#modalPrice").textContent = rs(C.price);
+    if (p.slug) $("#modalMore").href = "posters/" + p.slug + "/";
     $("#qtyVal").textContent = 1;
     modal.hidden = false; lock(true); $(".modal__close").focus();
   }

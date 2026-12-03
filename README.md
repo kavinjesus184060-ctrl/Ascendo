@@ -18,13 +18,13 @@ Tip: a UPI **business/merchant** ID works best. Some UPI apps limit "pay" links 
 
 ## 2. Add or change posters
 
-1. Make two WebP images of the poster and put them in `assets/posters/`:
-   `my-poster.webp` (720 px wide) and `my-poster-sm.webp` (360 px wide).
-2. Add one line to `js/posters.js`:
-   `{ id: "my-poster", title: "My Poster.", line: "Supporting line.", cat: "motivation" },`
-   (`cat` is `"motivation"` or `"money"`. Add `featured: true` to show it in the New Drop section.)
+All poster details live in one file: `_src/posters_data.py` (title, line, category, description, meaning, best rooms, colours, style and 3 matching posters).
 
-Claude can do this for you: just send the new poster files.
+1. Put two WebP images in `assets/posters/`: `<id>.webp` (720 px wide) and `<id>-sm.webp` (360 px wide).
+2. Add an entry to `_src/posters_data.py`.
+3. Run `python _src/build_pages.py`. This updates the shop (`js/posters.js`), the category pages, the poster's own page at `/posters/<slug>/` and the sitemap.
+
+Claude can do all of this for you: just send the new poster files.
 
 ## 3. Logo files
 
@@ -71,7 +71,7 @@ After editing, rebuild from this folder:
 
     python _src/build_pages.py
 
-This rewrites `shipping/`, `refunds/`, `privacy/`, `terms/`, `contact/`, `blog/`, `sitemap.xml` and `robots.txt`.
+This rewrites the policy pages, `contact/`, `blog/`, the catalogue pages (`motivational-posters/`, `money-posters/`, `custom-posters/`, `posters/` and every `posters/<slug>/`), `js/posters.js`, `sitemap.xml` and `robots.txt`.
 Prices, WhatsApp and Instagram on these pages come from `js/config.js` automatically.
 
 ## SEO after going live
@@ -80,4 +80,4 @@ Prices, WhatsApp and Instagram on these pages come from `js/config.js` automatic
 2. Submit `https://ascendoposters.in/sitemap.xml`.
 3. Create a free Google Business Profile for ASCENDO (service area: Chennai) and link the website.
 
-Shareable poster links: `https://ascendoposters.in/#<poster-id>` opens that poster (ids are in `js/posters.js`).
+Every poster has its own page, e.g. `https://ascendoposters.in/posters/dont-follow-the-crowd/`, which is the best link to share on Instagram.

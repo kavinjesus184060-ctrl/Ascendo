@@ -5,7 +5,7 @@ POSTS = [
   {
     "slug": "motivational-posters-for-study-room",
     "title": "Motivational Posters for Your Study Room: 8 Designs That Help You Focus",
-    "seo_title": "Motivational Posters for Study Room: 8 Designs That Help You Focus",
+    "seo_title": "Motivational Posters for Study Room: 8 Focus Designs",
     "desc": "How to choose motivational posters for your study room or desk, where to hang them, and 8 designs that keep you focused through exams.",
     "cover": "focus-one-goal-all-energy",
     "date": "2026-12-02", "date_h": "2 Dec 2026", "read": "6 min read", "tag": "Study",

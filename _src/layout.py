@@ -29,10 +29,10 @@ def header():
       <img class="logo__img" src="/assets/logo.webp" alt="ASCENDO" width="800" height="110">
     </a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="/?cat=motivation#shop">Motivation</a>
-      <a href="/?cat=money#shop">Money</a>
-      <a href="/#shop">All Posters</a>
-      <a href="/#custom">Custom</a>
+      <a href="/motivational-posters/">Motivation</a>
+      <a href="/money-posters/">Money</a>
+      <a href="/posters/">All Posters</a>
+      <a href="/custom-posters/">Custom</a>
       <a href="/blog/">Blog</a>
       <a href="/contact/">Contact</a>
     </nav>
@@ -54,7 +54,7 @@ def footer():
         <p class="footer__desc">Motivational, money mindset &amp; custom A4 wall posters. Made for people who want more. Chennai, India.</p>
       </div>
       <div class="footer__cols footer__cols--4">
-        <div><h4>Shop</h4><a href="/?cat=motivation#shop">Motivation</a><a href="/?cat=money#shop">Money</a><a href="/#shop">All posters</a><a href="/#custom">Custom posters</a></div>
+        <div><h4>Shop</h4><a href="/motivational-posters/">Motivational posters</a><a href="/money-posters/">Money posters</a><a href="/custom-posters/">Custom posters</a><a href="/posters/">All posters</a></div>
         <div><h4>Help</h4><a href="/#how">How to order</a><a href="/shipping/">Shipping</a><a href="/refunds/">Refunds &amp; replacement</a><a href="/contact/">Contact us</a></div>
         <div><h4>Company</h4><a href="/blog/">Blog</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of service</a></div>
         <div><h4>Follow</h4><a href="#" data-instagram>Instagram</a><a href="#" data-whatsapp>WhatsApp</a></div>
@@ -101,6 +101,7 @@ def page(*, path, title, desc, body, og_image="/assets/posters/dont-follow-the-c
 {body}
 </main>
 {footer()}
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="/js/config.js" defer></script>
 <script src="/js/page.js" defer></script>
 </body>
@@ -132,8 +133,9 @@ def legal(*, path, eyebrow, h1, intro, sections, title, desc):
     return page(path=path, title=title, desc=desc, body=body)
 
 def poster_strip(ids_titles):
+    from posters_data import BY_ID
     cards = "".join(
-        f'<a class="minicard" href="/#{pid}"><img src="/assets/posters/{pid}-sm.webp" alt="{esc(t)} poster" loading="lazy" width="360" height="504"><span>{esc(t)}</span></a>'
+        f'<a class="minicard" href="/posters/{BY_ID[pid]["slug"]}/"><img src="/assets/posters/{pid}-sm.webp" alt="{esc(t)} poster" loading="lazy" width="360" height="504"><span>{esc(t)}</span></a>'
         for pid, t in ids_titles)
     return f'<div class="ministrip">{cards}</div>'
 

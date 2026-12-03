@@ -22,13 +22,34 @@
   $$("[data-free-qty]").forEach((el) => (el.textContent = C.freeDeliveryQty));
   const y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
 
-  // cart badge (cart itself lives on the home page)
-  try {
-    const cart = JSON.parse(localStorage.getItem("ascendo-cart") || "{}");
-    const n = Object.values(cart).reduce((a, b) => a + b, 0);
-    const badge = document.getElementById("cartCount");
-    if (badge && n > 0) { badge.textContent = n; badge.hidden = false; }
-  } catch (e) {}
+  // cart (the cart drawer itself lives on the home page at /#cart)
+  const readCart = () => { try { return JSON.parse(localStorage.getItem("ascendo-cart") || "{}"); } catch (e) { return {}; } };
+  const badge = () => {
+    const n = Object.values(readCart()).reduce((a, b) => a + b, 0);
+    const el = document.getElementById("cartCount");
+    if (el) { el.textContent = n; el.hidden = n === 0; }
+  };
+  badge();
+
+  let toastTimer;
+  function toast(msg) {
+    const el = document.getElementById("toast"); if (!el) return;
+    el.innerHTML = "";
+    const span = document.createElement("span"); span.textContent = msg;
+    const link = document.createElement("a"); link.href = "/#cart"; link.textContent = "View cart"; link.className = "toast__link";
+    el.append(span, link); el.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => (el.hidden = true), 3200);
+  }
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-add-cart]"); if (!b) return;
+    e.preventDefault();
+    const cart = readCart();
+    b.getAttribute("data-add-cart").split(",").forEach((id) => { cart[id] = Math.min((cart[id] || 0) + 1, 20); });
+    try { localStorage.setItem("ascendo-cart", JSON.stringify(cart)); } catch (err) {}
+    badge();
+    toast(b.getAttribute("data-toast") || "Added to your cart");
+  });
 
   // mobile menu
   const nav = document.getElementById("nav"), btn = document.getElementById("menuBtn");

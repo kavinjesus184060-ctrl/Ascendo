@@ -1,0 +1,315 @@
+"""Category pages, the all-posters page, the custom-posters page and one page per poster."""
+import json
+from layout import page, esc, ICON, SITE, shop_cta
+from posters_data import POSTERS, BY_SLUG, CATEGORIES, name, url
+
+PRICE = 149
+WA_ICON = ICON["wa"]
+
+def img(p, size=""):
+    return f"/assets/posters/{p['id']}{'-sm' if size == 'sm' else ''}.webp"
+
+def alt(p):
+    first = p["about"].split(". ")[0].rstrip(".")
+    return f"{name(p)} poster: {first}"
+
+def card(p, show_cat=True):
+    cat = CATEGORIES[p["cat"]]["label"]
+    return f'''<article class="card">
+  <div class="card__media">
+    <a class="card__img" href="{url(p)}"><img src="{img(p, 'sm')}" alt="{esc(alt(p))}" loading="lazy" width="360" height="504">{f'<span class="card__cat">{cat}</span>' if show_cat else ''}</a>
+    <button class="card__quick" type="button" data-add-cart="{p['id']}" data-toast="Added “{esc(name(p))}”">QUICK ADD <span aria-hidden="true">+</span></button>
+  </div>
+  <div class="card__body">
+    <h3 class="card__title"><a href="{url(p)}">{esc(p['title'])}</a></h3>
+    <p class="card__line">{esc(p['line'])}</p>
+    <div class="card__foot"><span class="price" data-price>₹{PRICE}</span><span class="card__size">A4</span></div>
+  </div>
+</article>'''
+
+def crumbs(items):
+    """items: list of (label, path or None)."""
+    parts = []
+    for label, path in items:
+        parts.append(f'<a href="{path}">{esc(label)}</a>' if path else f'<span aria-current="page">{esc(label)}</span>')
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + '<span aria-hidden="true">›</span>'.join(parts) + '</nav>'
+
+def crumbs_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": label, **({"item": SITE + path} if path else {})}
+        for i, (label, path) in enumerate(items)]}
+
+def itemlist_ld(posters):
+    return {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "url": SITE + url(p), "name": name(p) + " Poster"} for i, p in enumerate(posters)]}
+
+def faq_block(qas):
+    items = "".join(f'<details><summary>{esc(q)}</summary><p>{a}</p></details>' for q, a in qas)
+    return f'<div class="faq__list catfaq">{items}</div>'
+
+COMMON_FAQ = [
+    ("What size are the posters?", "Every ASCENDO poster is A4 (210 × 297 mm), printed in rich full colour and packed flat so it arrives without creases."),
+    ("Do they come framed?", "No, posters are sold unframed. Any standard A4 frame fits perfectly. See our <a href=\"/blog/a4-poster-size-guide/\">A4 size guide</a>."),
+    ("How much is delivery in Chennai?", "₹40 for 1–2 posters, and <strong>free</strong> when you order 3 or more. Any 3 posters cost ₹399. See <a href=\"/shipping/\">shipping</a>."),
+    ("How do I pay?", "By UPI (GPay, PhonePe, Paytm or any UPI app). Add posters to your cart, pay, then send the order to us on WhatsApp."),
+]
+
+# ---------------------------------------------------------------- categories
+CAT_COPY = {
+    "motivation": dict(
+        title="Motivational Posters for Study Room, Gym & Bedroom | ASCENDO",
+        desc="Cinematic A4 motivational wall posters for your study room, gym, bedroom and office. ₹149 each, any 3 for ₹399 with free Chennai delivery.",
+        h1="MOTIVATIONAL POSTERS",
+        intro="Cinematic A4 posters about discipline, courage and never giving up. Each design tells one clear story, so your wall pushes you every time you look at it.",
+        body="""
+<h2>Wall posters that tell a story</h2>
+<p>Most motivational posters are a quote on a plain background. Ours are built around a picture you'll remember: a golden fish swimming against the crowd, a boulder finally splitting after hundreds of blows, a shadow climbing a mountain while its owner scrolls a phone. The idea lands in a second, from across the room, every single day.</p>
+<h2>Choose by room</h2>
+<ul>
+  <li><strong>Study room or desk:</strong> <a href="/posters/focus/">Focus.</a>, <a href="/posters/time-wont-wait/">Time Won't Wait.</a> and <a href="/posters/not-by-force/">Not by Force.</a> Calm, sharp reminders to start and stay consistent.</li>
+  <li><strong>Gym or workout corner:</strong> <a href="/posters/you-vs-you/">You vs You.</a>, <a href="/posters/no-days-off/">No Days Off.</a> and <a href="/posters/stay-hungry/">Stay Hungry.</a> Built for the last rep.</li>
+  <li><strong>Bedroom:</strong> <a href="/posters/who-you-could-be/">Who You Could Be.</a>, <a href="/posters/comfort-is-a-cage/">Comfort Is a Cage.</a> and <a href="/posters/dont-follow-the-crowd/">Don't Follow the Crowd.</a> The first thing you see every morning.</li>
+  <li><strong>Comeback season:</strong> <a href="/posters/broken-not-finished/">Broken. Not Finished.</a>, <a href="/posters/pressure-makes-diamonds/">Pressure Makes Diamonds.</a> and <a href="/posters/endure/">Endure.</a></li>
+</ul>
+<p>Pick any three and they're <strong>₹399 with free delivery</strong> anywhere in Chennai. Read more ideas in <a href="/blog/motivational-posters-for-study-room/">Motivational Posters for Your Study Room</a>.</p>""",
+    ),
+    "money": dict(
+        title="Money & Hustle Posters for Office & Shop | ASCENDO",
+        desc="Money mindset and hustle A4 wall posters for offices, shops, startups and home workspaces. ₹149 each, any 3 for ₹399 with free Chennai delivery.",
+        h1="MONEY & HUSTLE POSTERS",
+        intro="Ambition on your wall. Premium black, gold and bold-colour A4 posters about building, owning and levelling up, for offices, shops and home workspaces.",
+        body="""
+<h2>For people building something</h2>
+<p>These posters are for founders, freelancers, shop owners and anyone with big goals. Instead of luck and shortcuts, they're about the things you control: thinking like an owner, building step by step and letting results do the talking.</p>
+<h2>Choose by space</h2>
+<ul>
+  <li><strong>Office or startup:</strong> <a href="/posters/think-like-an-owner/">Think Like an Owner.</a>, <a href="/posters/plan-build-empire/">Plan. Build. Empire.</a> and <a href="/posters/build-dont-beg/">Build. Don't Beg.</a></li>
+  <li><strong>Shop counter or reception:</strong> <a href="/posters/no-elevator-to-wealth/">No Elevator to Wealth.</a> and <a href="/posters/build-on-rock/">Build on Rock.</a> Premium designs that quietly tell customers you mean business.</li>
+  <li><strong>Bedroom or home desk:</strong> <a href="/posters/stack-quietly/">Stack Quietly.</a>, <a href="/posters/earn-while-you-sleep/">Earn While You Sleep.</a> and <a href="/posters/start-small/">Start Small.</a></li>
+</ul>
+<p>Ordering for an office, gym or café? Message us on WhatsApp for bulk orders. More ideas in <a href="/blog/money-mindset-posters-for-workspace/">Money Mindset Posters for Your Workspace</a>.</p>""",
+    ),
+}
+
+def category(cat):
+    c, copy = CATEGORIES[cat], CAT_COPY[cat]
+    items = [p for p in POSTERS if p["cat"] == cat]
+    other = "money" if cat == "motivation" else "motivation"
+    trail = [("Home", "/"), (c["name"], None)]
+    body = f'''<section class="pagehero">
+  <div class="wrap">
+    {crumbs(trail)}
+    <p class="eyebrow"><span class="dot"></span> {len(items)} DESIGNS · A4 · <span data-price>₹149</span> EACH</p>
+    <h1>{copy["h1"]}</h1>
+    <p class="pagehero__sub">{copy["intro"]}</p>
+    <div class="catpills"><span class="catpill">Any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> + free delivery</span><span class="catpill">Pay by UPI</span><span class="catpill">Chennai delivery</span></div>
+  </div>
+</section>
+<section class="pagebody">
+  <div class="wrap">
+    <div class="grid">{"".join(card(p, show_cat=False) for p in items)}</div>
+    <div class="catswitch">Looking for something else? <a href="{CATEGORIES[other]["path"]}">{CATEGORIES[other]["name"]} →</a> · <a href="/custom-posters/">Custom posters →</a></div>
+    <div class="catcopy">
+      <div class="prose">{copy["body"]}</div>
+      <div><h2 class="catcopy__h">Questions</h2>{faq_block(COMMON_FAQ)}</div>
+    </div>
+    {shop_cta("Open the shop")}
+  </div>
+</section>'''
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": c["name"], "url": SITE + c["path"], "description": copy["desc"]},
+          itemlist_ld(items), crumbs_ld(trail)]
+    return c["path"], page(path=c["path"], title=copy["title"], desc=copy["desc"], body=body,
+                           og_image=img(items[0]), jsonld=ld)
+
+def all_posters():
+    trail = [("Home", "/"), ("All Posters", None)]
+    sections = ""
+    for cat in ("motivation", "money"):
+        c = CATEGORIES[cat]
+        items = [p for p in POSTERS if p["cat"] == cat]
+        sections += f'''<div class="catsection">
+      <div class="catsection__head"><h2>{c["name"].upper()}</h2><a href="{c["path"]}">See all {len(items)} →</a></div>
+      <div class="grid">{"".join(card(p, show_cat=False) for p in items)}</div>
+    </div>'''
+    body = f'''<section class="pagehero">
+  <div class="wrap">
+    {crumbs(trail)}
+    <p class="eyebrow"><span class="dot"></span> {len(POSTERS)} ORIGINAL DESIGNS</p>
+    <h1>ALL POSTERS</h1>
+    <p class="pagehero__sub">Every ASCENDO design in one place: motivational and money mindset A4 wall posters, <span data-price>₹149</span> each or any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> with free Chennai delivery.</p>
+  </div>
+</section>
+<section class="pagebody">
+  <div class="wrap">{sections}
+    <div class="catswitch">Want your own design printed? <a href="/custom-posters/">Custom posters →</a></div>
+  </div>
+</section>'''
+    ld = [itemlist_ld(POSTERS), crumbs_ld(trail)]
+    return "/posters/", page(path="/posters/", title="All Wall Posters: Motivational & Money A4 Posters | ASCENDO",
+                             desc="Browse all 36 ASCENDO A4 wall posters: motivational and money mindset designs, ₹149 each, any 3 for ₹399 with free Chennai delivery.",
+                             body=body, jsonld=ld)
+
+# ---------------------------------------------------------------- custom
+def custom():
+    trail = [("Home", "/"), ("Custom Posters", None)]
+    wa_msg = "Hi ASCENDO! I'd like a custom A4 poster. I'll send my photo / design here. Number of copies: "
+    body = f'''<section class="pagehero">
+  <div class="wrap">
+    {crumbs(trail)}
+    <p class="eyebrow"><span class="dot"></span> CUSTOM PRINTS · CHENNAI</p>
+    <h1>CUSTOM POSTERS</h1>
+    <p class="pagehero__sub">Your photo, quote, artwork or goal list, printed as a premium A4 poster and delivered across Chennai. Same price as our designs: <span data-price>₹149</span> each, or any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> with free delivery.</p>
+    <a class="btn btn--wa" href="#" data-whatsapp="{esc(wa_msg)}">{WA_ICON}<span>Start a custom order on WhatsApp</span></a>
+  </div>
+</section>
+<section class="pagebody">
+  <div class="wrap">
+    <div class="ideagrid">
+      <div class="idea"><strong>Photos</strong><span>Family, friends, travel, your pet, your first bike.</span></div>
+      <div class="idea"><strong>Quotes &amp; mantras</strong><span>Your own words, a favourite line, a prayer.</span></div>
+      <div class="idea"><strong>Goal &amp; vision boards</strong><span>This year's targets, exam timetables, habit trackers.</span></div>
+      <div class="idea"><strong>Artwork</strong><span>Your drawings, digital art or AI-generated designs you made.</span></div>
+      <div class="idea"><strong>Business walls</strong><span>Company values, gym rules, café menus, your own branding.</span></div>
+      <div class="idea"><strong>Gifts</strong><span>Birthdays, anniversaries, farewells and "you've got this" gifts.</span></div>
+    </div>
+
+    <div class="catcopy">
+      <div class="prose">
+        <h2>How it works</h2>
+        <ol>
+          <li><strong>Send your file on WhatsApp</strong> with how many copies you want.</li>
+          <li><strong>We check the quality</strong> and send you a preview of how it will print on A4.</li>
+          <li><strong>Approve and pay by UPI.</strong> We print it and pack it flat.</li>
+          <li><strong>Delivered to your door</strong> in Chennai, usually 2–4 days after you approve.</li>
+        </ol>
+        <h2>Tips for a sharp print</h2>
+        <ul>
+          <li><strong>Send the original file,</strong> not a screenshot or a WhatsApp-compressed copy. Use "Send as document" in WhatsApp to keep full quality.</li>
+          <li><strong>Portrait works best.</strong> A4 is tall (about 5:7). Landscape images get white space or a crop, and we'll show you which.</li>
+          <li><strong>Bigger is better:</strong> around 2480 × 3508 pixels is ideal. Most modern phone photos are fine.</li>
+          <li><strong>Text designs:</strong> keep words away from the very edges so nothing gets trimmed.</li>
+        </ul>
+        <h2>What we can't print</h2>
+        <p>Please send only photos and designs <strong>you own or have permission to use</strong>. We can't print other brands' logos, film or cartoon characters, celebrity photos or anything hateful, explicit or illegal. If we can't print something, we'll tell you before you pay. See our <a href="/terms/">terms</a>.</p>
+      </div>
+      <div>
+        <h2 class="catcopy__h">Questions</h2>
+        {faq_block([
+          ("How much does a custom poster cost?", "The same as our designs: ₹149 each, or any 3 for ₹399 with free Chennai delivery. 1–2 posters have a ₹40 delivery charge."),
+          ("Can I see it before it's printed?", "Yes. We always send a preview on WhatsApp, and we only print after you approve it."),
+          ("What if my image is low quality?", "We'll tell you honestly before printing. A blurry or tiny image looks worse on A4, so we may suggest a better file or a smaller design."),
+          ("Can I order many copies for my office or event?", "Yes. Message us on WhatsApp with the quantity for a bulk order."),
+          ("Can I return a custom poster?", "Custom posters are made just for you, so they can't be returned once approved and printed. Damage in delivery is always replaced. See <a href=\"/refunds/\">refunds</a>."),
+        ])}
+      </div>
+    </div>
+    <div class="ctabox">
+      <div><p class="ctabox__title">Ready to print your idea?</p><p>Send your photo or design on WhatsApp. We reply Monday to Saturday, 10 AM – 7 PM.</p></div>
+      <a class="btn btn--wa" href="#" data-whatsapp="{esc(wa_msg)}">{WA_ICON}<span>Order on WhatsApp</span></a>
+    </div>
+  </div>
+</section>'''
+    ld = [{"@context": "https://schema.org", "@type": "Service", "name": "Custom A4 poster printing", "serviceType": "Poster printing",
+           "provider": {"@type": "Organization", "name": "ASCENDO", "url": SITE + "/"}, "areaServed": {"@type": "City", "name": "Chennai"},
+           "offers": {"@type": "Offer", "price": str(PRICE), "priceCurrency": "INR"}}, crumbs_ld(trail)]
+    return "/custom-posters/", page(path="/custom-posters/", title="Custom Poster Printing in Chennai: Your Photo on A4 | ASCENDO",
+                                    desc="Print your own photo, quote, artwork or goal board as a premium A4 poster. ₹149 each, any 3 for ₹399 with free Chennai delivery. Order on WhatsApp.",
+                                    body=body, jsonld=ld)
+
+# ---------------------------------------------------------------- poster pages
+def poster(p):
+    c = CATEGORIES[p["cat"]]
+    n = name(p)
+    path = url(p)
+    trail = [("Home", "/"), (c["name"], c["path"]), (n, None)]
+    pairs = [BY_SLUG[s] for s in p["pairs"]]
+    set3 = [p] + pairs[:2]
+    chips = "".join(f'<span class="tagchip">{esc(b)}</span>' for b in p["best_for"])
+    wa_msg = f'Hi ASCENDO! I\'d like to order the "{n}" A4 poster.'
+    body = f'''<section class="product">
+  <div class="wrap">
+    {crumbs(trail)}
+    <div class="product__grid">
+      <div class="product__img"><img src="{img(p)}" alt="{esc(alt(p))}" width="720" height="1008" fetchpriority="high"></div>
+      <div class="product__info">
+        <p class="eyebrow"><a href="{c["path"]}">{c["label"]} POSTER</a></p>
+        <h1>{esc(n)} <span>Poster</span></h1>
+        <p class="product__line">“{esc(p["line"])}”</p>
+        <p class="product__price"><span data-price>₹{PRICE}</span> <small>· Any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> + free delivery</small></p>
+        <div class="product__btns">
+          <button class="btn btn--gold" type="button" data-add-cart="{p['id']}" data-toast="Added “{esc(n)}” to your cart">Add to cart</button>
+          <a class="btn btn--wa" href="#" data-whatsapp="{esc(wa_msg)}">{WA_ICON}<span>Order on WhatsApp</span></a>
+        </div>
+        <ul class="speclist">
+          <li>A4 · 210 × 297 mm</li>
+          <li>Premium full-colour print</li>
+          <li>Unframed · packed flat</li>
+          <li>Chennai delivery in 2–4 days</li>
+        </ul>
+        <p class="product__about">{esc(p["about"])}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pagebody pagebody--tight">
+  <div class="wrap">
+    <div class="detailgrid">
+      <div class="prose">
+        <h2>What it means</h2>
+        <p>{esc(p["meaning"])}</p>
+        <h2>Perfect for</h2>
+        <div class="tagchips">{chips}</div>
+      </div>
+      <dl class="facts">
+        <dt>Collection</dt><dd><a href="{c["path"]}">{c["name"]}</a></dd>
+        <dt>Style</dt><dd>{esc(p["style"])}</dd>
+        <dt>Colours</dt><dd>{esc(p["palette"])}</dd>
+        <dt>Size</dt><dd>A4 (210 × 297 mm / 8.3 × 11.7 in)</dd>
+        <dt>Frame</dt><dd>Unframed, fits any A4 frame</dd>
+        <dt>Delivery</dt><dd>Chennai only · <span data-delivery>₹40</span>, free on 3+ posters · <a href="/shipping/">details</a></dd>
+        <dt>Replacement</dt><dd>Damaged in delivery? Free replacement · <a href="/refunds/">details</a></dd>
+      </dl>
+    </div>
+
+    <div class="setbox">
+      <div class="setbox__head">
+        <div><p class="eyebrow">COMPLETE THE WALL</p><h2>Make it a set of 3</h2><p>This poster with two that match its mood: <strong><span data-bundle>₹399</span> for all three</strong>, with free Chennai delivery.</p></div>
+        <button class="btn btn--gold" type="button" data-add-cart="{",".join(x["id"] for x in set3)}" data-toast="Added the set of 3 to your cart">Add this set of 3</button>
+      </div>
+      <div class="setbox__row">{"".join(f'<a class="minicard" href="{url(x)}"><img src="{img(x, "sm")}" alt="{esc(alt(x))}" loading="lazy" width="360" height="504"><span>{esc(x["title"])}</span></a>' for x in set3)}</div>
+    </div>
+
+    <h2 class="catcopy__h">You may also like</h2>
+    <div class="grid grid--3">{"".join(card(x) for x in pairs)}</div>
+  </div>
+</section>'''
+    desc = f'{n} A4 wall poster: {p["about"].split(". ")[0].rstrip(".")}. ₹{PRICE}, any 3 for ₹399 with free Chennai delivery.'
+    if len(desc) > 160:
+        desc = f'{n} A4 {c["short"].lower()} poster. {p["line"]} ₹{PRICE}, any 3 for ₹399 + free Chennai delivery.'
+    product_ld = {
+        "@context": "https://schema.org", "@type": "Product",
+        "name": f"{n} Poster", "image": [SITE + img(p)],
+        "description": f'{p["about"]} {p["meaning"]}',
+        "sku": f"ASC-{p['slug']}", "brand": {"@type": "Brand", "name": "ASCENDO"},
+        "category": c["name"], "size": "A4", "color": p["palette"],
+        "offers": {"@type": "Offer", "url": SITE + path, "priceCurrency": "INR", "price": str(PRICE),
+                   "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
+                   "seller": {"@type": "Organization", "name": "ASCENDO"}},
+    }
+    title = f"{n} Poster | A4 Wall Art | ASCENDO"
+    if len(title) > 60:
+        title = f"{n} Poster | ASCENDO"
+    return path, page(path=path, title=title, desc=desc, body=body, og_image=img(p), og_type="product",
+                      jsonld=[product_ld, crumbs_ld(trail)])
+
+# ---------------------------------------------------------------- shop data
+def posters_js():
+    rows = []
+    for p in POSTERS:
+        d = {k: p[k] for k in ("id", "slug", "title", "line", "cat")}
+        if p.get("featured"):
+            d["featured"] = True
+        rows.append("  " + json.dumps(d, ensure_ascii=False))
+    return ("/* ASCENDO poster list for the shop. GENERATED by _src/build_pages.py from _src/posters_data.py.\n"
+            "   Don't edit by hand: edit _src/posters_data.py and rebuild. */\n"
+            "window.ASCENDO_POSTERS = [\n" + ",\n".join(rows) + "\n];\n")
