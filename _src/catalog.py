@@ -1,6 +1,7 @@
 """Category pages, the all-posters page, the custom-posters page and one page per poster."""
 import json
-from layout import page, esc, ICON, SITE, shop_cta
+from layout import page, esc, ICON, SITE, shop_cta, poster_strip
+from category_content import CONTENT
 from posters_data import POSTERS, BY_SLUG, CATEGORIES, name, url
 
 PRICE = 149
@@ -42,6 +43,12 @@ def crumbs_ld(items):
 def itemlist_ld(posters):
     return {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": SITE + url(p), "name": name(p) + " Poster"} for i, p in enumerate(posters)]}
+
+def faq_ld(qas):
+    import re, html as _h
+    clean = lambda s: _h.unescape(re.sub(r"<[^>]+>", "", s))
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": clean(q), "acceptedAnswer": {"@type": "Answer", "text": clean(a)}} for q, a in qas]}
 
 def faq_block(qas):
     items = "".join(f'<details><summary>{esc(q)}</summary><p>{a}</p></details>' for q, a in qas)
@@ -96,6 +103,12 @@ def category(cat):
     items = [p for p in POSTERS if p["cat"] == cat]
     other = "money" if cat == "motivation" else "motivation"
     trail = [("Home", "/"), (c["name"], None)]
+    extra = CONTENT[cat]
+    faqs = extra["faq"] + COMMON_FAQ
+    themes_html = "".join(
+        f'<div class="theme"><div class="theme__text"><h3>{esc(t)}</h3><p>{esc(txt)}</p></div>'
+        f'{poster_strip([(BY_SLUG[s]["id"], BY_SLUG[s]["title"]) for s in slugs])}</div>'
+        for t, txt, slugs in extra["themes"])
     body = f'''<section class="pagehero">
   <div class="wrap">
     {crumbs(trail)}
@@ -109,15 +122,17 @@ def category(cat):
   <div class="wrap">
     <div class="grid">{"".join(card(p, show_cat=False) for p in items)}</div>
     <div class="catswitch">Looking for something else? <a href="{CATEGORIES[other]["path"]}">{CATEGORIES[other]["name"]} →</a> · <a href="/custom-posters/">Custom posters →</a></div>
+    <h2 class="catcopy__h localh">SHOP BY THEME</h2>
+    <div class="themes">{themes_html}</div>
     <div class="catcopy">
-      <div class="prose">{copy["body"]}</div>
-      <div><h2 class="catcopy__h">Questions</h2>{faq_block(COMMON_FAQ)}</div>
+      <div class="prose">{extra["sections"]}</div>
+      <div class="catcopy__side"><h2 class="catcopy__h">Questions</h2>{faq_block(faqs)}</div>
     </div>
     {shop_cta("Open the shop")}
   </div>
 </section>'''
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": c["name"], "url": SITE + c["path"], "description": copy["desc"]},
-          itemlist_ld(items), crumbs_ld(trail)]
+          itemlist_ld(items), crumbs_ld(trail), faq_ld(faqs)]
     return c["path"], page(path=c["path"], title=copy["title"], desc=copy["desc"], body=body,
                            og_image=img(items[0]), jsonld=ld)
 

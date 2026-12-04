@@ -609,3 +609,12 @@ a.contactcard:hover { border-color: rgba(232,176,75,.5); transform: translateY(-
 .areas { display: grid; gap: 16px; margin: 18px 0; }
 .areagroup h3 { font-size: .8rem; letter-spacing: .12em; color: var(--gold); margin: 0 0 8px; font-weight: 700; }
 .areagroup .tagchip { font-size: .8rem; padding: 6px 10px; }
+
+/* Category themes */
+.themes { display: grid; gap: 16px; }
+.theme { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 24px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.theme h3 { font-family: var(--head); font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.05; margin-bottom: 8px; }
+.theme p { color: var(--muted); font-size: .92rem; }
+.theme .ministrip { margin: 0; }
+.catcopy__side { position: sticky; top: calc(var(--header-h) + 24px); }
+@media (max-width: 900px) { .theme { grid-template-columns: 1fr; } .catcopy__side { position: static; } }
