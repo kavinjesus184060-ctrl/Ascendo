@@ -20,7 +20,7 @@ Tip: a UPI **business/merchant** ID works best. Some UPI apps limit "pay" links 
 
 All poster details live in one file: `_src/posters_data.py` (title, line, category, description, meaning, best rooms, colours, style and 3 matching posters).
 
-1. Put two WebP images in `assets/posters/`: `<id>.webp` (720 px wide) and `<id>-sm.webp` (360 px wide).
+1. Save the full-size PNG in `Documents\Ascendo Wall Posters`, then run `python _src/make_images.py`. It makes the watermarked 720 px and 360 px web images (with copyright info inside) in `assets/posters/`. Never upload the full-size originals.
 2. Add an entry to `_src/posters_data.py`.
 3. Run `python _src/build_pages.py`. This updates the shop (`js/posters.js`), the category pages, the poster's own page at `/posters/<slug>/` and the sitemap.
 
@@ -81,3 +81,11 @@ Prices, WhatsApp and Instagram on these pages come from `js/config.js` automatic
 3. Create a free Google Business Profile for ASCENDO (service area: Chennai) and link the website.
 
 Every poster has its own page, e.g. `https://ascendoposters.in/posters/dont-follow-the-crowd/`, which is the best link to share on Instagram.
+
+## Image protection
+
+- Website images are watermarked ("ascendoposters.in"), only 720 px wide (too small for a sharp A4 print) and carry copyright data.
+- Right-click save, drag-and-drop and long-press save are blocked on images.
+- `robots.txt` blocks AI scrapers (GPTBot, CCBot, ClaudeBot, Google-Extended and others). Normal Google Search and Google Images are still allowed.
+- The footer and Terms state that the designs are copyrighted.
+- Nothing can stop a screenshot. If you find a copy being sold, report it to the platform (Instagram, Amazon, Meesho and others have copyright report forms) with a link to your original poster page.

@@ -59,5 +59,7 @@ items = "\n".join(
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
     f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}\n</urlset>\n')
 with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
-    f.write(f"User-agent: *\nAllow: /\nDisallow: /_src/\nDisallow: /suvar/\n\nSitemap: {SITE}/sitemap.xml\n")
+    ai = ["GPTBot", "ChatGPT-User", "CCBot", "Google-Extended", "anthropic-ai", "ClaudeBot", "PerplexityBot", "Bytespider", "Applebot-Extended", "meta-externalagent", "Amazonbot", "Diffbot", "img2dataset"]
+    blocks = "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in ai)
+    f.write(f"# AI scrapers and dataset builders: not allowed to copy our designs\n{blocks}User-agent: *\nAllow: /\nDisallow: /_src/\nDisallow: /suvar/\n\nSitemap: {SITE}/sitemap.xml\n")
 print("wrote sitemap.xml, robots.txt")

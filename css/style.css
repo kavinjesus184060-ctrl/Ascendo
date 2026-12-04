@@ -618,3 +618,6 @@ a.contactcard:hover { border-color: rgba(232,176,75,.5); transform: translateY(-
 .theme .ministrip { margin: 0; }
 .catcopy__side { position: sticky; top: calc(var(--header-h) + 24px); }
 @media (max-width: 900px) { .theme { grid-template-columns: 1fr; } .catcopy__side { position: static; } }
+
+/* Image protection (deterrent): no drag, no selection, no iOS long-press save menu */
+img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

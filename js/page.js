@@ -57,4 +57,7 @@
     btn.addEventListener("click", () => { const o = nav.classList.toggle("is-open"); btn.setAttribute("aria-expanded", o); });
     nav.addEventListener("click", (e) => { if (e.target.closest("a")) { nav.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); } });
   }
+  /* ---------- image protection: no right-click save, drag or long-press on images ---------- */
+  document.addEventListener("contextmenu", (e) => { if (e.target.closest("img")) e.preventDefault(); });
+  document.addEventListener("dragstart", (e) => { if (e.target.closest("img")) e.preventDefault(); });
 })();

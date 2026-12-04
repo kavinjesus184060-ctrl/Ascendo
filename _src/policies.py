@@ -141,7 +141,7 @@ def terms():
 <p>When you send us a photo, quote or design to print, you confirm that <strong>you own it or have permission to use it</strong>, and you're responsible for that content.</p>
 <p>We may refuse to print content that is illegal, hateful, explicit or violent, or that uses someone else's brand, logo, characters, artwork or photos without permission. If we refuse, we'll refund anything you've paid for that poster.</p>"""),
             ("ip", "Our designs", """
-<p>All ASCENDO poster designs, text, images and branding belong to ASCENDO. Buying a poster gives you the physical print for your own use. You may not copy, scan, reproduce, resell or share our designs digitally without our written permission.</p>"""),
+<p>All ASCENDO poster designs, text, images and branding belong to ASCENDO. Buying a poster gives you the physical print for your own use. You may not copy, scan, screenshot, download, reproduce, print, resell or share our designs or website images, or use them to train AI models, without our written permission. Website images are watermarked previews; using them anywhere else is a copyright infringement.</p>"""),
             ("site", "Using our website", """
 <p>Please don't misuse the website, for example by trying to break it, copy it in bulk or use it for anything unlawful.</p>"""),
             ("liability", "Our responsibility", """

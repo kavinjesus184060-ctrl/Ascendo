@@ -318,4 +318,7 @@
   fromHash();
 
   if (isPlaceholder()) console.info("ASCENDO: set whatsappNumber and upiId in js/config.js before going live.");
+  /* ---------- image protection: no right-click save, drag or long-press on images ---------- */
+  document.addEventListener("contextmenu", (e) => { if (e.target.closest("img")) e.preventDefault(); });
+  document.addEventListener("dragstart", (e) => { if (e.target.closest("img")) e.preventDefault(); });
 })();
