@@ -10,7 +10,7 @@ The full-size originals are never uploaded.
 Usage (from the website folder):
   python _src/make_images.py "C:\\Users\\kavin\\Documents\\Ascendo Wall Posters"
 """
-import os, re, sys, unicodedata
+import os, re, sys, unicodedata, zlib
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,21 +32,56 @@ def font(size):
     except OSError:
         return ImageFont.load_default()
 
-def watermark(im):
-    """Small semi-transparent text in the bottom-right corner, with a soft shadow for any background."""
+LOGO = os.path.join(os.path.dirname(HERE), "assets", "brand", "logo-full.png")
+
+def _text_size(f, text):
+    b = ImageDraw.Draw(Image.new("L", (1, 1))).textbbox((0, 0), text, font=f)
+    return b[2] - b[0], b[3] - b[1], b[1]
+
+def watermark(im, image_id):
+    """Stock-photo style watermark:
+    - a large see-through ASCENDO logo across the middle, with "ascendoposters.in" under it
+    - a thin dark strip at the bottom edge with an image ID (left) and the website (right)
+    White with a soft dark shadow, so it shows on dark, bright and light posters."""
     w, h = im.size
-    size = max(11, round(h * 0.0175))
-    f = font(size)
-    box = ImageDraw.Draw(im).textbbox((0, 0), MARK, font=f)
-    tw, th = box[2] - box[0], box[3] - box[1]
-    x, y = w - tw - round(w * 0.03), h - th - round(h * 0.012) - box[1]
     layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    shadow = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).text((x, y), MARK, font=f, fill=(0, 0, 0, 150))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(max(1, size // 6)))
-    ImageDraw.Draw(layer).text((x, y), MARK, font=f, fill=(255, 255, 255, 165))
-    out = Image.alpha_composite(im.convert("RGBA"), shadow)
-    return Image.alpha_composite(out, layer).convert("RGB")
+    soft = max(1, round(w / 300))
+
+    # 1. big centre logo (white, ~40% opacity) + soft shadow
+    logo = Image.open(LOGO).convert("RGBA")
+    lw = round(w * 0.74)
+    lh = round(logo.height * lw / logo.width)
+    alpha = logo.resize((lw, lh), Image.LANCZOS).split()[3]
+    white = Image.new("RGBA", (lw, lh), (255, 255, 255, 0)); white.putalpha(alpha.point(lambda v: int(v * 0.42)))
+    shade = Image.new("RGBA", (lw, lh), (0, 0, 0, 0)); shade.putalpha(alpha.point(lambda v: int(v * 0.30)))
+    shade = shade.filter(ImageFilter.GaussianBlur(soft))
+    x, y = (w - lw) // 2, round(h * 0.55) - lh // 2
+    layer.alpha_composite(shade, (x + soft, y + soft))
+    layer.alpha_composite(white, (x, y))
+
+    # 2. credit line under the logo
+    f = font(max(10, round(h * 0.024)))
+    tw, th, top = _text_size(f, MARK)
+    tx, ty = (w - tw) // 2, y + lh + round(h * 0.018) - top
+    t_shade = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(t_shade).text((tx + soft, ty + soft), MARK, font=f, fill=(0, 0, 0, 90))
+    layer.alpha_composite(t_shade.filter(ImageFilter.GaussianBlur(soft)))
+    ImageDraw.Draw(layer).text((tx, ty), MARK, font=f, fill=(255, 255, 255, 120))
+
+    # 3. bottom ID strip
+    sh = max(14, round(h * 0.03))
+    ImageDraw.Draw(layer).rectangle((0, h - sh, w, h), fill=(0, 0, 0, 170))
+    fs = font(max(8, round(sh * 0.5)))
+    code = f"ASC{zlib.crc32(image_id.encode()) % 10_000_000:07d}"
+    cw, ch, ctop = _text_size(fs, code)
+    pad = round(w * 0.025)
+    cy = h - sh + (sh - ch) // 2 - ctop
+    d = ImageDraw.Draw(layer)
+    d.text((pad, cy), code, font=fs, fill=(255, 255, 255, 215))
+    mw, _, _ = _text_size(fs, MARK)
+    d.text((w - mw - pad, cy), MARK, font=fs, fill=(255, 255, 255, 215))
+
+    return Image.alpha_composite(im.convert("RGBA"), layer).convert("RGB")
 
 def exif():
     e = Image.Exif()
@@ -63,7 +98,7 @@ def main(src):
         im = Image.open(os.path.join(src, f)).convert("RGB")
         for width, suffix, q in ((720, "", 82), (360, "-sm", 78)):
             r = im.resize((width, round(width * im.height / im.width)), Image.LANCZOS)
-            watermark(r).save(os.path.join(OUT, f"{s}{suffix}.webp"), "WEBP", quality=q, method=6, exif=ex)
+            watermark(r, s).save(os.path.join(OUT, f"{s}{suffix}.webp"), "WEBP", quality=q, method=6, exif=ex)
         print("ok", s)
     print(len(files), "posters written to", OUT)
 

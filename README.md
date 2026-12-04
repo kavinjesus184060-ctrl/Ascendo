@@ -84,7 +84,7 @@ Every poster has its own page, e.g. `https://ascendoposters.in/posters/dont-foll
 
 ## Image protection
 
-- Website images are watermarked ("ascendoposters.in"), only 720 px wide (too small for a sharp A4 print) and carry copyright data.
+- Website images carry a full stock-photo style watermark (large see-through ASCENDO logo across the middle plus an ID strip at the bottom), are only 720 px wide (too small for a sharp A4 print) and carry copyright data.
 - Right-click save, drag-and-drop and long-press save are blocked on images.
 - `robots.txt` blocks AI scrapers (GPTBot, CCBot, ClaudeBot, Google-Extended and others). Normal Google Search and Google Images are still allowed.
 - The footer and Terms state that the designs are copyrighted.
