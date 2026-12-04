@@ -7,7 +7,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 from layout import SITE, UPDATED_ISO
-import policies, blog, catalog
+import policies, blog, catalog, local
 from posters_data import POSTERS
 
 def write(path, content):
@@ -30,7 +30,7 @@ for p in blog.POSTS:
     pages[url] = html
 
 # catalogue: categories, all posters, custom, one page per poster
-for fn in (lambda: catalog.category("motivation"), lambda: catalog.category("money"), catalog.all_posters, catalog.custom):
+for fn in (lambda: catalog.category("motivation"), lambda: catalog.category("money"), catalog.all_posters, catalog.custom, local.chennai):
     url, html = fn()
     pages[url] = html
 for p in POSTERS:
@@ -49,7 +49,7 @@ print("wrote js/posters.js")
 urls = ["/"] + list(pages.keys())
 def priority(u):
     if u == "/": return "1.0"
-    if u in ("/motivational-posters/", "/money-posters/", "/custom-posters/", "/posters/"): return "0.9"
+    if u in ("/motivational-posters/", "/money-posters/", "/custom-posters/", "/posters/", "/wall-posters-chennai/"): return "0.9"
     if u.startswith("/posters/"): return "0.8"
     if u.startswith("/blog/"): return "0.6"
     return "0.4"

@@ -598,3 +598,14 @@ a.contactcard:hover { border-color: rgba(232,176,75,.5); transform: translateY(-
   .setbox__head .btn { width: 100%; }
   .facts { grid-template-columns: 100px 1fr; }
 }
+
+/* Chennai landing page */
+.herobtns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.herobtns .btn--wa { margin-top: 0; }
+.localh { margin-top: clamp(40px, 6vw, 64px); }
+.ideagrid--links .idea { transition: border-color .2s, transform .2s; }
+.ideagrid--links .idea:hover { border-color: var(--gold); transform: translateY(-2px); }
+.ideagrid--links .idea strong { color: var(--gold); }
+.areas { display: grid; gap: 16px; margin: 18px 0; }
+.areagroup h3 { font-size: .8rem; letter-spacing: .12em; color: var(--gold); margin: 0 0 8px; font-weight: 700; }
+.areagroup .tagchip { font-size: .8rem; padding: 6px 10px; }

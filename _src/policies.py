@@ -10,7 +10,7 @@ def shipping():
         sections=[
             ("area", "Where we deliver", """
 <p>We currently deliver <strong>only within Chennai and nearby areas</strong>, covering pincodes that start with <strong>600, 601, 602 and 603</strong>. Our checkout only accepts these pincodes.</p>
-<p>Outside Chennai? We're not shipping there yet. Message us on WhatsApp and we'll let you know as soon as we expand.</p>"""),
+<p>See the full list of areas on our <a href="/wall-posters-chennai/">Wall Posters in Chennai</a> page. Outside Chennai? We're not shipping there yet. Message us on WhatsApp and we'll let you know as soon as we expand.</p>"""),
             ("charges", "Delivery charges", """
 <table>
   <thead><tr><th>Order</th><th>Delivery charge</th></tr></thead>
