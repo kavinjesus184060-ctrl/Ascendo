@@ -596,7 +596,9 @@ a.contactcard:hover { border-color: rgba(232,176,75,.5); transform: translateY(-
   .speclist { grid-template-columns: 1fr; }
   .setbox__row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .setbox__head .btn { width: 100%; }
-  .facts { grid-template-columns: 100px 1fr; }
+  .facts { grid-template-columns: 1fr; }
+  .facts dt { padding: 10px 14px 2px; border-bottom: 0; background: transparent; }
+  .facts dd { padding: 2px 14px 12px; }
 }
 
 /* Chennai landing page */
@@ -621,3 +623,44 @@ a.contactcard:hover { border-color: rgba(232,176,75,.5); transform: translateY(-
 
 /* Image protection (deterrent): no drag, no selection, no iOS long-press save menu */
 img { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* ---------- Phone pass: readable text, bigger tap targets, posters not covered ---------- */
+@media (max-width: 640px) {
+  /* 16px inputs stop iPhone from zooming in when a field is tapped */
+  input, select, textarea, .search input, .form input, .pay input { font-size: 16px; }
+  .offerbar { font-size: .74rem; letter-spacing: .04em; line-height: 1.5; padding: 8px 12px; }
+  .eyebrow { font-size: .78rem; }
+  /* quick add becomes a round gold "+" so it no longer hides the poster */
+  .card__quick { font-size: 0; left: auto; right: 8px; bottom: 8px; width: 44px; height: 44px; min-height: 0; padding: 0; border-radius: 50%; background: var(--gold); box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .card__quick span { font-size: 1.6rem; line-height: 1; font-weight: 600; color: var(--gold-ink); }
+  .card__cat { display: none; }
+  .card__title { font-size: .92rem; }
+  .card__title a { display: inline-block; padding-block: 4px; }
+  .card__size { font-size: .76rem; }
+  .steps li { font-size: .74rem; letter-spacing: .06em; }
+  .offer__tag, .badge { font-size: .72rem; }
+  .crumbs { font-size: .85rem; }
+  .crumbs a, .catswitch a, .product__info dd a { display: inline-block; padding-block: 8px; }
+  .catpill { font-size: .82rem; padding: 9px 14px; }
+  .chip { font-size: .8rem; }
+  .nav a { font-size: 1rem; padding: 15px 0; }
+  .logo { padding-block: 10px; }
+  .btn { min-height: 48px; }
+  .citem .qty { height: 42px; }
+  .citem .qty button { width: 40px; font-size: 1.15rem; }
+  .citem__remove { display: inline-block; padding: 8px 0; font-size: .8rem; }
+  .toast { font-size: .88rem; padding: 10px 16px; }
+}
+/* the cart has its own totals and button: don't let the "Added" toast cover the checkout button */
+body:has(.drawer:not([hidden])) .toast { display: none !important; }
+/* phone menu: open right under the header (whatever the offer bar height), solid background */
+@media (max-width: 900px) {
+  .nav { position: absolute; top: 100%; background: var(--bg-2); max-height: calc(100vh - var(--header-h)); overflow-y: auto; box-shadow: 0 18px 30px rgba(0,0,0,.5); }
+}
+/* tablets / small laptops: keep the top menu on one line */
+.nav a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1320px) {
+  .nav { gap: 16px; }
+  .nav a { font-size: .74rem; letter-spacing: .06em; }
+  .header__inner { gap: 16px; }
+}

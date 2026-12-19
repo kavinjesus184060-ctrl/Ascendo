@@ -74,6 +74,8 @@ After editing, rebuild from this folder:
 This rewrites the policy pages, `contact/`, `blog/`, the catalogue pages (`motivational-posters/`, `money-posters/`, `custom-posters/`, `posters/` and every `posters/<slug>/`), `js/posters.js`, `sitemap.xml` and `robots.txt`.
 Prices, WhatsApp and Instagram on these pages come from `js/config.js` automatically.
 
+After changing anything in `css/` or `js/`, raise `ASSET_V` in `_src/layout.py` and the `?v=` numbers in `index.html`, then rebuild. Phones then load the new files instead of an old cached copy.
+
 ## SEO after going live
 
 1. Open Google Search Console (search.google.com/search-console), add `ascendoposters.in` and verify it.

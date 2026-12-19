@@ -5,6 +5,7 @@ import html, json
 SITE = "https://ascendoposters.in"
 UPDATED = "2 December 2026"
 UPDATED_ISO = "2026-12-02"
+ASSET_V = "2026121904"  # bump this (and the ?v= in index.html) after changing css/ or js/ so phones load the new files
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' "
            "fill='%230A0A0A'/%3E%3Cpath d='M20 6 L34 34 H27 L20 19.5 L13 34 H6 Z' fill='%23F2E8D5'/%3E%3Cpath d='M20 6 L24 14 H16 Z' fill='%23E8B04B'/%3E%3C/svg%3E")
@@ -93,7 +94,7 @@ def page(*, path, title, desc, body, og_image="/assets/posters/dont-follow-the-c
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css">{ld}
+  <link rel="stylesheet" href="/css/style.css?v={ASSET_V}">{ld}
 </head>
 <body>
 {header()}
@@ -102,8 +103,8 @@ def page(*, path, title, desc, body, og_image="/assets/posters/dont-follow-the-c
 </main>
 {footer()}
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script src="/js/config.js" defer></script>
-<script src="/js/page.js" defer></script>
+<script src="/js/config.js?v={ASSET_V}" defer></script>
+<script src="/js/page.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 '''
