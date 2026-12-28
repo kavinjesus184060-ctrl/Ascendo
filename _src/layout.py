@@ -3,9 +3,11 @@ Run `python _src/build_pages.py` from the website folder to regenerate the pages
 import html, json
 
 SITE = "https://ascendoposters.in"
-UPDATED = "2 December 2026"
-UPDATED_ISO = "2026-12-02"
-ASSET_V = "2026122802"  # bump this (and the ?v= in index.html) after changing css/ or js/ so phones load the new files
+UPDATED = "28 December 2026"
+UPDATED_ISO = "2026-12-28"
+from business import CERT_READY, CERT_PATH
+CERT_LINK = f'<a href="{CERT_PATH}">Dark pattern self-audit certificate</a>' if CERT_READY else ""
+ASSET_V = "2026122803"  # bump this (and the ?v= in index.html) after changing css/ or js/ so phones load the new files
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' "
            "fill='%230A0A0A'/%3E%3Cpath d='M20 6 L34 34 H27 L20 19.5 L13 34 H6 Z' fill='%23F2E8D5'/%3E%3Cpath d='M20 6 L24 14 H16 Z' fill='%23E8B04B'/%3E%3C/svg%3E")
@@ -22,7 +24,7 @@ def esc(s):
 
 def header():
     return f'''<div class="offerbar">
-  <p><strong>LAUNCH OFFER</strong> · ANY <span data-bundle-qty>3</span> POSTERS <span data-bundle>₹399</span> + FREE DELIVERY <a href="/#shop">SHOP NOW →</a></p>
+  <p><strong>OFFER</strong> · ANY <span data-bundle-qty>3</span> POSTERS <span data-bundle>₹399</span> + FREE DELIVERY <a href="/#shop">SHOP NOW →</a></p>
 </div>
 <header class="header" id="top">
   <div class="header__inner wrap">
@@ -57,7 +59,7 @@ def footer():
       <div class="footer__cols footer__cols--4">
         <div><h4>Shop</h4><a href="/motivational-posters/">Motivational posters</a><a href="/money-posters/">Money posters</a><a href="/custom-posters/">Custom posters</a><a href="/posters/">All posters</a></div>
         <div><h4>Help</h4><a href="/#how">How to order</a><a href="/wall-posters-chennai/">Wall posters in Chennai</a><a href="/shipping/">Shipping</a><a href="/refunds/">Refunds &amp; replacement</a><a href="/contact/">Contact us</a></div>
-        <div><h4>Company</h4><a href="/blog/">Blog</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of service</a></div>
+        <div><h4>Company</h4><a href="/blog/">Blog</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of service</a><a href="/terms/#grievance">Complaints &amp; grievance officer</a>{CERT_LINK}</div>
         <div><h4>Follow</h4><a href="#" data-instagram>Instagram</a><a href="#" data-whatsapp>WhatsApp</a></div>
       </div>
     </div>
@@ -67,7 +69,7 @@ def footer():
     </div>
     <p class="footer__copy">© <span id="year">2026</span> ASCENDO · ascendoposters.in · All poster designs and images are copyrighted. Copying, reproducing or reselling them is not allowed. <a href="/terms/#ip">Terms</a></p>
   </div>
-</footer>'''
+</footer>'''.replace("{CERT_LINK}", CERT_LINK)
 
 def page(*, path, title, desc, body, og_image="/assets/posters/dont-follow-the-crowd.webp", jsonld=None, og_type="website"):
     url = SITE + path

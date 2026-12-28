@@ -264,6 +264,7 @@
     if (!orderId || store.get("ascendo-order-sig", "") !== sig) { orderId = newOrderId(); store.set("ascendo-order-id", orderId); store.set("ascendo-order-sig", sig); }
     $("#orderId").textContent = orderId;
     $("#payAmount").textContent = rs(t.total);
+    $("#paySplit").textContent = `Posters ${rs(t.subtotal)} + delivery ${t.delivery ? rs(t.delivery) : "FREE"} · all taxes included`;
     $("#vpa").textContent = C.upiId;
     const upi = `upi://pay?pa=${encodeURIComponent(C.upiId)}&pn=${encodeURIComponent(C.upiName)}&am=${t.total.toFixed(2)}&cu=INR&tn=${encodeURIComponent(orderId)}`;
     $("#upiBtn").href = upi;

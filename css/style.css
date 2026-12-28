@@ -664,3 +664,9 @@ body:has(.drawer:not([hidden])) .toast { display: none !important; }
   .nav a { font-size: .74rem; letter-spacing: .06em; }
   .header__inner { gap: 16px; }
 }
+
+/* Price, tax and terms notes (e-commerce rules) */
+.pricenote { font-size: .84rem; color: var(--muted); margin-top: 6px; }
+.form__terms, .pay__split { font-size: .82rem; color: var(--muted); }
+.form__terms a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.pay__split { margin: -2px 0 14px; }

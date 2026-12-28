@@ -1,5 +1,6 @@
 """Policy + contact page content. Edit the wording here, then run build_pages.py."""
-from layout import legal, page, ICON, SITE
+from layout import legal, page, esc, ICON, SITE
+from business import LEGAL_NAME, ADDRESS, EMAIL, AUDIT_APPROVED_ON
 
 def shipping():
     return legal(
@@ -44,24 +45,29 @@ def refunds():
         intro="If something's wrong with your order, we'll make it right. Here's exactly how it works.",
         sections=[
             ("damaged", "Damaged, wrong or faulty posters", """
-<p>If your poster arrives <strong>damaged</strong>, you receive the <strong>wrong design</strong>, or there's a clear <strong>printing defect</strong>, we'll send a <strong>free replacement</strong>.</p>
+<p>If your poster arrives <strong>damaged</strong>, you receive the <strong>wrong design</strong>, there's a clear <strong>printing defect</strong>, or it's <strong>not what we showed or agreed</strong>, we'll send a <strong>free replacement</strong>.</p>
 <ol>
-  <li>Message us on WhatsApp <strong>within 48 hours of delivery</strong>.</li>
+  <li>Message us on WhatsApp, <strong>within 48 hours of delivery</strong> if you can. It helps us claim from the courier. If you find a real problem later, still tell us.</li>
   <li>Share your <strong>order ID</strong> and clear <strong>photos</strong> of the poster and the packaging.</li>
-  <li>We'll confirm and send the replacement at no extra cost. If we can't replace it, we'll refund the amount you paid for that poster.</li>
-</ol>"""),
+  <li>We'll confirm and send the replacement at no extra cost. If we can't replace it, or you'd rather not have a replacement, we'll refund the amount you paid for that poster.</li>
+</ol>
+<p>If we ask for the poster back, <strong>we pay the return shipping</strong>. You never pay to return a damaged, wrong or faulty poster.</p>"""),
+            ("late", "Late delivery", """
+<p>If your order arrives later than the delivery time we gave you, you can <strong>refuse it or return it for a full refund</strong>, including delivery. This doesn't apply when the delay was caused by something outside our control, such as a flood, a strike or a government restriction. We'll tell you on WhatsApp if that happens.</p>"""),
             ("change", "Change of mind", """
 <p>Because each poster is printed for your order, we <strong>can't accept returns or give refunds for change of mind</strong> once an order has been dispatched. Please check your designs and quantities before paying.</p>"""),
             ("cancel", "Cancelling an order", """
 <ul>
-  <li><strong>Before dispatch:</strong> message us on WhatsApp and we'll cancel and give you a <strong>full refund</strong>.</li>
+  <li><strong>Before dispatch:</strong> message us on WhatsApp and we'll cancel and give you a <strong>full refund</strong>. There's no cancellation charge.</li>
   <li><strong>After dispatch:</strong> the order can't be cancelled.</li>
 </ul>"""),
             ("custom", "Custom posters", """
-<p>Custom posters are made just for you. Once you've <strong>approved the preview</strong> and we've printed it, we can't refund or cancel it. This doesn't apply to damage in delivery or printing defects, which we always replace.</p>
+<p>Custom posters are made just for you. Once you've <strong>approved the preview</strong> and we've printed it, we can't refund or cancel it. This doesn't apply if the poster is damaged, faulty, late or different from the preview you approved. Then the same replacement and refund rules above apply.</p>
 <p>Image quality depends on the file you send. We'll warn you if your image looks too small or blurry before printing.</p>"""),
             ("colour", "Colours on screen vs print", """
 <p>Every screen shows colours a little differently, so a printed poster can look slightly different from what you see on your phone. Small colour differences are normal and aren't treated as a defect.</p>"""),
+            ("warranty", "Exchange &amp; warranty", """
+<p>We exchange posters only for the reasons above. Posters are paper prints, so there's no separate warranty or guarantee beyond this policy and your rights under Indian consumer law.</p>"""),
             ("how", "How refunds are paid", """
 <p>Approved refunds are sent back to the <strong>same UPI account you paid from</strong>, usually within <strong>5–7 working days</strong>. We'll share the refund reference on WhatsApp.</p>"""),
         ])
@@ -125,13 +131,14 @@ def terms():
 <p>We sell <strong>A4 (210 × 297 mm) printed posters</strong>, unframed, and custom posters printed from your own files. Images on the website are digital previews. The printed poster may look slightly different in colour and texture.</p>"""),
             ("prices", "Prices &amp; offers", """
 <ul>
-  <li>All prices are in Indian Rupees (₹). The price shown in your cart when you pay is the price you pay.</li>
+  <li>All prices are in Indian Rupees (₹) and <strong>include all taxes</strong>. Delivery is the only extra charge, and the cart shows it before you pay. The price shown in your cart when you pay is the price you pay.</li>
   <li>Current pricing: <span data-price>₹149</span> per poster, any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span>, delivery <span data-delivery>₹40</span> for 1–2 posters and free for <span data-free-qty>3</span> or more.</li>
   <li>We may change prices or end offers at any time. Changes don't affect orders already confirmed.</li>
 </ul>"""),
             ("orders", "Orders &amp; payment", """
 <ul>
-  <li>Orders are paid in advance by <strong>UPI</strong>.</li>
+  <li>Orders are paid in advance by <strong>UPI</strong>. We don't add any payment fee, and there are no subscriptions or automatic payments.</li>
+  <li>UPI payments are protected by the UPI PIN in your own app. If money leaves your account but the payment fails, contact your bank or UPI app, and message us so we can check too.</li>
   <li>Your order is <strong>confirmed only after we verify your payment</strong> and confirm on WhatsApp.</li>
   <li>We may decline or cancel an order, for example if the address is outside our delivery area or the payment can't be verified. If you've already paid, we'll refund you in full.</li>
 </ul>"""),
@@ -149,7 +156,8 @@ def terms():
             ("law", "Governing law", """
 <p>These terms are governed by the laws of India. Any disputes will be handled by the courts in Chennai, Tamil Nadu.</p>"""),
             ("grievance", "Contact &amp; grievances", """
-<p>For any complaint or grievance, please contact our Grievance Officer. We'll acknowledge your complaint within 48 hours and resolve it within one month.</p>
+<p>For any complaint or grievance, please contact our Grievance Officer. Within 48 hours we'll acknowledge your complaint and send you a <strong>complaint number</strong> and a <strong>copy of the complaint as we recorded it</strong>. Use the number to ask for an update at any time. We'll resolve it within one month.</p>
+<p>You can also call the <strong>National Consumer Helpline on 1915</strong> or use <a href="https://consumerhelpline.gov.in/" rel="noopener">consumerhelpline.gov.in</a>.</p>
 <table>
   <tbody>
     <tr><th scope="row">Grievance Officer</th><td>Kavin, Founder, ASCENDO</td></tr>
@@ -161,6 +169,13 @@ def terms():
         ])
 
 def contact():
+    EMAIL_ROW = f'\n          <tr><th scope="row">Email</th><td><a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a></td></tr>' if EMAIL else ""
+    facts = [("Seller", LEGAL_NAME and f"{LEGAL_NAME}, trading as ASCENDO"), ("Address", ADDRESS), ("Website", "ascendoposters.in"),
+             ("Mobile", "+91 70102 66975"), ("Email", EMAIL)]
+    BUSINESS = ""
+    if LEGAL_NAME:
+        rows = "".join(f'<tr><th scope="row">{k}</th><td>{esc(v)}</td></tr>' for k, v in facts if v)
+        BUSINESS = f'<h2 class="contact__h2" id="business">Business details</h2><div class="prose"><table><tbody>{rows}</tbody></table></div>\n\n    '
     body = f'''<section class="pagehero">
   <div class="wrap">
     <p class="eyebrow"><span class="dot"></span> HELP · CONTACT</p>
@@ -207,14 +222,15 @@ def contact():
       </a>
     </div>
 
-    <h2 class="contact__h2">Support hours &amp; grievances</h2>
+    {BUSINESS}<h2 class="contact__h2">Support hours &amp; grievances</h2>
     <div class="prose">
       <p>We reply on WhatsApp <strong>Monday to Saturday, 10 AM – 7 PM</strong>. Messages sent outside these hours are answered the next working day.</p>
       <table>
         <tbody>
           <tr><th scope="row">Grievance Officer</th><td>Kavin, Founder, ASCENDO</td></tr>
           <tr><th scope="row">WhatsApp</th><td><a href="#" data-whatsapp="Hi Kavin, I have a complaint about my ASCENDO order. Order ID: "><span data-wa-number>+91 70102 66975</span></a></td></tr>
-          <tr><th scope="row">Response</th><td>Acknowledged within 48 hours, resolved within one month</td></tr>
+          <tr><th scope="row">Response</th><td>Complaint number and a copy of your complaint within 48 hours, resolved within one month</td></tr>{EMAIL_ROW}
+          <tr><th scope="row">National Consumer Helpline</th><td>1915</td></tr>
         </tbody>
       </table>
     </div>
@@ -227,3 +243,35 @@ def contact():
     return page(path="/contact/", title="Contact ASCENDO | Poster Orders & Custom Prints, Chennai",
                 desc="Contact ASCENDO on WhatsApp for poster orders, delivery updates, custom A4 prints and bulk orders across Tamil Nadu.",
                 body=body)
+
+def certificate():
+    """Yearly dark-pattern self-audit certificate. Built only after the owner approves it (see business.py)."""
+    checks = [
+        ("False urgency", "No countdowns, fake stock numbers or fake popularity claims."),
+        ("Basket sneaking", "Nothing is added to the cart unless the customer adds it."),
+        ("Confirm shaming", "No wording that shames a customer for saying no."),
+        ("Forced action", "No account, app or newsletter is needed to order."),
+        ("Subscription trap", "We sell no subscriptions."),
+        ("Interface interference", "Prices, delivery charges and the close, remove and back buttons are clearly visible."),
+        ("Bait and switch", "The design, size and price ordered are the ones we supply."),
+        ("Drip pricing", "Delivery is stated on product pages, and the full total is shown before payment."),
+        ("Disguised advertisement", "No third-party adverts, sponsored listings or fake reviews."),
+        ("Nagging", "No repeated pop-ups or notifications."),
+        ("Trick question", "No confusing choices or pre-ticked boxes."),
+        ("SaaS billing", "No recurring or automatic payments."),
+        ("Rogue malware", "No fake virus alerts or unwanted downloads."),
+    ]
+    rows = "".join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in checks)
+    return legal(
+        path="/dark-pattern-certificate/", eyebrow="COMPANY · SELF-AUDIT", h1="DARK PATTERN SELF-AUDIT CERTIFICATE",
+        title="Dark Pattern Self-Audit Certificate | ASCENDO",
+        desc="ASCENDO's yearly self-audit certificate under the Consumer Protection (E-Commerce) Rules and the Dark Patterns Guidelines, 2023.",
+        intro="We check our website every year so that nothing on it tricks or pressures you into buying.",
+        sections=[
+            ("certificate", "Certificate", f"""
+<p>I, <strong>{esc(LEGAL_NAME)}</strong>, owner of ASCENDO, certify that a self-audit of <strong>ascendoposters.in</strong> was carried out against the Guidelines for Prevention and Regulation of Dark Patterns, 2023, and that the website was found to be free of the dark patterns listed in them.</p>
+<p>Date: <strong>{esc(AUDIT_APPROVED_ON)}</strong>. This is our own self-audit, not a government approval. We repeat it every year.</p>"""),
+            ("checks", "What we checked", f"<table><tbody>{rows}</tbody></table>"),
+            ("report", "Seen something misleading?", """
+<p>Please tell our <a href="/terms/#grievance">Grievance Officer</a>.</p>"""),
+        ])

@@ -91,3 +91,7 @@ Every poster has its own page, e.g. `https://ascendoposters.in/posters/dont-foll
 - `robots.txt` blocks AI scrapers (GPTBot, CCBot, ClaudeBot, Google-Extended and others). Normal Google Search and Google Images are still allowed.
 - The footer and Terms state that the designs are copyrighted.
 - Nothing can stop a screenshot. If you find a copy being sold, report it to the platform (Instagram, Amazon, Meesho and others have copyright report forms) with a link to your original poster page.
+
+## Business details and yearly self-audit
+
+Legal name, address, email and the dark-pattern audit date live in `_src/business.py`. Only the owner fills them in. Empty values stay hidden, and the certificate page is built only after the audit date and legal name are added. Rebuild after editing, and repeat the audit every year.

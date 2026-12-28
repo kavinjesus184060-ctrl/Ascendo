@@ -251,6 +251,7 @@ def poster(p):
         <h1>{esc(n)} <span>Poster</span></h1>
         <p class="product__line">“{esc(p["line"])}”</p>
         <p class="product__price"><span data-price>₹{PRICE}</span> <small>· Any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> + free delivery</small></p>
+        <p class="pricenote">Price includes all taxes. Delivery is <span data-delivery>₹40</span> for 1–2 posters, free on <span data-free-qty>3</span>+.</p>
         <div class="product__btns">
           <button class="btn btn--gold" type="button" data-add-cart="{p['id']}" data-toast="Added “{esc(n)}” to your cart">Add to cart</button>
           <a class="btn btn--wa" href="#" data-whatsapp="{esc(wa_msg)}">{WA_ICON}<span>Order on WhatsApp</span></a>
@@ -280,9 +281,12 @@ def poster(p):
         <dt>Style</dt><dd>{esc(p["style"])}</dd>
         <dt>Colours</dt><dd>{esc(p["palette"])}</dd>
         <dt>Size</dt><dd>A4 (210 × 297 mm / 8.3 × 11.7 in)</dd>
+        <dt>Quantity</dt><dd>1 poster</dd>
+        <dt>MRP</dt><dd><span data-price>₹{PRICE}</span>, including all taxes</dd>
+        <dt>Made in</dt><dd>India</dd>
         <dt>Frame</dt><dd>Unframed, fits any A4 frame</dd>
         <dt>Delivery</dt><dd>Anywhere in Tamil Nadu · <span data-delivery>₹40</span>, free on 3+ posters · <a href="/shipping/">details</a></dd>
-        <dt>Replacement</dt><dd>Damaged in delivery? Free replacement · <a href="/refunds/">details</a></dd>
+        <dt>Replacement</dt><dd>Damaged, faulty or not as shown? Free replacement or refund · <a href="/refunds/">details</a></dd>
       </dl>
     </div>
 

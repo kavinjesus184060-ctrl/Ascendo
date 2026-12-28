@@ -6,7 +6,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-from layout import SITE, UPDATED_ISO
+import re
+from layout import SITE, UPDATED_ISO, CERT_LINK
+from business import CERT_READY, CERT_PATH
 import policies, blog, catalog, local
 from posters_data import POSTERS
 
@@ -25,6 +27,8 @@ pages = {
     "/contact/": policies.contact(),
     "/blog/": blog.index(),
 }
+if CERT_READY:
+    pages[CERT_PATH] = policies.certificate()
 for p in blog.POSTS:
     url, html = blog.article(p)
     pages[url] = html
@@ -39,6 +43,13 @@ for p in POSTERS:
 
 for path, html in pages.items():
     write(path, html)
+
+# certificate link in the hand-written home page footer
+home = os.path.join(ROOT, "index.html")
+with open(home, encoding="utf-8", newline="") as f: h = f.read()
+h2 = re.sub(r"<!--cert-->.*?<!--/cert-->", lambda m: f"<!--cert-->{CERT_LINK}<!--/cert-->", h, flags=re.S)
+if h2 != h:
+    with open(home, "w", encoding="utf-8", newline="") as f: f.write(h2)
 
 # shop data for the home page
 with open(os.path.join(ROOT, "js", "posters.js"), "w", encoding="utf-8", newline="\n") as f:
