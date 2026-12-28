@@ -9,8 +9,8 @@ def shipping():
         intro="Everything about how your posters reach you: where we deliver, how much it costs and how long it takes.",
         sections=[
             ("area", "Where we deliver", """
-<p>We deliver <strong>anywhere in Tamil Nadu</strong>, from Chennai to Coimbatore, Madurai, Tiruchirappalli, Salem, Tirunelveli, Kanniyakumari and every town and village in between. Our checkout accepts pincodes starting <strong>600 to 643</strong>.</p>
-<p>In Chennai? See our <a href="/wall-posters-chennai/">Wall Posters in Chennai</a> page. Outside Tamil Nadu? We're not shipping there yet. Message us on WhatsApp and we'll let you know as soon as we expand.</p>"""),
+<p>We deliver <strong>anywhere in Tamil Nadu</strong>, from Chennai to Coimbatore, Madurai, Tiruchirappalli, Salem, Tirunelveli, Kanniyakumari and every town and village in between. Our checkout accepts pincodes starting <strong>600 to 643</strong>, except Puducherry and Karaikal pincodes. A few of those are shared with nearby Tamil Nadu villages, so if yours is blocked and your address is in Tamil Nadu, message us on WhatsApp.</p>
+<p>In Chennai? See our <a href="/wall-posters-chennai/">Wall Posters in Chennai</a> page. Outside Tamil Nadu, including Puducherry and Karaikal? We're not shipping there yet. Message us on WhatsApp and we'll let you know as soon as we expand.</p>"""),
             ("charges", "Delivery charges", """
 <table>
   <thead><tr><th>Order</th><th>Delivery charge</th></tr></thead>

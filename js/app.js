@@ -246,6 +246,7 @@
     if (!data.city) { bad("city"); msg = msg || "Please enter your city or town."; }
     if (!/^\d{6}$/.test(data.pincode)) { bad("pincode"); msg = msg || "Please enter a 6-digit pincode."; }
     else if (+data.pincode.slice(0, 3) < C.pincodeRange[0] || +data.pincode.slice(0, 3) > C.pincodeRange[1]) { bad("pincode"); msg = msg || "Sorry, we deliver only within Tamil Nadu right now."; }
+    else if (C.blockedPincodes.includes(+data.pincode)) { bad("pincode"); msg = msg || "Sorry, we can't deliver to Puducherry or Karaikal pincodes. If your address is in Tamil Nadu, please message us on WhatsApp."; }
     err.textContent = msg; err.hidden = !msg;
     if (!msg) { data.phone = phone; store.set("ascendo-customer", data); }
     return !msg;

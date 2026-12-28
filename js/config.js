@@ -25,5 +25,14 @@ window.ASCENDO_CONFIG = {
 
   // First 3 digits of the pincodes we deliver to, from-to (600-643 = Tamil Nadu).
   // Orders with other pincodes are blocked.
-  pincodeRange: [600, 643]
+  pincodeRange: [600, 643],
+
+  // Puducherry and Karaikal pincodes: blocked, because a sale outside Tamil Nadu can need GST registration.
+  // The second and third rows are shared with nearby Tamil Nadu villages; those customers are asked to use WhatsApp.
+  blockedPincodes: [
+    605001, 605002, 605003, 605004, 605005, 605006, 605007, 605008, 605009, 605010, 605011, 605012, 605013, 605014,
+    605101, 605102, 605104, 605105, 605106, 605107, 605110, 605111, 605501, 605502,
+    607402, 607403,
+    609601, 609602, 609603, 609604, 609605, 609606, 609607, 609609
+  ]
 };
