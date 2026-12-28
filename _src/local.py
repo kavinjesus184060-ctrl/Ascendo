@@ -25,7 +25,7 @@ FAQ = [
     ("How much does delivery cost?",
      "₹40 for 1–2 posters, and free when you order 3 or more. Any 3 posters cost ₹399 in total."),
     ("Which areas do you deliver to?",
-     "All of Chennai and nearby areas with pincodes starting 600, 601, 602 or 603, from Tambaram and OMR to Anna Nagar, Avadi and Perambur."),
+     "All of Chennai and nearby areas with pincodes starting 600, 601, 602 or 603, from Tambaram and OMR to Anna Nagar, Avadi and Perambur. We also deliver everywhere else in Tamil Nadu."),
     ("Do you offer cash on delivery?",
      "Not at the moment. We take UPI payments (GPay, PhonePe, Paytm and others) before dispatch, so we can keep prices low."),
     ("Can you print my own photo or design?",
@@ -72,7 +72,7 @@ def chennai():
         <h2>Delivered across Chennai</h2>
         <p>We deliver to <strong>every pincode starting 600, 601, 602 and 603</strong>. That covers the whole city and nearby areas, including:</p>
         <div class="areas">{areas}</div>
-        <p>Not sure about your area? Type your pincode at checkout, or message us on WhatsApp and we'll confirm.</p>
+        <p>Outside Chennai? We deliver <strong>everywhere else in Tamil Nadu</strong> too, at the same price, usually in 4–7 days. See our <a href="/shipping/">shipping page</a>.</p>
       </div>
       <div>
         <h2 class="catcopy__h">Delivery charges</h2>
@@ -121,8 +121,8 @@ def chennai():
     store_ld = {
         "@context": "https://schema.org", "@type": "OnlineStore", "name": "ASCENDO",
         "url": SITE + "/", "logo": SITE + "/assets/brand/icon-180.png",
-        "description": "Premium A4 motivational, money mindset and custom wall posters, delivered across Chennai.",
-        "areaServed": {"@type": "City", "name": "Chennai", "containedInPlace": {"@type": "State", "name": "Tamil Nadu"}},
+        "description": "Premium A4 motivational, money mindset and custom wall posters, delivered across Tamil Nadu.",
+        "areaServed": {"@type": "State", "name": "Tamil Nadu"},
         "contactPoint": {"@type": "ContactPoint", "telephone": "+91-70102-66975", "contactType": "customer service",
                          "areaServed": "IN", "hoursAvailable": {"@type": "OpeningHoursSpecification",
                          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],

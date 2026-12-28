@@ -80,7 +80,7 @@ After changing anything in `css/` or `js/`, raise `ASSET_V` in `_src/layout.py` 
 
 1. Open Google Search Console (search.google.com/search-console), add `ascendoposters.in` and verify it.
 2. Submit `https://ascendoposters.in/sitemap.xml`.
-3. Create a free Google Business Profile for ASCENDO (service area: Chennai) and link the website.
+3. Create a free Google Business Profile for ASCENDO (service area: Tamil Nadu) and link the website.
 
 Every poster has its own page, e.g. `https://ascendoposters.in/posters/dont-follow-the-crowd/`, which is the best link to share on Instagram.
 

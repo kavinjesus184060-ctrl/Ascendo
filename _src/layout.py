@@ -5,7 +5,7 @@ import html, json
 SITE = "https://ascendoposters.in"
 UPDATED = "2 December 2026"
 UPDATED_ISO = "2026-12-02"
-ASSET_V = "2026121904"  # bump this (and the ?v= in index.html) after changing css/ or js/ so phones load the new files
+ASSET_V = "2026122801"  # bump this (and the ?v= in index.html) after changing css/ or js/ so phones load the new files
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' "
            "fill='%230A0A0A'/%3E%3Cpath d='M20 6 L34 34 H27 L20 19.5 L13 34 H6 Z' fill='%23F2E8D5'/%3E%3Cpath d='M20 6 L24 14 H16 Z' fill='%23E8B04B'/%3E%3C/svg%3E")
@@ -56,7 +56,7 @@ def footer():
       </div>
       <div class="footer__cols footer__cols--4">
         <div><h4>Shop</h4><a href="/motivational-posters/">Motivational posters</a><a href="/money-posters/">Money posters</a><a href="/custom-posters/">Custom posters</a><a href="/posters/">All posters</a></div>
-        <div><h4>Help</h4><a href="/#how">How to order</a><a href="/wall-posters-chennai/">Delivery in Chennai</a><a href="/shipping/">Shipping</a><a href="/refunds/">Refunds &amp; replacement</a><a href="/contact/">Contact us</a></div>
+        <div><h4>Help</h4><a href="/#how">How to order</a><a href="/wall-posters-chennai/">Wall posters in Chennai</a><a href="/shipping/">Shipping</a><a href="/refunds/">Refunds &amp; replacement</a><a href="/contact/">Contact us</a></div>
         <div><h4>Company</h4><a href="/blog/">Blog</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of service</a></div>
         <div><h4>Follow</h4><a href="#" data-instagram>Instagram</a><a href="#" data-whatsapp>WhatsApp</a></div>
       </div>
@@ -144,7 +144,7 @@ def shop_cta(text="Shop all posters"):
     return f'''<div class="ctabox">
   <div>
     <p class="ctabox__title">Build your wall with ASCENDO</p>
-    <p>Premium A4 posters, <span data-price>₹149</span> each, or any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> with free Chennai delivery. Pay by UPI, order on WhatsApp.</p>
+    <p>Premium A4 posters, <span data-price>₹149</span> each, or any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> with free delivery across Tamil Nadu. Pay by UPI, order on WhatsApp.</p>
   </div>
   <a class="btn btn--gold" href="/#shop">{esc(text)}</a>
 </div>'''

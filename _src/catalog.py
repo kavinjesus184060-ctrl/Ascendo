@@ -57,7 +57,7 @@ def faq_block(qas):
 COMMON_FAQ = [
     ("What size are the posters?", "Every ASCENDO poster is A4 (210 × 297 mm), printed in rich full colour and packed flat so it arrives without creases."),
     ("Do they come framed?", "No, posters are sold unframed. Any standard A4 frame fits perfectly. See our <a href=\"/blog/a4-poster-size-guide/\">A4 size guide</a>."),
-    ("How much is delivery in Chennai?", "₹40 for 1–2 posters, and <strong>free</strong> when you order 3 or more. Any 3 posters cost ₹399. See <a href=\"/shipping/\">shipping</a>."),
+    ("How much is delivery in Tamil Nadu?", "₹40 for 1–2 posters, and <strong>free</strong> when you order 3 or more. Any 3 posters cost ₹399. See <a href=\"/shipping/\">shipping</a>."),
     ("How do I pay?", "By UPI (GPay, PhonePe, Paytm or any UPI app). Add posters to your cart, pay, then send the order to us on WhatsApp."),
 ]
 
@@ -65,7 +65,7 @@ COMMON_FAQ = [
 CAT_COPY = {
     "motivation": dict(
         title="Motivational Posters for Study Room, Gym & Bedroom | ASCENDO",
-        desc="Cinematic A4 motivational wall posters for your study room, gym, bedroom and office. ₹149 each, any 3 for ₹399 with free Chennai delivery.",
+        desc="Cinematic A4 motivational wall posters for your study room, gym, bedroom and office. ₹149 each, any 3 for ₹399 with free delivery across Tamil Nadu.",
         h1="MOTIVATIONAL POSTERS",
         intro="Cinematic A4 posters about discipline, courage and never giving up. Each design tells one clear story, so your wall pushes you every time you look at it.",
         body="""
@@ -78,11 +78,11 @@ CAT_COPY = {
   <li><strong>Bedroom:</strong> <a href="/posters/who-you-could-be/">Who You Could Be.</a>, <a href="/posters/comfort-is-a-cage/">Comfort Is a Cage.</a> and <a href="/posters/dont-follow-the-crowd/">Don't Follow the Crowd.</a> The first thing you see every morning.</li>
   <li><strong>Comeback season:</strong> <a href="/posters/broken-not-finished/">Broken. Not Finished.</a>, <a href="/posters/pressure-makes-diamonds/">Pressure Makes Diamonds.</a> and <a href="/posters/endure/">Endure.</a></li>
 </ul>
-<p>Pick any three and they're <strong>₹399 with free delivery</strong> anywhere in Chennai. Read more ideas in <a href="/blog/motivational-posters-for-study-room/">Motivational Posters for Your Study Room</a>.</p>""",
+<p>Pick any three and they're <strong>₹399 with free delivery</strong> anywhere in Tamil Nadu. Read more ideas in <a href="/blog/motivational-posters-for-study-room/">Motivational Posters for Your Study Room</a>.</p>""",
     ),
     "money": dict(
         title="Money & Hustle Posters for Office & Shop | ASCENDO",
-        desc="Money mindset and hustle A4 wall posters for offices, shops, startups and home workspaces. ₹149 each, any 3 for ₹399 with free Chennai delivery.",
+        desc="Money mindset and hustle A4 wall posters for offices, shops, startups and home workspaces. ₹149 each, any 3 for ₹399 with free delivery across Tamil Nadu.",
         h1="MONEY & HUSTLE POSTERS",
         intro="Ambition on your wall. Premium black, gold and bold-colour A4 posters about building, owning and levelling up, for offices, shops and home workspaces.",
         body="""
@@ -115,7 +115,7 @@ def category(cat):
     <p class="eyebrow"><span class="dot"></span> {len(items)} DESIGNS · A4 · <span data-price>₹149</span> EACH</p>
     <h1>{copy["h1"]}</h1>
     <p class="pagehero__sub">{copy["intro"]}</p>
-    <div class="catpills"><span class="catpill">Any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> + free delivery</span><span class="catpill">Pay by UPI</span><span class="catpill">Chennai delivery</span></div>
+    <div class="catpills"><span class="catpill">Any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> + free delivery</span><span class="catpill">Pay by UPI</span><span class="catpill">Tamil Nadu delivery</span></div>
   </div>
 </section>
 <section class="pagebody">
@@ -151,7 +151,7 @@ def all_posters():
     {crumbs(trail)}
     <p class="eyebrow"><span class="dot"></span> {len(POSTERS)} ORIGINAL DESIGNS</p>
     <h1>ALL POSTERS</h1>
-    <p class="pagehero__sub">Every ASCENDO design in one place: motivational and money mindset A4 wall posters, <span data-price>₹149</span> each or any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> with free Chennai delivery.</p>
+    <p class="pagehero__sub">Every ASCENDO design in one place: motivational and money mindset A4 wall posters, <span data-price>₹149</span> each or any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> with free delivery across Tamil Nadu.</p>
   </div>
 </section>
 <section class="pagebody">
@@ -161,7 +161,7 @@ def all_posters():
 </section>'''
     ld = [itemlist_ld(POSTERS), crumbs_ld(trail)]
     return "/posters/", page(path="/posters/", title="All Wall Posters: Motivational & Money A4 Posters | ASCENDO",
-                             desc="Browse all 36 ASCENDO A4 wall posters: motivational and money mindset designs, ₹149 each, any 3 for ₹399 with free Chennai delivery.",
+                             desc="Browse all 36 ASCENDO A4 wall posters: motivational and money mindset designs, ₹149 each, any 3 for ₹399 with free delivery across Tamil Nadu.",
                              body=body, jsonld=ld)
 
 # ---------------------------------------------------------------- custom
@@ -171,9 +171,9 @@ def custom():
     body = f'''<section class="pagehero">
   <div class="wrap">
     {crumbs(trail)}
-    <p class="eyebrow"><span class="dot"></span> CUSTOM PRINTS · CHENNAI</p>
+    <p class="eyebrow"><span class="dot"></span> CUSTOM PRINTS · TAMIL NADU</p>
     <h1>CUSTOM POSTERS</h1>
-    <p class="pagehero__sub">Your photo, quote, artwork or goal list, printed as a premium A4 poster and delivered across Chennai. Same price as our designs: <span data-price>₹149</span> each, or any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> with free delivery.</p>
+    <p class="pagehero__sub">Your photo, quote, artwork or goal list, printed as a premium A4 poster and delivered across Tamil Nadu. Same price as our designs: <span data-price>₹149</span> each, or any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> with free delivery.</p>
     <a class="btn btn--wa" href="#" data-whatsapp="{esc(wa_msg)}">{WA_ICON}<span>Start a custom order on WhatsApp</span></a>
   </div>
 </section>
@@ -195,7 +195,7 @@ def custom():
           <li><strong>Send your file on WhatsApp</strong> with how many copies you want.</li>
           <li><strong>We check the quality</strong> and send you a preview of how it will print on A4.</li>
           <li><strong>Approve and pay by UPI.</strong> We print it and pack it flat.</li>
-          <li><strong>Delivered to your door</strong> in Chennai, usually 2–4 days after you approve.</li>
+          <li><strong>Delivered to your door</strong> anywhere in Tamil Nadu, usually 2–4 days after you approve in Chennai and 4–7 days elsewhere.</li>
         </ol>
         <h2>Tips for a sharp print</h2>
         <ul>
@@ -210,7 +210,7 @@ def custom():
       <div>
         <h2 class="catcopy__h">Questions</h2>
         {faq_block([
-          ("How much does a custom poster cost?", "The same as our designs: ₹149 each, or any 3 for ₹399 with free Chennai delivery. 1–2 posters have a ₹40 delivery charge."),
+          ("How much does a custom poster cost?", "The same as our designs: ₹149 each, or any 3 for ₹399 with free delivery across Tamil Nadu. 1–2 posters have a ₹40 delivery charge."),
           ("Can I see it before it's printed?", "Yes. We always send a preview on WhatsApp, and we only print after you approve it."),
           ("What if my image is low quality?", "We'll tell you honestly before printing. A blurry or tiny image looks worse on A4, so we may suggest a better file or a smaller design."),
           ("Can I order many copies for my office or event?", "Yes. Message us on WhatsApp with the quantity for a bulk order."),
@@ -225,10 +225,10 @@ def custom():
   </div>
 </section>'''
     ld = [{"@context": "https://schema.org", "@type": "Service", "name": "Custom A4 poster printing", "serviceType": "Poster printing",
-           "provider": {"@type": "Organization", "name": "ASCENDO", "url": SITE + "/"}, "areaServed": {"@type": "City", "name": "Chennai"},
+           "provider": {"@type": "Organization", "name": "ASCENDO", "url": SITE + "/"}, "areaServed": {"@type": "State", "name": "Tamil Nadu"},
            "offers": {"@type": "Offer", "price": str(PRICE), "priceCurrency": "INR"}}, crumbs_ld(trail)]
-    return "/custom-posters/", page(path="/custom-posters/", title="Custom Poster Printing in Chennai: Your Photo on A4 | ASCENDO",
-                                    desc="Print your own photo, quote, artwork or goal board as a premium A4 poster. ₹149 each, any 3 for ₹399 with free Chennai delivery. Order on WhatsApp.",
+    return "/custom-posters/", page(path="/custom-posters/", title="Custom Poster Printing, Chennai & Tamil Nadu | ASCENDO",
+                                    desc="Print your own photo, quote, artwork or goal board as a premium A4 poster. ₹149 each, any 3 for ₹399 with free delivery across Tamil Nadu. Order on WhatsApp.",
                                     body=body, jsonld=ld)
 
 # ---------------------------------------------------------------- poster pages
@@ -259,7 +259,7 @@ def poster(p):
           <li>A4 · 210 × 297 mm</li>
           <li>Premium full-colour print</li>
           <li>Unframed · packed flat</li>
-          <li>Chennai delivery in 2–4 days</li>
+          <li>Delivery across Tamil Nadu</li>
         </ul>
         <p class="product__about">{esc(p["about"])}</p>
       </div>
@@ -281,14 +281,14 @@ def poster(p):
         <dt>Colours</dt><dd>{esc(p["palette"])}</dd>
         <dt>Size</dt><dd>A4 (210 × 297 mm / 8.3 × 11.7 in)</dd>
         <dt>Frame</dt><dd>Unframed, fits any A4 frame</dd>
-        <dt>Delivery</dt><dd>Chennai only · <span data-delivery>₹40</span>, free on 3+ posters · <a href="/shipping/">details</a></dd>
+        <dt>Delivery</dt><dd>Anywhere in Tamil Nadu · <span data-delivery>₹40</span>, free on 3+ posters · <a href="/shipping/">details</a></dd>
         <dt>Replacement</dt><dd>Damaged in delivery? Free replacement · <a href="/refunds/">details</a></dd>
       </dl>
     </div>
 
     <div class="setbox">
       <div class="setbox__head">
-        <div><p class="eyebrow">COMPLETE THE WALL</p><h2>Make it a set of 3</h2><p>This poster with two that match its mood: <strong><span data-bundle>₹399</span> for all three</strong>, with free Chennai delivery.</p></div>
+        <div><p class="eyebrow">COMPLETE THE WALL</p><h2>Make it a set of 3</h2><p>This poster with two that match its mood: <strong><span data-bundle>₹399</span> for all three</strong>, with free delivery across Tamil Nadu.</p></div>
         <button class="btn btn--gold" type="button" data-add-cart="{",".join(x["id"] for x in set3)}" data-toast="Added the set of 3 to your cart">Add this set of 3</button>
       </div>
       <div class="setbox__row">{"".join(f'<a class="minicard" href="{url(x)}"><img src="{img(x, "sm")}" alt="{esc(alt(x))}" loading="lazy" width="360" height="504"><span>{esc(x["title"])}</span></a>' for x in set3)}</div>
@@ -298,9 +298,9 @@ def poster(p):
     <div class="grid grid--3">{"".join(card(x) for x in pairs)}</div>
   </div>
 </section>'''
-    desc = f'{n} A4 wall poster: {p["about"].split(". ")[0].rstrip(".")}. ₹{PRICE}, any 3 for ₹399 with free Chennai delivery.'
+    desc = f'{n} A4 wall poster: {p["about"].split(". ")[0].rstrip(".")}. ₹{PRICE}, any 3 for ₹399 with free delivery across Tamil Nadu.'
     if len(desc) > 160:
-        desc = f'{n} A4 {c["short"].lower()} poster. {p["line"]} ₹{PRICE}, any 3 for ₹399 + free Chennai delivery.'
+        desc = f'{n} A4 {c["short"].lower()} poster. {p["line"]} ₹{PRICE}, any 3 for ₹399 + free delivery across Tamil Nadu.'
     product_ld = {
         "@context": "https://schema.org", "@type": "Product",
         "name": f"{n} Poster", "image": [SITE + img(p)],

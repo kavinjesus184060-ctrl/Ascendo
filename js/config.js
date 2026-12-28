@@ -20,9 +20,10 @@ window.ASCENDO_CONFIG = {
   price: 149,           // one A4 poster
   bundleQty: 3,         // "any 3" offer (0 = off)
   bundlePrice: 399,     // price for any 3
-  delivery: 40,         // Chennai delivery charge
+  delivery: 40,         // delivery charge, anywhere in Tamil Nadu
   freeDeliveryQty: 3,   // free delivery when the order has this many posters or more
 
-  // Pincodes we deliver to (Chennai). Orders with other pincodes are blocked.
-  pincodePrefixes: ["600", "601", "602", "603"]
+  // First 3 digits of the pincodes we deliver to, from-to (600-643 = Tamil Nadu).
+  // Orders with other pincodes are blocked.
+  pincodeRange: [600, 643]
 };

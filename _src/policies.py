@@ -4,13 +4,13 @@ from layout import legal, page, ICON, SITE
 def shipping():
     return legal(
         path="/shipping/", eyebrow="HELP · SHIPPING", h1="SHIPPING &amp; DELIVERY",
-        title="Shipping & Delivery Policy | ASCENDO Posters Chennai",
-        desc="Where ASCENDO delivers in Chennai, delivery charges, free delivery on 3+ posters, delivery times and packaging.",
+        title="Shipping & Delivery Policy, Tamil Nadu | ASCENDO Posters",
+        desc="Where ASCENDO delivers in Tamil Nadu, delivery charges, free delivery on 3+ posters, delivery times and packaging.",
         intro="Everything about how your posters reach you: where we deliver, how much it costs and how long it takes.",
         sections=[
             ("area", "Where we deliver", """
-<p>We currently deliver <strong>only within Chennai and nearby areas</strong>, covering pincodes that start with <strong>600, 601, 602 and 603</strong>. Our checkout only accepts these pincodes.</p>
-<p>See the full list of areas on our <a href="/wall-posters-chennai/">Wall Posters in Chennai</a> page. Outside Chennai? We're not shipping there yet. Message us on WhatsApp and we'll let you know as soon as we expand.</p>"""),
+<p>We deliver <strong>anywhere in Tamil Nadu</strong>, from Chennai to Coimbatore, Madurai, Tiruchirappalli, Salem, Tirunelveli, Kanniyakumari and every town and village in between. Our checkout accepts pincodes starting <strong>600 to 643</strong>.</p>
+<p>In Chennai? See our <a href="/wall-posters-chennai/">Wall Posters in Chennai</a> page. Outside Tamil Nadu? We're not shipping there yet. Message us on WhatsApp and we'll let you know as soon as we expand.</p>"""),
             ("charges", "Delivery charges", """
 <table>
   <thead><tr><th>Order</th><th>Delivery charge</th></tr></thead>
@@ -19,12 +19,12 @@ def shipping():
     <tr><td><span data-free-qty>3</span> or more posters</td><td><strong>FREE</strong></td></tr>
   </tbody>
 </table>
-<p>The delivery charge is shown in your cart before you pay. There are no hidden fees.</p>"""),
+<p>The charge is the same everywhere in Tamil Nadu, and it's shown in your cart before you pay. There are no hidden fees.</p>"""),
             ("time", "Processing &amp; delivery time", """
 <ul>
   <li><strong>Payment confirmation:</strong> after you pay by UPI and send your order on WhatsApp, we check the payment and confirm your order.</li>
   <li><strong>Printing &amp; packing:</strong> usually within 1–2 days of confirmation.</li>
-  <li><strong>Delivery:</strong> most orders arrive <strong>2–4 days after payment is confirmed</strong>.</li>
+  <li><strong>Delivery:</strong> most orders arrive <strong>2–4 days after payment is confirmed in Chennai</strong>, and <strong>4–7 days in the rest of Tamil Nadu</strong>.</li>
   <li><strong>Custom posters:</strong> allow about one extra day, because we send you a preview to approve before printing.</li>
 </ul>
 <p>Times can be longer during festivals, heavy rain or other events outside our control. If there's a delay, we'll tell you on WhatsApp.</p>"""),
@@ -77,7 +77,7 @@ def privacy():
 <p>ASCENDO is a small poster business based in Chennai, India, selling through <strong>ascendoposters.in</strong>, WhatsApp and Instagram. In this policy, "we" and "us" means ASCENDO.</p>"""),
             ("collect", "What we collect", """
 <ul>
-  <li><strong>Order details you send us on WhatsApp:</strong> your name, WhatsApp number, delivery address, area, pincode, landmark, the posters you ordered and your UPI payment reference.</li>
+  <li><strong>Order details you send us on WhatsApp:</strong> your name, WhatsApp number, delivery address, area, city, pincode, landmark, the posters you ordered and your UPI payment reference.</li>
   <li><strong>Custom poster files:</strong> photos or designs you send us to print.</li>
   <li><strong>Messages:</strong> anything you choose to tell us on WhatsApp or Instagram.</li>
 </ul>
@@ -186,8 +186,8 @@ def contact():
       <div class="contactcard contactcard--static">
         <span class="contactcard__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
         <span class="contactcard__label">Where we deliver</span>
-        <strong>Chennai, Tamil Nadu</strong>
-        <span class="contactcard__cta">Pincodes 600–603</span>
+        <strong>All of Tamil Nadu</strong>
+        <span class="contactcard__cta">Pincodes 600–643</span>
       </div>
     </div>
 
@@ -225,5 +225,5 @@ def contact():
   </div>
 </section>'''
     return page(path="/contact/", title="Contact ASCENDO | Poster Orders & Custom Prints, Chennai",
-                desc="Contact ASCENDO on WhatsApp for poster orders, delivery updates, custom A4 prints and bulk orders in Chennai.",
+                desc="Contact ASCENDO on WhatsApp for poster orders, delivery updates, custom A4 prints and bulk orders across Tamil Nadu.",
                 body=body)

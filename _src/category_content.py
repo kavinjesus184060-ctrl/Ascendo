@@ -58,8 +58,8 @@ CONTENT = {
   <li><strong>New job or new city:</strong> {P("the-path-appears", "The Path Appears.")} or {P("comfort-is-a-cage", "Comfort Is a Cage.")}</li>
 </ul>
 
-<h2>Delivered across Chennai</h2>
-<p>Every poster is A4 (210 × 297 mm), printed in rich colour and packed flat. We deliver anywhere in Chennai in 2–4 days: ₹40 for 1–2 posters, free for 3 or more. See all <a href="/wall-posters-chennai/">delivery areas in Chennai</a>.</p>""",
+<h2>Delivered across Tamil Nadu</h2>
+<p>Every poster is A4 (210 × 297 mm), printed in rich colour and packed flat. We deliver anywhere in Tamil Nadu, usually in 2–4 days in Chennai and 4–7 days elsewhere: ₹40 for 1–2 posters, free for 3 or more. See our <a href="/shipping/">shipping policy</a>, or read about <a href="/wall-posters-chennai/">wall posters in Chennai</a>.</p>""",
     faq=[
       ("Which motivational poster is best for a study room?",
        f"For a desk or study room, {P('focus', 'Focus.')}, {P('time-wont-wait', 'Time Won&#39;t Wait.')} and {P('not-by-force', 'Not by Force.')} work best: calm colours and a clear message about starting and staying consistent."),
@@ -68,7 +68,7 @@ CONTENT = {
       ("Are these designs original?",
        "Yes. Every poster is designed by ASCENDO around one story and one message, so you won't find the same designs at street poster stalls."),
       ("Can I mix motivational and money posters in the any 3 offer?",
-       "Yes. Any 3 posters from any collection cost ₹399 with free Chennai delivery. The cart applies the price automatically."),
+       "Yes. Any 3 posters from any collection cost ₹399 with free delivery across Tamil Nadu. The cart applies the price automatically."),
     ],
   ),
 
@@ -117,8 +117,8 @@ CONTENT = {
   <li><strong>Startup team:</strong> a set of three for the office wall. Ask us about bulk orders on WhatsApp.</li>
 </ul>
 
-<h2>Delivered across Chennai</h2>
-<p>Every poster is A4 (210 × 297 mm), printed in rich colour and packed flat. We deliver anywhere in Chennai in 2–4 days: ₹40 for 1–2 posters, free for 3 or more. See all <a href="/wall-posters-chennai/">delivery areas in Chennai</a>.</p>""",
+<h2>Delivered across Tamil Nadu</h2>
+<p>Every poster is A4 (210 × 297 mm), printed in rich colour and packed flat. We deliver anywhere in Tamil Nadu, usually in 2–4 days in Chennai and 4–7 days elsewhere: ₹40 for 1–2 posters, free for 3 or more. See our <a href="/shipping/">shipping policy</a>, or read about <a href="/wall-posters-chennai/">wall posters in Chennai</a>.</p>""",
     faq=[
       ("Which money poster is best for an office?",
        f"{P('think-like-an-owner', 'Think Like an Owner.')} and {P('plan-build-empire', 'Plan. Build. Empire.')} are made for offices and startups. Both have a premium, serious look that works in front of clients."),
@@ -127,7 +127,7 @@ CONTENT = {
       ("Are these posters financial advice?",
        "No. They're wall art designed to motivate and inspire ambition. For financial decisions, please speak to a qualified professional."),
       ("Can I mix money and motivational posters in the any 3 offer?",
-       "Yes. Any 3 posters from any collection cost ₹399 with free Chennai delivery. The cart applies the price automatically."),
+       "Yes. Any 3 posters from any collection cost ₹399 with free delivery across Tamil Nadu. The cart applies the price automatically."),
       ("Do you take bulk orders for offices?",
        "Yes. Message us on WhatsApp with the designs and quantity, and we'll arrange it."),
     ],

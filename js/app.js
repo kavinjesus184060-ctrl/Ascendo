@@ -33,7 +33,7 @@
   $("#faqWhatsapp").href = waBase + "?text=" + encodeURIComponent("Hi ASCENDO! I have a question about your posters.");
   $$("[data-whatsapp]").forEach(a => { a.href = waBase; a.target = "_blank"; a.rel = "noopener"; });
   $$("[data-instagram]").forEach(a => (a.href = igUrl));
-  $("#customWa").href = waBase + "?text=" + encodeURIComponent("Hi ASCENDO! I'd like a custom A4 poster.\n\nI'll send my photo / design here.\nNumber of copies: \nDelivery area (Chennai): ");
+  $("#customWa").href = waBase + "?text=" + encodeURIComponent("Hi ASCENDO! I'd like a custom A4 poster.\n\nI'll send my photo / design here.\nNumber of copies: \nDelivery city and pincode (Tamil Nadu): ");
   $("#igLink").href = igUrl;
   $("#igLink").textContent = "Follow @" + C.instagram;
 
@@ -145,7 +145,7 @@
     $("#totals").innerHTML = t.units === 0 ? "" : `
       <dt>Posters (${t.units})</dt><dd>${rs(t.mrp)}</dd>
       ${t.save > 0 ? `<dt>Bundle offer</dt><dd class="save">−${rs(t.save)}</dd>` : ""}
-      <dt>Chennai delivery</dt><dd>${t.delivery ? rs(t.delivery) : '<span class="save">FREE</span>'}</dd>
+      <dt>Delivery</dt><dd>${t.delivery ? rs(t.delivery) : '<span class="save">FREE</span>'}</dd>
       <dt class="grand">Total</dt><dd class="grand">${rs(t.total)}</dd>`;
     $("#drawerFoot").hidden = t.units === 0 && step === "cart";
     $("#nextBtn").disabled = t.units === 0;
@@ -234,7 +234,7 @@
 
   function validate() {
     const f = form.elements, err = $("#formError");
-    const data = Object.fromEntries(["name", "phone", "address", "area", "pincode", "landmark"].map(k => [k, f[k].value.trim()]));
+    const data = Object.fromEntries(["name", "phone", "address", "area", "city", "pincode", "landmark"].map(k => [k, f[k].value.trim()]));
     $$("input", form).forEach(i => i.classList.remove("is-bad"));
     let msg = "";
     const bad = k => { f[k].classList.add("is-bad"); if (!msg) f[k].focus(); };
@@ -243,8 +243,9 @@
     if (!/^[6-9]\d{9}$/.test(phone)) { bad("phone"); msg = msg || "Please enter a valid 10-digit mobile number."; }
     if (!data.address) { bad("address"); msg = msg || "Please enter your house / street."; }
     if (!data.area) { bad("area"); msg = msg || "Please enter your area."; }
+    if (!data.city) { bad("city"); msg = msg || "Please enter your city or town."; }
     if (!/^\d{6}$/.test(data.pincode)) { bad("pincode"); msg = msg || "Please enter a 6-digit pincode."; }
-    else if (!C.pincodePrefixes.some(p => data.pincode.startsWith(p))) { bad("pincode"); msg = msg || "Sorry, we deliver only within Chennai right now."; }
+    else if (+data.pincode.slice(0, 3) < C.pincodeRange[0] || +data.pincode.slice(0, 3) > C.pincodeRange[1]) { bad("pincode"); msg = msg || "Sorry, we deliver only within Tamil Nadu right now."; }
     err.textContent = msg; err.hidden = !msg;
     if (!msg) { data.phone = phone; store.set("ascendo-customer", data); }
     return !msg;
@@ -287,7 +288,7 @@
       `*Total paid: ${rs(t.total)}* via UPI${utr ? ` (UTR ${utr})` : ""}`,
       "",
       `*Deliver to:*`,
-      c.name, `${c.address}, ${c.area}`, `Chennai ${c.pincode}`, c.landmark ? `Landmark: ${c.landmark}` : null, `Phone: ${c.phone}`
+      c.name, `${c.address}, ${c.area}`, `${c.city} ${c.pincode}`, c.landmark ? `Landmark: ${c.landmark}` : null, `Phone: ${c.phone}`
     ].filter(l => l !== undefined && l !== null).join("\n").replace(/\n{3,}/g, "\n\n");
     $("#waBtn").href = `${waBase}?text=${encodeURIComponent(msg)}`;
   }

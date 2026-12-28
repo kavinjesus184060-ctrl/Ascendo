@@ -49,7 +49,7 @@ POSTS = [
   <li><strong>Left:</strong> a "start" message (Don't Think. Start.)</li>
   <li><strong>Right:</strong> a "keep going" message (Not by Force.)</li>
 </ul>
-<p>Leave about 5 cm between posters and keep their top edges in one straight line. Three posters is also our <strong>any 3 for ₹399 with free Chennai delivery</strong> offer, so a full study wall costs less than a pizza.</p>
+<p>Leave about 5 cm between posters and keep their top edges in one straight line. Three posters is also our <strong>any 3 for ₹399 with free delivery across Tamil Nadu</strong> offer, so a full study wall costs less than a pizza.</p>
 
 <h2>Keep it fresh</h2>
 <p>After a few months, your brain stops noticing a poster. Swap one out each term or after each big exam. A new message gives your motivation a new push.</p>
@@ -143,7 +143,7 @@ POSTS = [
 <p>Tip: before you stick anything, cut paper rectangles the size of A4 (21 × 29.7 cm) and tape them up to test the layout.</p>
 
 <h2>5. What it actually costs</h2>
-<p>A full row of three ASCENDO posters is <strong>₹399 with free delivery anywhere in Chennai</strong>. Add removable strips for about ₹100, and your room is transformed for under ₹500.</p>
+<p>A full row of three ASCENDO posters is <strong>₹399 with free delivery anywhere in Tamil Nadu</strong>. Add removable strips for about ₹100, and your room is transformed for under ₹500.</p>
 """ + "{STRIP:dont-follow-the-crowd|Don't Follow the Crowd.;breaking-free-at-sunrise|Comfort Is a Cage.;the-path-appears-at-sunrise|The Path Appears.;pressure-makes-diamonds|Pressure Makes Diamonds.}" + """
 
 <h2>Make it personal</h2>
