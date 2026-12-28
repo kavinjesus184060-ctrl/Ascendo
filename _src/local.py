@@ -43,6 +43,7 @@ def chennai():
     cats = f'''<div class="ideagrid ideagrid--links">
       <a class="idea" href="{CATEGORIES["motivation"]["path"]}"><strong>Motivational posters →</strong><span>Discipline, courage and never giving up. For study rooms, gyms and bedrooms.</span></a>
       <a class="idea" href="{CATEGORIES["money"]["path"]}"><strong>Money &amp; hustle posters →</strong><span>Ambition, ownership and building. For offices, shops and workspaces.</span></a>
+      <a class="idea" href="{CATEGORIES["trading"]["path"]}"><strong>Trading chart posters →</strong><span>Candlesticks, chart patterns and trend basics. For trading desks and study walls.</span></a>
       <a class="idea" href="/custom-posters/"><strong>Custom posters →</strong><span>Your photo, quote or artwork printed on A4, at the same price.</span></a>
     </div>'''
     wa_msg = "Hi ASCENDO! I'd like to order wall posters in Chennai."

@@ -3,7 +3,7 @@
 build_pages.py reads this file to make:
   - js/posters.js            (the shop on the home page)
   - /posters/<slug>/         (one page per poster)
-  - /motivational-posters/, /money-posters/, /posters/  (category pages)
+  - /motivational-posters/, /money-posters/, /trading-chart-posters/, /posters/  (category pages)
 
 To add a poster: put <id>.webp (720 px) and <id>-sm.webp (360 px) in assets/posters/,
 add an entry below, then run:  python _src/build_pages.py
@@ -262,6 +262,48 @@ POSTERS = [
        best_for=["Home office", "Study desk", "Designers", "Planners"],
        palette="Orange, charcoal and off-white", style="Risograph editorial print",
        pairs=["start-small", "invest-in-yourself", "same-money-different-future"]),
+  dict(id="candlestick-basics-trading-chart", slug="candlestick-basics", cat="trading",
+       title="Candlestick Basics", line="How to read one candle.",
+       about="Two large candles, one green and one red, with every part labelled: open, close, high, low, body, upper wick and lower wick. Below them are eight basic candle types, from the full body and spinning top to the doji family and the hammer shape.",
+       meaning="Every candlestick chart is made of the same simple shape. This sheet shows what each part tells you: where price opened, where it closed and how far it travelled in between. Start here, because the other charts build on it.",
+       best_for=["Beginners", "Trading desk", "Commerce students", "Classrooms"],
+       palette="Black, cream, green and red with gold labels", style="Clean labelled reference chart",
+       pairs=["bullish-candlestick-patterns", "bearish-candlestick-patterns", "trend-basics"]),
+  dict(id="bullish-candlestick-patterns-trading-chart", slug="bullish-candlestick-patterns", cat="trading",
+       title="Bullish Candlestick Patterns", line="Nine patterns often read as a move up.",
+       about="Nine bullish candlestick patterns, each in its own box: Hammer, Inverted Hammer, Dragonfly Doji, Bullish Engulfing, Piercing Line, Bullish Harami, Morning Star, Three White Soldiers and Tweezer Bottom. Faded red candles show the fall that comes before, and a green band marks the pattern itself.",
+       meaning="A pattern only makes sense with the candles before it. That is why each box shows the earlier fall as well as the pattern, with one short line saying what to look for.",
+       best_for=["Trading desk", "Study wall", "Home office", "Gift for a trader"],
+       palette="Black and cream with green highlights", style="Nine-box candlestick reference chart",
+       pairs=["bearish-candlestick-patterns", "candlestick-basics", "reversal-chart-patterns"]),
+  dict(id="bearish-candlestick-patterns-trading-chart", slug="bearish-candlestick-patterns", cat="trading",
+       title="Bearish Candlestick Patterns", line="Nine patterns often read as a move down.",
+       about="Nine bearish candlestick patterns, each in its own box: Shooting Star, Hanging Man, Gravestone Doji, Bearish Engulfing, Dark Cloud Cover, Bearish Harami, Evening Star, Three Black Crows and Tweezer Top. Faded green candles show the rise that comes before, and a red band marks the pattern.",
+       meaning="This is the mirror of the bullish sheet: the same nine positions, turned upside down. Hang the two side by side and each pattern sits next to its opposite, such as Morning Star and Evening Star.",
+       best_for=["Trading desk", "Study wall", "Beside the bullish chart", "Finance classrooms"],
+       palette="Black and cream with red highlights", style="Nine-box candlestick reference chart",
+       pairs=["bullish-candlestick-patterns", "candlestick-basics", "reversal-chart-patterns"]),
+  dict(id="reversal-chart-patterns-trading-chart", slug="reversal-chart-patterns", cat="trading",
+       title="Reversal Chart Patterns", line="When a trend may change direction.",
+       about="Eight reversal patterns drawn with real-looking candles: Double Bottom and Double Top, Inverse Head & Shoulders and Head & Shoulders, Triple Bottom and Triple Top, Falling Wedge and Rising Wedge. Gold dashed lines mark necklines and trend lines.",
+       meaning="These are the shapes traders watch when a long move looks tired. Bullish versions sit on the left and bearish versions on the right, so you can compare each pair in one look.",
+       best_for=["Trading desk", "Home office", "Trading study group", "Gift for a trader"],
+       palette="Black, green and red with gold dashed lines", style="Eight-panel candlestick pattern chart",
+       pairs=["continuation-chart-patterns", "trend-basics", "bullish-candlestick-patterns"]),
+  dict(id="continuation-chart-patterns-trading-chart", slug="continuation-chart-patterns", cat="trading",
+       title="Continuation Chart Patterns", line="When a trend may carry on.",
+       about="Eight continuation patterns drawn with candles: Bull Flag and Bear Flag, Bull Pennant and Bear Pennant, Ascending and Descending Triangle, Cup & Handle and its inverted form. Poles, flags, rims and handles are all labelled.",
+       meaning="Markets often pause before moving on. This sheet shows what those pauses can look like: a small tilted flag, a tightening pennant, a flat-topped triangle or a rounded cup with a short handle.",
+       best_for=["Trading desk", "Beside your monitor", "Study wall", "Office"],
+       palette="Black, green and red with gold dashed lines", style="Eight-panel candlestick pattern chart",
+       pairs=["reversal-chart-patterns", "trend-basics", "candlestick-basics"]),
+  dict(id="trend-basics-trading-chart", slug="trend-basics", cat="trading",
+       title="Trend Basics", line="Trend, support, resistance and breakout.",
+       about="Eight simple panels covering uptrend and downtrend, support and resistance, breakout and breakdown, and the retest that can follow. Higher highs, higher lows, lower highs and lower lows are labelled on the candles.",
+       meaning="Before naming patterns, it helps to see direction and levels. This sheet covers that groundwork, including how old resistance can turn into support after a breakout.",
+       best_for=["Beginners", "Trading desk", "Commerce students", "Classrooms"],
+       palette="Black, cream, green and red with gold levels", style="Eight-panel price structure chart",
+       pairs=["candlestick-basics", "reversal-chart-patterns", "continuation-chart-patterns"]),
 ]
 
 BY_SLUG = {p["slug"]: p for p in POSTERS}
@@ -270,6 +312,7 @@ BY_ID = {p["id"]: p for p in POSTERS}
 CATEGORIES = {
     "motivation": dict(path="/motivational-posters/", name="Motivational Posters", short="Motivation", label="MOTIVATION"),
     "money": dict(path="/money-posters/", name="Money & Hustle Posters", short="Money", label="MONEY"),
+    "trading": dict(path="/trading-chart-posters/", name="Trading Chart Posters", short="Trading chart", label="TRADING CHART"),
 }
 
 def name(p):

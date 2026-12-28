@@ -1,4 +1,4 @@
-"""Long-form content for the Motivational and Money category pages.
+"""Long-form content for the Motivational, Money and Trading category pages.
 THEMES: (title, short text, [poster slugs])   SECTIONS: HTML prose   FAQ: (question, answer HTML)
 """
 
@@ -130,6 +130,56 @@ CONTENT = {
        "Yes. Any 3 posters from any collection cost ₹399 with free delivery across Tamil Nadu. The cart applies the price automatically."),
       ("Do you take bulk orders for offices?",
        "Yes. Message us on WhatsApp with the designs and quantity, and we'll arrange it."),
+    ],
+  ),
+
+  "trading": dict(
+    themes=[
+      ("Read single candles", "For beginners. Learn the parts of a candle first, then the patterns made of one, two or three candles.",
+       ["candlestick-basics", "bullish-candlestick-patterns", "bearish-candlestick-patterns"]),
+      ("Read the whole chart", "For the bigger picture: direction, levels and the shapes that form over many candles.",
+       ["trend-basics", "reversal-chart-patterns", "continuation-chart-patterns"]),
+    ],
+    sections=f"""
+<h2>Trading charts you can read from your chair</h2>
+<p>Many trading posters squeeze dozens of tiny patterns onto one sheet. Ours keep to eight or nine per A4 poster, with big names, labelled levels and real candle shapes, so a quick glance is enough.</p>
+<ul>
+  <li><strong>Drawn to the textbook rules:</strong> each candle and chart pattern is plotted from exact points, not sketched by hand.</li>
+  <li><strong>Bullish and bearish side by side:</strong> every pattern has its mirror image, which makes both easier to remember.</li>
+  <li><strong>No clutter:</strong> no company names, no real prices and no buy or sell calls.</li>
+</ul>
+
+<h2>Which chart should you start with?</h2>
+<h3>New to charts</h3>
+<p>Begin with {P("candlestick-basics", "Candlestick Basics")} to learn open, close, high and low. Then add {P("trend-basics", "Trend Basics")} for support, resistance and breakouts.</p>
+<h3>Learning candlestick patterns</h3>
+<p>{P("bullish-candlestick-patterns", "Bullish Candlestick Patterns")} and {P("bearish-candlestick-patterns", "Bearish Candlestick Patterns")} are designed as a pair. Hang them next to each other and each pattern lines up with its opposite.</p>
+<h3>Learning chart patterns</h3>
+<p>{P("reversal-chart-patterns", "Reversal Chart Patterns")} covers double tops, head and shoulders and wedges. {P("continuation-chart-patterns", "Continuation Chart Patterns")} covers flags, pennants, triangles and the cup and handle.</p>
+
+<h2>How to set up a trading wall</h2>
+<ul>
+  <li><strong>Above the monitor:</strong> three charts in a row at eye level, about 5 cm apart.</li>
+  <li><strong>Full set:</strong> two rows of three, with the candle charts on top and the pattern charts below.</li>
+  <li><strong>Frames:</strong> thin black A4 frames suit the dark background. Matte glass or no glass cuts screen glare.</li>
+</ul>
+
+<h2>Please read</h2>
+<p>These posters are wall art and general learning aids. They are not investment advice or a recommendation to buy or sell anything. Patterns can and do fail, and trading involves the risk of losing money. For financial decisions, speak to a SEBI-registered adviser.</p>
+
+<h2>Delivered across Tamil Nadu</h2>
+<p>Every chart is A4 (210 × 297 mm), printed in full colour and packed flat. Delivery is ₹40 for 1–2 posters and free for 3 or more, usually 2–4 days in Chennai and 4–7 days elsewhere. See our <a href="/shipping/">shipping policy</a>.</p>""",
+    faq=[
+      ("Are these charts investment advice?",
+       "No. They are for decoration and general learning. They don't recommend any trade, and no pattern guarantees a result."),
+      ("Which patterns are included?",
+       "Across the six charts: 18 bullish and bearish candlestick patterns, 16 reversal and continuation chart patterns, eight basic candle types and eight trend basics panels."),
+      ("Can I read the patterns at A4 size?",
+       "Pattern names are large and each sheet has only eight or nine patterns. Smaller labels are best read at desk distance, so hang the charts near your screen."),
+      ("Can I mix trading charts with other posters in the any 3 offer?",
+       "Yes. Any 3 posters from any collection cost ₹399 with free delivery across Tamil Nadu. The cart applies the price automatically."),
+      ("Is the watermark printed on the poster?",
+       "No. The logo and website name appear only on the pictures shown online. Your printed poster comes without them."),
     ],
   ),
 }

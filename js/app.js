@@ -8,7 +8,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const rs = n => "₹" + n.toLocaleString("en-IN");
   const img = (id, size) => `assets/posters/${id}${size === "sm" ? "-sm" : ""}.webp`;
-  const catLabel = c => (c === "money" ? "MONEY" : "MOTIVATION");
+  const catLabel = c => ({ money: "MONEY", trading: "TRADING CHART" }[c] || "MOTIVATION");
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const isPlaceholder = () => /X/.test(C.whatsappNumber) || /yourname/.test(C.upiId);
 
@@ -309,9 +309,9 @@
   renderCart();
 
   /* ---------- deep links ---------- */
-  // ?cat=motivation|money  -> filter the shop.  #<poster-id> -> open that poster.  #cart -> open the cart.
+  // ?cat=motivation|money|trading  -> filter the shop.  #<poster-id> -> open that poster.  #cart -> open the cart.
   const params = new URLSearchParams(location.search);
-  if (["motivation", "money"].includes(params.get("cat"))) setFilter(params.get("cat"));
+  if (["motivation", "money", "trading"].includes(params.get("cat"))) setFilter(params.get("cat"));
   function fromHash() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (byId[h]) openModal(h, true);

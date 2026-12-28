@@ -96,12 +96,27 @@ CAT_COPY = {
 </ul>
 <p>Ordering for an office, gym or café? Message us on WhatsApp for bulk orders. More ideas in <a href="/blog/money-mindset-posters-for-workspace/">Money Mindset Posters for Your Workspace</a>.</p>""",
     ),
+    "trading": dict(
+        title="Trading Chart Posters: Candlestick & Patterns | ASCENDO",
+        desc="Clean A4 trading chart posters: candlestick basics, bullish and bearish candles, chart patterns and trends. ₹149 each, any 3 for ₹399 with free delivery.",
+        h1="TRADING CHART POSTERS",
+        intro="Clear, accurate A4 reference charts for your trading desk or study wall. Candlesticks, chart patterns and trend basics, with only eight or nine patterns per sheet so the names are easy to read.",
+    ),
 }
+TRADING_NOTE = "For decoration and general learning only. Not investment advice, and no pattern guarantees a result. All prices shown are made up."
 
 def category(cat):
     c, copy = CATEGORIES[cat], CAT_COPY[cat]
     items = [p for p in POSTERS if p["cat"] == cat]
-    other = "money" if cat == "motivation" else "motivation"
+    others = " · ".join(f'<a href="{o["path"]}">{o["name"]} →</a>' for k, o in CATEGORIES.items() if k != cat)
+    trading = cat == "trading"
+    allset = f'''<div class="setbox">
+      <div class="setbox__head">
+        <div><p class="eyebrow">THE FULL SET</p><h2>All {len(items)} charts</h2><p>Every chart on this page in one tap. The any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> offer and free delivery apply automatically in your cart.</p></div>
+        <button class="btn btn--gold" type="button" data-add-cart="{",".join(p["id"] for p in items)}" data-toast="Added all {len(items)} charts to your cart">Add all {len(items)} charts</button>
+      </div>
+    </div>
+    <p class="pricenote">{TRADING_NOTE}</p>''' if trading else ""
     trail = [("Home", "/"), (c["name"], None)]
     extra = CONTENT[cat]
     faqs = extra["faq"] + COMMON_FAQ
@@ -120,8 +135,9 @@ def category(cat):
 </section>
 <section class="pagebody">
   <div class="wrap">
-    <div class="grid">{"".join(card(p, show_cat=False) for p in items)}</div>
-    <div class="catswitch">Looking for something else? <a href="{CATEGORIES[other]["path"]}">{CATEGORIES[other]["name"]} →</a> · <a href="/custom-posters/">Custom posters →</a></div>
+    <div class="grid{" grid--3" if trading else ""}">{"".join(card(p, show_cat=False) for p in items)}</div>
+    {allset}
+    <div class="catswitch">Looking for something else? {others} · <a href="/custom-posters/">Custom posters →</a></div>
     <h2 class="catcopy__h localh">SHOP BY THEME</h2>
     <div class="themes">{themes_html}</div>
     <div class="catcopy">
@@ -139,7 +155,7 @@ def category(cat):
 def all_posters():
     trail = [("Home", "/"), ("All Posters", None)]
     sections = ""
-    for cat in ("motivation", "money"):
+    for cat in CATEGORIES:
         c = CATEGORIES[cat]
         items = [p for p in POSTERS if p["cat"] == cat]
         sections += f'''<div class="catsection">
@@ -151,7 +167,7 @@ def all_posters():
     {crumbs(trail)}
     <p class="eyebrow"><span class="dot"></span> {len(POSTERS)} ORIGINAL DESIGNS</p>
     <h1>ALL POSTERS</h1>
-    <p class="pagehero__sub">Every ASCENDO design in one place: motivational and money mindset A4 wall posters, <span data-price>₹149</span> each or any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> with free delivery across Tamil Nadu.</p>
+    <p class="pagehero__sub">Every ASCENDO design in one place: motivational, money mindset and trading chart A4 wall posters, <span data-price>₹149</span> each or any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> with free delivery across Tamil Nadu.</p>
   </div>
 </section>
 <section class="pagebody">
@@ -160,8 +176,8 @@ def all_posters():
   </div>
 </section>'''
     ld = [itemlist_ld(POSTERS), crumbs_ld(trail)]
-    return "/posters/", page(path="/posters/", title="All Wall Posters: Motivational & Money A4 Posters | ASCENDO",
-                             desc="Browse all 36 ASCENDO A4 wall posters: motivational and money mindset designs, ₹149 each, any 3 for ₹399 with free delivery across Tamil Nadu.",
+    return "/posters/", page(path="/posters/", title="All A4 Wall Posters: Motivation, Money, Trading | ASCENDO",
+                             desc=f"Browse all {len(POSTERS)} ASCENDO A4 wall posters: motivational, money mindset and trading chart designs, ₹149 each, any 3 for ₹399 with free delivery across Tamil Nadu.",
                              body=body, jsonld=ld)
 
 # ---------------------------------------------------------------- custom
@@ -239,6 +255,8 @@ def poster(p):
     trail = [("Home", "/"), (c["name"], c["path"]), (n, None)]
     pairs = [BY_SLUG[s] for s in p["pairs"]]
     set3 = [p] + pairs[:2]
+    trading = p["cat"] == "trading"
+    line = esc(p["line"]) if trading else f'“{esc(p["line"])}”'
     chips = "".join(f'<span class="tagchip">{esc(b)}</span>' for b in p["best_for"])
     wa_msg = f'Hi ASCENDO! I\'d like to order the "{n}" A4 poster.'
     body = f'''<section class="product">
@@ -249,7 +267,7 @@ def poster(p):
       <div class="product__info">
         <p class="eyebrow"><a href="{c["path"]}">{c["label"]} POSTER</a></p>
         <h1>{esc(n)} <span>Poster</span></h1>
-        <p class="product__line">“{esc(p["line"])}”</p>
+        <p class="product__line">{line}</p>
         <p class="product__price"><span data-price>₹{PRICE}</span> <small>· Any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> + free delivery</small></p>
         <p class="pricenote">Price includes all taxes. Delivery is <span data-delivery>₹40</span> for 1–2 posters, free on <span data-free-qty>3</span>+.</p>
         <div class="product__btns">
@@ -271,10 +289,11 @@ def poster(p):
   <div class="wrap">
     <div class="detailgrid">
       <div class="prose">
-        <h2>What it means</h2>
+        <h2>{"How to use this chart" if trading else "What it means"}</h2>
         <p>{esc(p["meaning"])}</p>
         <h2>Perfect for</h2>
         <div class="tagchips">{chips}</div>
+        {f"<p>{TRADING_NOTE}</p>" if trading else ""}
       </div>
       <dl class="facts">
         <dt>Collection</dt><dd><a href="{c["path"]}">{c["name"]}</a></dd>
@@ -292,7 +311,7 @@ def poster(p):
 
     <div class="setbox">
       <div class="setbox__head">
-        <div><p class="eyebrow">COMPLETE THE WALL</p><h2>Make it a set of 3</h2><p>This poster with two that match its mood: <strong><span data-bundle>₹399</span> for all three</strong>, with free delivery across Tamil Nadu.</p></div>
+        <div><p class="eyebrow">COMPLETE THE WALL</p><h2>Make it a set of 3</h2><p>{"This chart with two that go well beside it" if trading else "This poster with two that match its mood"}: <strong><span data-bundle>₹399</span> for all three</strong>, with free delivery across Tamil Nadu.</p></div>
         <button class="btn btn--gold" type="button" data-add-cart="{",".join(x["id"] for x in set3)}" data-toast="Added the set of 3 to your cart">Add this set of 3</button>
       </div>
       <div class="setbox__row">{"".join(f'<a class="minicard" href="{url(x)}"><img src="{img(x, "sm")}" alt="{esc(alt(x))}" loading="lazy" width="360" height="504"><span>{esc(x["title"])}</span></a>' for x in set3)}</div>

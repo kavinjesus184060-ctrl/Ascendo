@@ -36,5 +36,11 @@ window.ASCENDO_POSTERS = [
   {"id": "dont-stop-now-you-are-here", "slug": "dont-stop-now", "title": "Don't Stop Now.", "line": "You're closer than you think.", "cat": "motivation"},
   {"id": "over-spending-a-quiet-bank-account", "slug": "overspending", "title": "Overspending.", "line": "A loud wallet. A quiet bank account.", "cat": "money"},
   {"id": "play-to-win-tic-tac-toe-victory", "slug": "play-to-win", "title": "Play to Win.", "line": "Not to avoid losing.", "cat": "motivation"},
-  {"id": "save-invest-repeat", "slug": "save-invest-repeat", "title": "Save. Invest. Repeat.", "line": "Rupee by rupee. Month by month.", "cat": "money"}
+  {"id": "save-invest-repeat", "slug": "save-invest-repeat", "title": "Save. Invest. Repeat.", "line": "Rupee by rupee. Month by month.", "cat": "money"},
+  {"id": "candlestick-basics-trading-chart", "slug": "candlestick-basics", "title": "Candlestick Basics", "line": "How to read one candle.", "cat": "trading"},
+  {"id": "bullish-candlestick-patterns-trading-chart", "slug": "bullish-candlestick-patterns", "title": "Bullish Candlestick Patterns", "line": "Nine patterns often read as a move up.", "cat": "trading"},
+  {"id": "bearish-candlestick-patterns-trading-chart", "slug": "bearish-candlestick-patterns", "title": "Bearish Candlestick Patterns", "line": "Nine patterns often read as a move down.", "cat": "trading"},
+  {"id": "reversal-chart-patterns-trading-chart", "slug": "reversal-chart-patterns", "title": "Reversal Chart Patterns", "line": "When a trend may change direction.", "cat": "trading"},
+  {"id": "continuation-chart-patterns-trading-chart", "slug": "continuation-chart-patterns", "title": "Continuation Chart Patterns", "line": "When a trend may carry on.", "cat": "trading"},
+  {"id": "trend-basics-trading-chart", "slug": "trend-basics", "title": "Trend Basics", "line": "Trend, support, resistance and breakout.", "cat": "trading"}
 ];
