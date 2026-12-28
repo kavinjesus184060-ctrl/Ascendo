@@ -20,6 +20,7 @@ window.ASCENDO_CONFIG = {
   price: 149,           // one A4 poster
   bundleQty: 3,         // "any 3" offer (0 = off)
   bundlePrice: 399,     // price for any 3
+  chartSetPrice: 700,   // one of each trading chart, the full set (0 = off)
   delivery: 40,         // delivery charge, anywhere in Tamil Nadu
   freeDeliveryQty: 3,   // free delivery when the order has this many posters or more
 

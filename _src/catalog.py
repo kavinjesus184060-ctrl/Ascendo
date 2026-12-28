@@ -5,6 +5,7 @@ from category_content import CONTENT
 from posters_data import POSTERS, BY_SLUG, CATEGORIES, name, url
 
 PRICE = 149
+CHART_SET = 700  # all trading charts together; also set chartSetPrice in js/config.js
 WA_ICON = ICON["wa"]
 
 def img(p, size=""):
@@ -98,7 +99,7 @@ CAT_COPY = {
     ),
     "trading": dict(
         title="Trading Chart Posters: Candlestick & Patterns | ASCENDO",
-        desc="Clean A4 trading chart posters: candlestick basics, bullish and bearish candles, chart patterns and trends. ₹149 each, any 3 for ₹399 with free delivery.",
+        desc="Clean A4 trading chart posters: candlestick basics, bullish and bearish candles, chart patterns and trends. ₹149 each, or all 6 for ₹700 with free delivery.",
         h1="TRADING CHART POSTERS",
         intro="Clear, accurate A4 reference charts for your trading desk or study wall. Candlesticks, chart patterns and trend basics, with only eight or nine patterns per sheet so the names are easy to read.",
     ),
@@ -110,9 +111,10 @@ def category(cat):
     items = [p for p in POSTERS if p["cat"] == cat]
     others = " · ".join(f'<a href="{o["path"]}">{o["name"]} →</a>' for k, o in CATEGORIES.items() if k != cat)
     trading = cat == "trading"
+    setpill = f'<span class="catpill">All {len(items)} charts <span data-chart-set>₹{CHART_SET}</span></span>' if trading else ""
     allset = f'''<div class="setbox">
       <div class="setbox__head">
-        <div><p class="eyebrow">THE FULL SET</p><h2>All {len(items)} charts</h2><p>Every chart on this page in one tap. The any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> offer and free delivery apply automatically in your cart.</p></div>
+        <div><p class="eyebrow">THE FULL SET</p><h2>All {len(items)} charts for <span data-chart-set>₹{CHART_SET}</span></h2><p>One of each chart on this page, with free delivery across Tamil Nadu. The price applies automatically in your cart.</p></div>
         <button class="btn btn--gold" type="button" data-add-cart="{",".join(p["id"] for p in items)}" data-toast="Added all {len(items)} charts to your cart">Add all {len(items)} charts</button>
       </div>
     </div>
@@ -130,7 +132,7 @@ def category(cat):
     <p class="eyebrow"><span class="dot"></span> {len(items)} DESIGNS · A4 · <span data-price>₹149</span> EACH</p>
     <h1>{copy["h1"]}</h1>
     <p class="pagehero__sub">{copy["intro"]}</p>
-    <div class="catpills"><span class="catpill">Any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> + free delivery</span><span class="catpill">Pay by UPI</span><span class="catpill">Tamil Nadu delivery</span></div>
+    <div class="catpills"><span class="catpill">Any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> + free delivery</span>{setpill}<span class="catpill">Pay by UPI</span><span class="catpill">Tamil Nadu delivery</span></div>
   </div>
 </section>
 <section class="pagebody">
@@ -256,6 +258,8 @@ def poster(p):
     pairs = [BY_SLUG[s] for s in p["pairs"]]
     set3 = [p] + pairs[:2]
     trading = p["cat"] == "trading"
+    n_charts = sum(x["cat"] == "trading" for x in POSTERS)
+    setline = f' <a class="inline" href="{c["path"]}">All {n_charts} trading charts together: <span data-chart-set>₹{CHART_SET}</span></a>' if trading else ""
     line = esc(p["line"]) if trading else f'“{esc(p["line"])}”'
     chips = "".join(f'<span class="tagchip">{esc(b)}</span>' for b in p["best_for"])
     wa_msg = f'Hi ASCENDO! I\'d like to order the "{n}" A4 poster.'
@@ -269,7 +273,7 @@ def poster(p):
         <h1>{esc(n)} <span>Poster</span></h1>
         <p class="product__line">{line}</p>
         <p class="product__price"><span data-price>₹{PRICE}</span> <small>· Any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> + free delivery</small></p>
-        <p class="pricenote">Price includes all taxes. Delivery is <span data-delivery>₹40</span> for 1–2 posters, free on <span data-free-qty>3</span>+.</p>
+        <p class="pricenote">Price includes all taxes. Delivery is <span data-delivery>₹40</span> for 1–2 posters, free on <span data-free-qty>3</span>+.{setline}</p>
         <div class="product__btns">
           <button class="btn btn--gold" type="button" data-add-cart="{p['id']}" data-toast="Added “{esc(n)}” to your cart">Add to cart</button>
           <a class="btn btn--wa" href="#" data-whatsapp="{esc(wa_msg)}">{WA_ICON}<span>Order on WhatsApp</span></a>

@@ -176,6 +176,8 @@ CONTENT = {
        "Across the six charts: 18 bullish and bearish candlestick patterns, 16 reversal and continuation chart patterns, eight basic candle types and eight trend basics panels."),
       ("Can I read the patterns at A4 size?",
        "Pattern names are large and each sheet has only eight or nine patterns. Smaller labels are best read at desk distance, so hang the charts near your screen."),
+      ("How much is the full set of trading charts?",
+       "All six charts together cost ₹700 with free delivery across Tamil Nadu. Add one of each to your cart and the price applies automatically."),
       ("Can I mix trading charts with other posters in the any 3 offer?",
        "Yes. Any 3 posters from any collection cost ₹399 with free delivery across Tamil Nadu. The cart applies the price automatically."),
       ("Is the watermark printed on the poster?",

@@ -96,14 +96,18 @@
   let cart = store.get("ascendo-cart", {});
   Object.keys(cart).forEach(id => { if (!byId[id]) delete cart[id]; });
 
+  const chartIds = P.filter(p => p.cat === "trading").map(p => p.id);
   function totals() {
     const units = Object.values(cart).reduce((a, b) => a + b, 0);
-    const bundles = hasBundle ? Math.floor(units / C.bundleQty) : 0;
-    const rest = hasBundle ? units % C.bundleQty : units;
-    const subtotal = bundles * C.bundlePrice + rest * C.price;
+    // full set of trading charts first, then "any 3" on whatever is left
+    const sets = chartIds.length && C.chartSetPrice > 0 ? Math.min(...chartIds.map(id => cart[id] || 0)) : 0;
+    const left = units - sets * chartIds.length;
+    const bundles = hasBundle ? Math.floor(left / C.bundleQty) : 0;
+    const rest = hasBundle ? left % C.bundleQty : left;
+    const subtotal = sets * C.chartSetPrice + bundles * C.bundlePrice + rest * C.price;
     const mrp = units * C.price;
     const delivery = units === 0 ? 0 : units >= C.freeDeliveryQty ? 0 : C.delivery;
-    return { units, bundles, rest, subtotal, mrp, save: mrp - subtotal, delivery, total: subtotal + delivery };
+    return { units, sets, left, bundles, rest, subtotal, mrp, save: mrp - subtotal, delivery, total: subtotal + delivery };
   }
   function save() { store.set("ascendo-cart", cart); }
   function add(id, n = 1) {
@@ -134,8 +138,11 @@
     // nudge toward bundle / free delivery
     let nudge = "";
     if (t.units > 0) {
-      const need = hasBundle ? (C.bundleQty - (t.units % C.bundleQty)) % C.bundleQty : 0;
-      if (need > 0 && t.units < C.bundleQty) nudge = `Add <strong>${need} more</strong> poster${need > 1 ? "s" : ""} to unlock <strong>any ${C.bundleQty} for ${rs(C.bundlePrice)} + free delivery</strong>.`;
+      const need = hasBundle ? (C.bundleQty - (t.left % C.bundleQty)) % C.bundleQty : 0;
+      const missing = chartIds.filter(id => !cart[id]).length;
+      if (C.chartSetPrice > 0 && !t.sets && missing > 0 && missing <= 2) nudge = `Add the last <strong>${missing > 1 ? missing + " charts" : "chart"}</strong> to get <strong>all ${chartIds.length} trading charts for ${rs(C.chartSetPrice)}</strong>.`;
+      else if (t.sets && t.left === 0) nudge = `🎉 All ${chartIds.length} charts for <strong>${rs(C.chartSetPrice)}</strong> and <strong>free delivery</strong> unlocked.`;
+      else if (need > 0 && t.units < C.bundleQty) nudge = `Add <strong>${need} more</strong> poster${need > 1 ? "s" : ""} to unlock <strong>any ${C.bundleQty} for ${rs(C.bundlePrice)} + free delivery</strong>.`;
       else if (need > 0) nudge = `Add <strong>${need} more</strong> poster${need > 1 ? "s" : ""} to get another <strong>${C.bundleQty} for ${rs(C.bundlePrice)}</strong>.`;
       else if (t.delivery > 0) { const more = C.freeDeliveryQty - t.units; nudge = `Add <strong>${more} more poster${more > 1 ? "s" : ""}</strong> to get <strong>free delivery</strong>.`; }
       else nudge = hasBundle ? `🎉 Bundle price and <strong>free delivery</strong> unlocked.` : `🎉 You have unlocked <strong>free delivery</strong>.`;
@@ -144,7 +151,7 @@
 
     $("#totals").innerHTML = t.units === 0 ? "" : `
       <dt>Posters (${t.units})</dt><dd>${rs(t.mrp)}</dd>
-      ${t.save > 0 ? `<dt>Bundle offer</dt><dd class="save">−${rs(t.save)}</dd>` : ""}
+      ${t.save > 0 ? `<dt>${t.sets && !t.bundles ? "Full chart set offer" : t.sets ? "Offers" : "Bundle offer"}</dt><dd class="save">−${rs(t.save)}</dd>` : ""}
       <dt>Delivery</dt><dd>${t.delivery ? rs(t.delivery) : '<span class="save">FREE</span>'}</dd>
       <dt class="grand">Total</dt><dd class="grand">${rs(t.total)}</dd>`;
     $("#drawerFoot").hidden = t.units === 0 && step === "cart";

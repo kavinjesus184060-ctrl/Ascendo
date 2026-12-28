@@ -18,6 +18,7 @@
   $$("[data-price]").forEach((el) => (el.textContent = "₹" + C.price));
   $$("[data-bundle]").forEach((el) => (el.textContent = "₹" + C.bundlePrice));
   $$("[data-bundle-qty]").forEach((el) => (el.textContent = C.bundleQty));
+  $$("[data-chart-set]").forEach((el) => (el.textContent = "₹" + C.chartSetPrice));
   $$("[data-delivery]").forEach((el) => (el.textContent = "₹" + C.delivery));
   $$("[data-free-qty]").forEach((el) => (el.textContent = C.freeDeliveryQty));
   const y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();

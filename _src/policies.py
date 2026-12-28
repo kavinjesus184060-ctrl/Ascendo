@@ -132,7 +132,7 @@ def terms():
             ("prices", "Prices &amp; offers", """
 <ul>
   <li>All prices are in Indian Rupees (₹) and <strong>include all taxes</strong>. Delivery is the only extra charge, and the cart shows it before you pay. The price shown in your cart when you pay is the price you pay.</li>
-  <li>Current pricing: <span data-price>₹149</span> per poster, any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span>, delivery <span data-delivery>₹40</span> for 1–2 posters and free for <span data-free-qty>3</span> or more.</li>
+  <li>Current pricing: <span data-price>₹149</span> per poster, any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span>, one of each of the 6 trading charts for <span data-chart-set>₹700</span>, delivery <span data-delivery>₹40</span> for 1–2 posters and free for <span data-free-qty>3</span> or more.</li>
   <li>We may change prices or end offers at any time. Changes don't affect orders already confirmed.</li>
 </ul>"""),
             ("orders", "Orders &amp; payment", """
