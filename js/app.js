@@ -41,9 +41,38 @@
   $("#igLink").href = igUrl;
   $("#igLink").textContent = "Follow @" + C.instagram;
 
-  /* hero fan */
-  const fanIds = ["think-like-an-owner-chessboard", "dont-follow-the-crowd", "broken-not-finished-golden-resolve"];
-  $("#heroFan").innerHTML = fanIds.map((id, i) => `<img src="${img(id)}" alt="" ${i === 1 ? 'fetchpriority="high"' : ""}>`).join("");
+  /* offer banners at the top: scroll-snap track, so swiping works without this code */
+  $$(".js-bundle-was").forEach(el => { el.textContent = rs(C.bundleQty * C.price); el.hidden = C.bundleQty * C.price <= C.bundlePrice; });
+  $$(".js-charts").forEach(el => (el.textContent = rs(C.chartSetPrice)));
+  $$(".js-charts-was").forEach(el => { const was = P.filter(p => p.cat === "trading").length * C.price; el.textContent = rs(was); el.hidden = was <= C.chartSetPrice; });
+  if (!(C.bundleQty > 1)) $("[data-offer=bundle]").remove();       // an offer switched off in config.js loses its banner
+  if (!(C.chartSetPrice > 0)) $("[data-offer=charts]").remove();
+  (() => {
+    const box = $("#promo"), track = $(".promo__track", box), slides = $$(".slide", box), dots = $(".promo__dots", box), play = $(".promo__play", box);
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    let cur = 0, paused = calm.matches, hold = false, waitUntil = 0, seen = true;
+    slides.forEach((s, i) => s.setAttribute("aria-label", `Offer ${i + 1} of ${slides.length}`));
+    dots.innerHTML = slides.map((_, i) => `<button type="button" data-slide="${i}" aria-label="Show offer ${i + 1}"><i></i></button>`).join("");
+    const left = i => slides[i].offsetLeft - (track.clientWidth - slides[i].offsetWidth) / 2;
+    const mark = i => { cur = i; [...dots.children].forEach((d, k) => { d.classList.toggle("is-on", k === i); k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current"); }); };
+    const go = i => { i = (i + slides.length) % slides.length; mark(i); track.scrollTo({ left: left(i), behavior: calm.matches ? "auto" : "smooth" }); };
+    const nearest = () => slides.reduce((b, _, i) => Math.abs(left(i) - track.scrollLeft) < Math.abs(left(b) - track.scrollLeft) ? i : b, 0);
+    const rest = () => { waitUntil = Date.now() + 9000; };          // someone is using it: leave it alone for a while
+    const showPlay = () => { play.classList.toggle("is-paused", paused); play.setAttribute("aria-label", paused ? "Play the banners" : "Pause the banners"); };
+    let t; track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => mark(nearest()), 120); }, { passive: true });
+    ["pointerdown", "touchstart", "wheel", "keydown"].forEach(ev => track.addEventListener(ev, rest, { passive: true }));
+    box.addEventListener("click", e => {
+      const g = e.target.closest("[data-go]"), d = e.target.closest("[data-slide]");
+      if (g) { rest(); go(cur + +g.dataset.go); } else if (d) { rest(); go(+d.dataset.slide); }
+      else if (e.target.closest(".promo__play")) { paused = !paused; waitUntil = 0; showPlay(); }
+    });
+    box.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hold = true; });
+    box.addEventListener("pointerleave", () => { hold = false; });
+    new IntersectionObserver(([x]) => { seen = x.isIntersecting; }, { threshold: .4 }).observe(track);
+    addEventListener("resize", () => track.scrollTo({ left: left(cur), behavior: "instant" }));
+    setInterval(() => { if (!paused && !hold && seen && !document.hidden && Date.now() > waitUntil && !(box.contains(document.activeElement) && document.activeElement.matches(":focus-visible"))) go(cur + 1); }, 5500);
+    mark(0); showPlay();
+  })();
 
   /* featured drop */
   $("#dropGrid").innerHTML = P.filter(p => p.featured).map(p => `

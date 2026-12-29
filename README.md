@@ -104,3 +104,7 @@ Legal name, address, email and the dark-pattern audit date live in `_src/busines
 
 - Room pictures: `assets/rooms/` (study = motivation, money, trading). They are our own 3D scenes, each showing exactly 180 × 150 cm of wall.
 - To change a room: edit `_src/rooms/scene.js`, run `python _src/rooms/server.py`, open `http://127.0.0.1:8770/?room=study&w=1800&n=160&all=1`, then run `python _src/make_rooms.py _src/rooms` and delete the PNG files.
+
+## Home page offer banners
+
+The sliding banners are in `index.html` (`<section class="promo">`), one `<article class="slide">` per offer. Prices come from `js/config.js`; the "any 3" and "6 charts" banners disappear by themselves when that offer is set to 0.

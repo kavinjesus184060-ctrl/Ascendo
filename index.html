@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026122904">
+  <link rel="stylesheet" href="css/style.css?v=2026122905">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "ASCENDO", "url": "https://ascendoposters.in/", "logo": "https://ascendoposters.in/assets/brand/icon-180.png", "description": "Premium A4 motivational, money mindset and custom wall posters, delivered across Tamil Nadu.", "areaServed": {"@type": "State", "name": "Tamil Nadu"}, "sameAs": ["https://instagram.com/ascendoposters"], "contactPoint": {"@type": "ContactPoint", "telephone": "+91-70102-66975", "contactType": "customer service", "areaServed": "IN"}}</script>
 </head>
 <body>
@@ -64,25 +64,70 @@
 
 <main>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero__glow" aria-hidden="true"></div>
-    <div class="wrap hero__inner">
-      <div class="hero__copy">
-        <p class="eyebrow"><span class="dot"></span> ASCENDO · DROP 01 · NOW LIVE</p>
-        <h1 class="hero__title">WALLS THAT<br>PUSH <span class="gold">YOU.</span></h1>
-        <p class="hero__sub">Cinematic motivational and money posters for people who want more. Premium A4 prints, delivered across Tamil Nadu.</p>
-        <div class="hero__ctas">
-          <a href="#shop" class="btn btn--gold">Shop all posters</a>
-          <a href="#offers" class="btn btn--ghost"><span>Any <span class="js-bundle-qty">3</span> for <span class="js-bundle">₹399</span></span></a>
+  <!-- Hero: sliding banners, one per running offer. Prices come from js/config.js -->
+  <section class="promo" id="promo" aria-roledescription="carousel" aria-label="Offers running now">
+    <div class="promo__track" tabindex="0" aria-label="Offers, scroll sideways">
+      <article class="slide slide--any3" data-offer="bundle" aria-label="Offer 1 of 4">
+        <div class="slide__copy">
+          <p class="slide__tag">Mix any designs</p>
+          <h2>ANY <span class="js-bundle-qty">3</span> POSTERS</h2>
+          <p class="slide__price"><strong class="js-bundle">₹399</strong> <s class="js-bundle-was">₹447</s></p>
+          <p class="slide__sub">Free delivery across Tamil Nadu. Motivation, money, trading or cars.</p>
+          <a class="btn btn--ink" href="#shop"><span>Pick your <span class="js-bundle-qty">3</span></span></a>
         </div>
-        <ul class="hero__stats">
-          <li><strong id="statCount">56</strong><span>Original designs</span></li>
-          <li><strong class="js-price">₹149</strong><span>Per A4 poster</span></li>
-          <li><strong>UPI</strong><span>Pay in seconds</span></li>
-        </ul>
+        <div class="slide__art slide__art--fan" aria-hidden="true"><img src="assets/posters/think-like-an-owner-chessboard.webp" alt="" width="720" height="1008"><img src="assets/posters/dont-follow-the-crowd.webp" alt="" width="720" height="1008" fetchpriority="high"><img src="assets/posters/broken-not-finished-golden-resolve.webp" alt="" width="720" height="1008"></div>
+      </article>
+      <article class="slide slide--car3" aria-label="Offer 2 of 4">
+        <div class="slide__copy">
+          <p class="slide__tag">Car sets of 3</p>
+          <h2>ONE CAR. <br>THREE SHEETS.</h2>
+          <p class="slide__price"><strong data-set-price="3">₹399</strong></p>
+          <p class="slide__sub">About 65 cm wide on your wall. Free delivery included.</p>
+          <a class="btn btn--gold" href="car-posters/#sets-of-3">Shop sets of 3</a>
+        </div>
+        <div class="slide__art slide__art--set" aria-hidden="true"><img src="assets/posters/mustang-car-set-1.webp" alt="" width="360" height="509" loading="lazy"><img src="assets/posters/mustang-car-set-2.webp" alt="" width="360" height="509" loading="lazy"><img src="assets/posters/mustang-car-set-3.webp" alt="" width="360" height="509" loading="lazy"></div>
+      </article>
+      <article class="slide slide--car5" aria-label="Offer 3 of 4">
+        <div class="slide__copy">
+          <p class="slide__tag">Car sets of 5</p>
+          <h2>GO FULL WALL.</h2>
+          <p class="slide__price"><strong data-set-price="5">₹549</strong></p>
+          <p class="slide__sub">Five A4 sheets, about 110 cm wide. Free delivery included.</p>
+          <a class="btn btn--gold" href="car-posters/#sets-of-5">Shop sets of 5</a>
+        </div>
+        <div class="slide__art slide__art--set" aria-hidden="true"><img src="assets/posters/bmw-m4-car-set-1.webp" alt="" width="360" height="509" loading="lazy"><img src="assets/posters/bmw-m4-car-set-2.webp" alt="" width="360" height="509" loading="lazy"><img src="assets/posters/bmw-m4-car-set-3.webp" alt="" width="360" height="509" loading="lazy"><img src="assets/posters/bmw-m4-car-set-4.webp" alt="" width="360" height="509" loading="lazy"><img src="assets/posters/bmw-m4-car-set-5.webp" alt="" width="360" height="509" loading="lazy"></div>
+      </article>
+      <article class="slide slide--charts" data-offer="charts" aria-label="Offer 4 of 4">
+        <div class="slide__copy">
+          <p class="slide__tag">Full trading set</p>
+          <h2>ALL 6 TRADING CHARTS</h2>
+          <p class="slide__price"><strong class="js-charts">₹700</strong> <s class="js-charts-was">₹894</s></p>
+          <p class="slide__sub">Candlesticks, chart patterns and trend basics. Free delivery included.</p>
+          <a class="btn btn--gold" href="trading-chart-posters/">See the 6 charts</a>
+        </div>
+        <div class="slide__art slide__art--charts" aria-hidden="true"><img src="assets/posters/candlestick-basics-trading-chart-sm.webp" alt="" width="360" height="509" loading="lazy"><img src="assets/posters/bullish-candlestick-patterns-trading-chart-sm.webp" alt="" width="360" height="509" loading="lazy"><img src="assets/posters/bearish-candlestick-patterns-trading-chart-sm.webp" alt="" width="360" height="509" loading="lazy"><img src="assets/posters/reversal-chart-patterns-trading-chart-sm.webp" alt="" width="360" height="509" loading="lazy"><img src="assets/posters/continuation-chart-patterns-trading-chart-sm.webp" alt="" width="360" height="509" loading="lazy"><img src="assets/posters/trend-basics-trading-chart-sm.webp" alt="" width="360" height="509" loading="lazy"></div>
+      </article>
+    </div>
+    <div class="promo__nav wrap">
+      <button type="button" class="promo__btn" data-go="-1" aria-label="Previous offer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="promo__dots"></div>
+      <button type="button" class="promo__btn promo__play" aria-label="Pause the banners"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="m9 6 9 6-9 6Z"/></svg></button>
+      <button type="button" class="promo__btn" data-go="1" aria-label="Next offer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </section>
+
+  <!-- Brand line -->
+  <section class="brandline">
+    <div class="wrap brandline__inner">
+      <div>
+        <h1>WALLS THAT PUSH <span class="gold">YOU.</span></h1>
+        <p>Cinematic A4 wall posters for people who want more. Printed for you, delivered across Tamil Nadu.</p>
       </div>
-      <div class="hero__fan" id="heroFan" aria-hidden="true"></div>
+      <ul class="hero__stats">
+        <li><strong id="statCount">56</strong><span>Original designs</span></li>
+        <li><strong class="js-price">₹149</strong><span>Per A4 poster</span></li>
+        <li><strong>UPI</strong><span>Pay in seconds</span></li>
+      </ul>
     </div>
   </section>
 
@@ -400,9 +445,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
-<script src="js/config.js?v=2026122904" defer></script>
-<script src="js/posters.js?v=2026122904" defer></script>
-<script src="js/wall.js?v=2026122904" defer></script>
-<script src="js/app.js?v=2026122904" defer></script>
+<script src="js/config.js?v=2026122905" defer></script>
+<script src="js/posters.js?v=2026122905" defer></script>
+<script src="js/wall.js?v=2026122905" defer></script>
+<script src="js/app.js?v=2026122905" defer></script>
 </body>
 </html>
