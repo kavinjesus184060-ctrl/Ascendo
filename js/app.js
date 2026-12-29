@@ -8,7 +8,10 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const rs = n => "₹" + n.toLocaleString("en-IN");
   const img = (id, size) => `assets/posters/${id}${size === "sm" ? "-sm" : ""}.webp`;
-  const catLabel = c => ({ money: "MONEY", trading: "TRADING CHART" }[c] || "MOTIVATION");
+  const catLabel = c => ({ money: "MONEY", trading: "TRADING CHART", cars: "CAR" }[c] || "MOTIVATION");
+  // split car sets (p.pieces = 3 or 5 A4 sheets) have their own price and are not part of the "any 3" offer
+  const priceOf = p => p.pieces ? C.setPrices[p.pieces] : C.price;
+  const orderName = p => p.title + (p.pieces ? ` (set of ${p.pieces})` : p.cat === "cars" ? " (car poster)" : "");
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const isPlaceholder = () => /X/.test(C.whatsappNumber) || /yourname/.test(C.upiId);
 
@@ -24,6 +27,7 @@
   $$("[data-count]").forEach(el => { el.textContent = P.filter(p => p.cat === el.dataset.count).length; });
   const hasBundle = C.bundleQty > 1 && C.bundlePrice > 0;
   $$(".js-price").forEach(el => (el.textContent = rs(C.price)));
+  $$("[data-set-price]").forEach(el => (el.textContent = rs(C.setPrices[el.dataset.setPrice])));
   $$(".js-delivery").forEach(el => (el.textContent = rs(C.delivery)));
   $$(".js-bundle").forEach(el => (el.textContent = rs(C.bundlePrice)));
   $$(".js-bundle-qty").forEach(el => (el.textContent = C.bundleQty));
@@ -58,18 +62,18 @@
   let filter = "all", query = "";
   function renderGrid() {
     const q = query.trim().toLowerCase();
-    const list = P.filter(p => (filter === "all" || p.cat === filter) && (!q || (p.title + " " + p.line + " " + p.cat).toLowerCase().includes(q)));
+    const list = P.filter(p => (filter === "all" || p.cat === filter) && (!q || (p.title + " " + p.line + " " + p.cat + (p.pieces ? " split set of " + p.pieces : "")).toLowerCase().includes(q)));
     $("#grid").innerHTML = list.map(p => `
-      <article class="card">
+      <article class="card${p.pieces ? " card--set" : ""}">
         <div class="card__img" data-open="${p.id}">
-          <img src="${img(p.id, "sm")}" alt="${esc(p.title)} poster" loading="lazy" width="360" height="504">
-          <span class="card__cat">${catLabel(p.cat)}</span>
+          <img src="${img(p.id, p.pieces ? "" : "sm")}" alt="${esc(p.title)} poster" loading="lazy" ${p.pieces ? 'width="720"' : 'width="360" height="504"'}>
+          <span class="card__cat">${catLabel(p.cat)}${p.pieces ? " · SET OF " + p.pieces : ""}</span>
           <button class="card__quick" data-add="${p.id}" aria-label="Add ${esc(p.title)} to cart">QUICK ADD <span aria-hidden="true">+</span></button>
         </div>
         <div class="card__body">
           <h3 class="card__title" data-open="${p.id}">${esc(p.title)}</h3>
           <p class="card__line">${esc(p.line)}</p>
-          <div class="card__foot"><span class="price">${rs(C.price)}</span><span class="card__size">A4</span></div>
+          <div class="card__foot"><span class="price">${rs(priceOf(p))}</span><span class="card__size">${p.pieces ? p.pieces + " × " : ""}A4</span></div>
         </div>
       </article>`).join("");
     $("#empty").hidden = list.length > 0;
@@ -98,16 +102,17 @@
 
   const chartIds = P.filter(p => p.cat === "trading").map(p => p.id);
   function totals() {
-    const units = Object.values(cart).reduce((a, b) => a + b, 0);
+    let units = 0, carSets = 0, carSum = 0; // units = single posters, carSets = split sets
+    Object.keys(cart).forEach(id => { const p = byId[id], q = cart[id]; if (p.pieces) { carSets += q; carSum += q * priceOf(p); } else units += q; });
     // full set of trading charts first, then "any 3" on whatever is left
     const sets = chartIds.length && C.chartSetPrice > 0 ? Math.min(...chartIds.map(id => cart[id] || 0)) : 0;
     const left = units - sets * chartIds.length;
     const bundles = hasBundle ? Math.floor(left / C.bundleQty) : 0;
     const rest = hasBundle ? left % C.bundleQty : left;
-    const subtotal = sets * C.chartSetPrice + bundles * C.bundlePrice + rest * C.price;
-    const mrp = units * C.price;
-    const delivery = units === 0 ? 0 : units >= C.freeDeliveryQty ? 0 : C.delivery;
-    return { units, sets, left, bundles, rest, subtotal, mrp, save: mrp - subtotal, delivery, total: subtotal + delivery };
+    const subtotal = sets * C.chartSetPrice + bundles * C.bundlePrice + rest * C.price + carSum;
+    const mrp = units * C.price + carSum;
+    const delivery = units === 0 || carSets > 0 || units >= C.freeDeliveryQty ? 0 : C.delivery;
+    return { units, carSets, count: units + carSets, sets, left, bundles, rest, subtotal, mrp, save: mrp - subtotal, delivery, total: subtotal + delivery };
   }
   function save() { store.set("ascendo-cart", cart); }
   function add(id, n = 1) {
@@ -119,29 +124,31 @@
   function renderCart() {
     const t = totals();
     const count = $("#cartCount");
-    count.hidden = t.units === 0; count.textContent = t.units;
+    count.hidden = t.count === 0; count.textContent = t.count;
     const ids = Object.keys(cart);
     $("#cartList").innerHTML = ids.map(id => {
       const p = byId[id], q = cart[id];
-      return `<li class="citem">
+      return `<li class="citem${p.pieces ? " citem--set" : ""}">
         <img src="${img(id, "sm")}" alt="">
         <div>
           <p class="citem__title">${esc(p.title)}</p>
-          <p class="citem__meta">A4 · ${catLabel(p.cat).toLowerCase()}</p>
+          <p class="citem__meta">${p.pieces ? `Car set of ${p.pieces} · free delivery` : `A4 · ${catLabel(p.cat).toLowerCase()}`}</p>
           <div class="qty"><button type="button" data-dec="${id}" aria-label="Less">−</button><span>${q}</span><button type="button" data-inc="${id}" aria-label="More">+</button></div>
         </div>
-        <div class="citem__right"><span class="citem__price">${rs(q * C.price)}</span><button type="button" class="citem__remove" data-rm="${id}">Remove</button></div>
+        <div class="citem__right"><span class="citem__price">${rs(q * priceOf(p))}</span><button type="button" class="citem__remove" data-rm="${id}">Remove</button></div>
       </li>`;
     }).join("");
     $("#cartEmpty").hidden = ids.length > 0;
 
     // nudge toward bundle / free delivery
     let nudge = "";
-    if (t.units > 0) {
+    if (t.units === 0 && t.carSets > 0) nudge = `🎉 <strong>Free delivery</strong> is included with your car set.`;
+    else if (t.units > 0) {
       const need = hasBundle ? (C.bundleQty - (t.left % C.bundleQty)) % C.bundleQty : 0;
       const missing = chartIds.filter(id => !cart[id]).length;
       if (C.chartSetPrice > 0 && !t.sets && missing > 0 && missing <= 2) nudge = `Add the last <strong>${missing > 1 ? missing + " charts" : "chart"}</strong> to get <strong>all ${chartIds.length} trading charts for ${rs(C.chartSetPrice)}</strong>.`;
       else if (t.sets && t.left === 0) nudge = `🎉 All ${chartIds.length} charts for <strong>${rs(C.chartSetPrice)}</strong> and <strong>free delivery</strong> unlocked.`;
+      else if (need > 0 && t.carSets) nudge = `Free delivery unlocked. Add <strong>${need} more</strong> single poster${need > 1 ? "s" : ""} to get <strong>any ${C.bundleQty} for ${rs(C.bundlePrice)}</strong>.`;
       else if (need > 0 && t.units < C.bundleQty) nudge = `Add <strong>${need} more</strong> poster${need > 1 ? "s" : ""} to unlock <strong>any ${C.bundleQty} for ${rs(C.bundlePrice)} + free delivery</strong>.`;
       else if (need > 0) nudge = `Add <strong>${need} more</strong> poster${need > 1 ? "s" : ""} to get another <strong>${C.bundleQty} for ${rs(C.bundlePrice)}</strong>.`;
       else if (t.delivery > 0) { const more = C.freeDeliveryQty - t.units; nudge = `Add <strong>${more} more poster${more > 1 ? "s" : ""}</strong> to get <strong>free delivery</strong>.`; }
@@ -149,13 +156,13 @@
     }
     $("#nudge").innerHTML = nudge;
 
-    $("#totals").innerHTML = t.units === 0 ? "" : `
-      <dt>Posters (${t.units})</dt><dd>${rs(t.mrp)}</dd>
+    $("#totals").innerHTML = t.count === 0 ? "" : `
+      <dt>${t.carSets ? "Items" : "Posters"} (${t.count})</dt><dd>${rs(t.mrp)}</dd>
       ${t.save > 0 ? `<dt>${t.sets && !t.bundles ? "Full chart set offer" : t.sets ? "Offers" : "Bundle offer"}</dt><dd class="save">−${rs(t.save)}</dd>` : ""}
       <dt>Delivery</dt><dd>${t.delivery ? rs(t.delivery) : '<span class="save">FREE</span>'}</dd>
       <dt class="grand">Total</dt><dd class="grand">${rs(t.total)}</dd>`;
-    $("#drawerFoot").hidden = t.units === 0 && step === "cart";
-    $("#nextBtn").disabled = t.units === 0;
+    $("#drawerFoot").hidden = t.count === 0 && step === "cart";
+    $("#nextBtn").disabled = t.count === 0;
   }
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-add]"); if (a) { e.stopPropagation(); add(a.dataset.add); return; }
@@ -188,10 +195,13 @@
     if (!fromLink && location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
     modalId = id; modalQty = 1; lastFocus = document.activeElement;
     $("#modalImg").src = img(id); $("#modalImg").alt = p.title + " poster";
-    $("#modalCat").textContent = catLabel(p.cat) + " POSTER";
+    $("#modalCat").textContent = p.pieces ? `CAR POSTER · SET OF ${p.pieces}` : catLabel(p.cat) + " POSTER";
     $("#modalTitle").textContent = p.title;
     $("#modalLine").textContent = p.line;
-    $("#modalPrice").textContent = rs(C.price);
+    $("#modalPrice").textContent = rs(priceOf(p));
+    $("#modalOffer").hidden = $("#modalNote").hidden = !!p.pieces; $("#modalSetOffer").hidden = $("#modalSetNote").hidden = !p.pieces;
+    $("#modalSize").textContent = p.pieces ? `${p.pieces} sheets, each A4 · 210 × 297 mm` : "A4 · 210 × 297 mm";
+    $("#modalWall").classList.toggle("modal__img--set", !!p.pieces);
     if (p.slug) $("#modalMore").href = "posters/" + p.slug + "/";
     $("#qtyVal").textContent = 1;
     modal.hidden = false; lock(true); $(".modal__close").focus();
@@ -286,14 +296,14 @@
   }
   function updateWa() {
     const t = totals(), c = store.get("ascendo-customer", {});
-    const lines = Object.keys(cart).map(id => `• ${byId[id].title} × ${cart[id]}`);
+    const lines = Object.keys(cart).map(id => `• ${orderName(byId[id])} × ${cart[id]}`);
     const utr = $("#utr").value.trim();
     const msg = [
       `*New ASCENDO order* — ${orderId}`,
       "",
       ...lines,
       "",
-      `Posters: ${t.units}  |  Subtotal: ${rs(t.subtotal)}${t.save ? ` (saved ${rs(t.save)})` : ""}`,
+      `${[t.units ? `Posters: ${t.units}` : "", t.carSets ? `Car sets: ${t.carSets}` : ""].filter(Boolean).join("  |  ")}  |  Subtotal: ${rs(t.subtotal)}${t.save ? ` (saved ${rs(t.save)})` : ""}`,
       `Delivery: ${t.delivery ? rs(t.delivery) : "FREE"}`,
       `*Total paid: ${rs(t.total)}* via UPI${utr ? ` (UTR ${utr})` : ""}`,
       "",
@@ -317,9 +327,9 @@
   renderCart();
 
   /* ---------- deep links ---------- */
-  // ?cat=motivation|money|trading  -> filter the shop.  #<poster-id> -> open that poster.  #cart -> open the cart.
+  // ?cat=motivation|money|trading|cars  -> filter the shop.  #<poster-id> -> open that poster.  #cart -> open the cart.
   const params = new URLSearchParams(location.search);
-  if (["motivation", "money", "trading"].includes(params.get("cat"))) setFilter(params.get("cat"));
+  if (["motivation", "money", "trading", "cars"].includes(params.get("cat"))) setFilter(params.get("cat"));
   function fromHash() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (byId[h]) openModal(h, true);

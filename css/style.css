@@ -749,3 +749,42 @@ body:has(.drawer:not([hidden])) .toast { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .wall--lb .wall__cam { transition: none; } }
 
 .product__img .wall { aspect-ratio: 9 / 10; }
+
+/* ---------- split car sets: one picture across 3 or 5 A4 sheets ---------- */
+.wall__p--set { display: flex; gap: .6667cqw; background: none; box-shadow: none; }
+.wall__p--set::after { content: none; }
+.wall__p--set img { flex: 1 1 0; width: 0; min-width: 0; box-shadow: 0 .04cqw .1cqw rgba(30,18,8,.5), .22cqw .34cqw .7cqw rgba(30,18,8,.36), .5cqw .9cqw 2cqw rgba(30,18,8,.2); }
+.product__img .wall .wall__p--set img, .modal__img .wall .wall__p--set img { width: 0; box-shadow: 0 .04cqw .1cqw rgba(30,18,8,.5), .22cqw .34cqw .7cqw rgba(30,18,8,.36), .5cqw .9cqw 2cqw rgba(30,18,8,.2); }
+.product__img--set .wall { aspect-ratio: 4 / 3; }
+.product__img--set .wallflat img, .modal__img--set .wallflat img { aspect-ratio: auto; height: auto; object-fit: contain; }
+.modal__img--set .wallflat:not([hidden]) { display: grid; align-items: center; background: var(--surface); }
+.card--set { grid-column: span 2; }
+.card--set .card__img { aspect-ratio: auto; flex: 1 1 auto; display: grid; align-items: center; background: var(--surface); }
+.card--set .card__img img { height: auto; object-fit: contain; }
+.card--set .card__body { flex: 0 0 auto; }
+.grid--sets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--sets .card--set { grid-column: auto; }
+.minicard--set { grid-column: span 2; justify-content: flex-end; }
+.minicard--set img { aspect-ratio: auto; object-fit: contain; }
+.citem--set img { aspect-ratio: auto; height: auto; object-fit: contain; border-radius: 3px; }
+.catsection__head p { color: var(--muted); margin-top: 6px; }
+.catsection + .pricenote { margin-top: 24px; }
+@media (max-width: 900px) {
+  .product__img--set { max-width: none; width: 100%; }
+  .walllb--set { grid-template-rows: min(105vw, 55vh) minmax(0, 1fr); }
+}
+@media (max-width: 640px) { .grid--sets { grid-template-columns: 1fr; } }
+
+/* four categories and four offers */
+.cats__grid, .offers__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cat { aspect-ratio: 4 / 5; }
+.cat__body h3 { font-size: clamp(2.2rem, 3.2vw, 3rem); }
+.cat--car img { object-position: center 40%; }
+@media (max-width: 1100px) {
+  .cats__grid, .offers__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cat { aspect-ratio: 4 / 3; }
+  .cat:nth-child(3) { border-left: 0; }
+  .cat:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 900px) { .offers__grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .cats__grid { grid-template-columns: 1fr; } .tabs { overflow-x: auto; } .tab { flex: 1 0 auto; } }

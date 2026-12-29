@@ -24,6 +24,8 @@ All poster details live in one file: `_src/posters_data.py` (title, line, catego
 2. Add an entry to `_src/posters_data.py`.
 3. Run `python _src/build_pages.py`. This updates the shop (`js/posters.js`), the category pages, the poster's own page at `/posters/<slug>/` and the sitemap.
 
+Car posters: files are listed in `CAR_IDS` in `_src/make_images.py`; run `python _src/make_images.py --cars`. A split set has `pieces=3` or `pieces=5` in `_src/posters_data.py`. Set prices are `setPrices` in `js/config.js` and `SET_PRICES` in `_src/catalog.py` (change both, and the Orders dashboard).
+
 Claude can do all of this for you: just send the new poster files.
 
 ## 3. Logo files

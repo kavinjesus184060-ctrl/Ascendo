@@ -5,17 +5,23 @@
   const C = window.ASCENDO_CONFIG, P = window.ASCENDO_POSTERS;
   if (!P) return;
   const byId = Object.fromEntries(P.map((p) => [p.id, p]));
-  const RW = 180, RH = 150, TOP = 120, PW = 21, PH = 29.7, GAP = 4, PER_WALL = 8;
-  const ROOM = { motivation: "study", money: "money", trading: "trading" };
-  const LABEL = { motivation: "MOTIVATION", money: "MONEY", trading: "TRADING CHART" };
+  const RW = 180, RH = 150, TOP = 120, PW = 21, PH = 29.7, GAP = 4, SHEET_GAP = 1.2;
+  const ROOM = { motivation: "study", money: "money", trading: "trading", cars: "study" };
+  const LABEL = { motivation: "MOTIVATION", money: "MONEY", trading: "TRADING CHART", cars: "CAR" };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const img = (id, sm) => `/assets/posters/${id}${sm ? "-sm" : ""}.webp`;
   const catIds = (cat) => P.filter((p) => p.cat === cat).map((p) => p.id);
 
+  const sheets = (id) => byId[id].pieces || 1;                 // A4 sheets in this product: 1, or 3 / 5 for a split set
+  const widthOf = (id) => sheets(id) * (PW + SHEET_GAP) - SHEET_GAP;
+  const perWall = (id) => (sheets(id) > 1 ? 2 : 8);           // a wall holds 8 single posters, or 2 split sets above each other
+
   /* ---------- layout ---------- */
-  function layout(n) {
+  const colsOf = (ids) => (sheets(ids[0]) > 1 ? 1 : ids.length <= 4 ? ids.length : Math.ceil(ids.length / 2));
+  function layout(ids) {
+    const n = ids.length;
     if (n === 1) return [{ x: 0, y: 40 }];
-    const cols = n <= 4 ? n : Math.ceil(n / 2), rows = Math.ceil(n / cols), base = rows > 1 ? 24 + PH / 2 : 50;
+    const cols = colsOf(ids), rows = Math.ceil(n / cols), base = rows > 1 ? 24 + PH / 2 : 50;
     return Array.from({ length: n }, (_, i) => {
       const row = Math.floor(i / cols), inRow = Math.min(cols, n - row * cols);
       return { x: ((i % cols) - (inRow - 1) / 2) * (PW + GAP), y: base + (rows - 1 - row) * (PH + GAP) };
@@ -32,18 +38,20 @@
   const camCss = (v) => `scale(${RW / v.w}) translate(${-((v.x + RW / 2 - v.w / 2) / RW) * 100}%, ${-((TOP - v.y - v.h / 2) / RH) * 100}%)`;
   const ratioOf = (el) => (el.clientWidth || 4) / (el.clientHeight || 5);
 
-  function groupView(n, ratio) {
-    if (n === 1) return { x: 0, y: 26.5, w: 60 };
-    const cols = n <= 4 ? n : Math.ceil(n / 2), rows = Math.ceil(n / cols);
-    const wide = cols * (PW + GAP) - GAP;
+  function groupView(ids, ratio) {
+    const n = ids.length, set = sheets(ids[0]) > 1;
+    if (n === 1) return set ? { x: 0, y: 34, w: widthOf(ids[0]) + 14 } : { x: 0, y: 26.5, w: 60 };
+    const cols = colsOf(ids), rows = Math.ceil(n / cols);
+    const wide = set ? widthOf(ids[0]) : cols * (PW + GAP) - GAP;
     if (rows === 1) return { x: 0, y: 34, w: Math.max(wide + 12, 64 * ratio) };
     return { x: 0, y: 42, w: ratio > 1.2 ? RW : wide + 14 };
   }
 
   function scene(ids, room, sm) {
-    const pos = layout(ids.length);
+    const pos = layout(ids);
     return `<div class="wall__cam"><img class="wall__room" src="/assets/rooms/${room}.webp" alt="" width="1800" height="1500">${ids.map((id, i) => {
       const p = byId[id], a = pos[i];
+      if (p.pieces) return `<button type="button" class="wall__p wall__p--set" data-wp="${id}" style="left:${((a.x - widthOf(id) / 2 + RW / 2) / RW) * 100}%;top:${((TOP - a.y - PH / 2) / RH) * 100}%;width:${(widthOf(id) / RW) * 100}%" aria-label="View ${esc(p.title)}, set of ${p.pieces}, up close">${Array.from({ length: p.pieces }, (_, k) => `<img src="${img(id + "-" + (k + 1))}" alt="${k ? "" : esc(p.title) + " car poster, set of " + p.pieces + ", on a wall"}">`).join("")}</button>`;
       return `<button type="button" class="wall__p" data-wp="${id}" style="left:${((a.x - PW / 2 + RW / 2) / RW) * 100}%;top:${((TOP - a.y - PH / 2) / RH) * 100}%" aria-label="View ${esc(p.title)} up close"><img src="${img(id, sm)}" alt="${esc(p.title)} poster on a wall"></button>`;
     }).join("")}</div>`;
   }
@@ -56,11 +64,11 @@
     stage._ids = ids; stage._list = list || ids;
     place(stage);
   }
-  function place(stage) { const r = ratioOf(stage); if (stage._ids && stage.clientWidth) setCam(stage, fit(groupView(stage._ids.length, r), r)); }
+  function place(stage) { const r = ratioOf(stage); if (stage._ids && stage.clientWidth) setCam(stage, fit(groupView(stage._ids, r), r)); }
   const ro = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => place(e.target))) : null;
   const watch = (stage) => ro && ro.observe(stage);
 
-  const chunks = (ids) => { const o = []; for (let i = 0; i < ids.length; i += PER_WALL) o.push(ids.slice(i, i + PER_WALL)); return o; };
+  const chunks = (ids) => { const o = []; ids.forEach((id) => { const last = o[o.length - 1]; if (last && sheets(last[0]) === sheets(id) && last.length < perWall(id)) last.push(id); else o.push([id]); }); return o; };
 
   document.querySelectorAll("[data-wall-cats]").forEach((box) => {
     const stage = box.querySelector(".wall"), pager = box.querySelector(".wallpager"), tabs = [...box.querySelectorAll("[data-wall-cat]")];
@@ -98,7 +106,7 @@
   }
   document.querySelectorAll("[data-wall-product]").forEach((box) => {
     const id = box.dataset.wallProduct, stage = box.querySelector(".wall");
-    views(box, id, box.dataset.wallSet.split(","));
+    views(box, id, (box.dataset.wallSet || id).split(","));
     stage._ids = [id]; stage._list = catIds(byId[id].cat); place(stage); // the first view is already in the page
   });
 
@@ -116,7 +124,7 @@
       </div>
       <div class="walllb__info">
         <div class="walllb__text" aria-live="polite"><p class="eyebrow"></p><h3></h3><p class="walllb__line"></p></div>
-        <p class="walllb__price"><strong>₹${C.price}</strong> <small>Any ${C.bundleQty} for ₹${C.bundlePrice} + free delivery</small></p>
+        <p class="walllb__price"><strong>₹${C.price}</strong> <small></small></p>
         <div class="walllb__nav">
           <button type="button" data-lb="prev" aria-label="Previous poster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
           <button type="button" data-lb="whole" class="walllb__whole"></button>
@@ -138,18 +146,20 @@
     st.addEventListener("touchend", (e) => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 45) step(d < 0 ? 1 : -1); });
     if (ro) new ResizeObserver(() => { if (!lb.hidden) camera(false); }).observe(st);
   }
+  const W5 = (id) => Math.round(widthOf(id) / 5) * 5;
   const step = (d) => { cur = (cur + d + list.length) % list.length; whole = false; paint(); };
 
   function camera(move) {
-    const stage = lb.querySelector(".wall"), r = ratioOf(stage), i = wall.indexOf(list[cur]), a = layout(wall.length)[i];
-    const h = Math.max(PH / 0.68, PW / 0.62 / r);
-    const v = fit(whole ? groupView(wall.length, r) : { x: a.x, y: a.y, w: h * r }, r);
+    lb.classList.toggle("walllb--set", !!byId[list[cur]].pieces);
+    const stage = lb.querySelector(".wall"), r = ratioOf(stage), i = wall.indexOf(list[cur]), a = layout(wall)[i], W = widthOf(list[cur]);
+    const h = Math.max(PH / 0.68, W / (W > PW ? 0.86 : 0.62) / r);
+    const v = fit(whole ? groupView(wall, r) : { x: a.x, y: a.y, w: h * r }, r);
     stage.classList.toggle("is-still", !move);
     setCam(stage, v);
-    const k = stage.clientWidth / v.w, L = (a.x - PW / 2 - v.x + v.w / 2) * k, T = (v.y + v.h / 2 - a.y - PH / 2) * k;
+    const k = stage.clientWidth / v.w, L = (a.x - W / 2 - v.x + v.w / 2) * k, T = (v.y + v.h / 2 - a.y - PH / 2) * k;
     const w = lb.querySelector(".walllb__rule--w").style, t = lb.querySelector(".walllb__rule--h").style;
-    w.left = L + "px"; w.width = PW * k + "px"; w.top = T - 24 + "px";
-    t.top = T + "px"; t.height = PH * k + "px"; t.left = L + PW * k + 14 + "px";
+    w.left = L + "px"; w.width = W * k + "px"; w.top = T - 24 + "px";
+    t.top = T + "px"; t.height = PH * k + "px"; t.left = Math.min(L + W * k + 14, stage.clientWidth - 24) + "px";
   }
   function paint(first) {
     const id = list[cur], p = byId[id], stage = lb.querySelector(".wall");
@@ -158,13 +168,16 @@
     if (first || swap) { wall = next; stage.innerHTML = scene(wall, ROOM[p.cat], true); }
     stage.querySelectorAll("[data-wp]").forEach((b) => {
       const on = b.dataset.wp === id; b.classList.toggle("is-on", on);
-      if (on) { const im = b.querySelector("img"), full = new Image(); full.onload = () => { im.src = full.src; }; full.src = img(id); }
+      if (on && !p.pieces) { const im = b.querySelector("img"), full = new Image(); full.onload = () => { im.src = full.src; }; full.src = img(id); }
     });
     stage.classList.toggle("is-zoomed", !whole); lb.classList.toggle("is-whole", whole);
     if (first) { const w = whole; whole = true; camera(false); whole = w; void stage.offsetWidth; }
     camera(first || !swap);
     lb.querySelector(".walllb__count").textContent = `${cur + 1} of ${list.length}`;
-    lb.querySelector(".eyebrow").textContent = LABEL[p.cat];
+    lb.querySelector(".eyebrow").textContent = LABEL[p.cat] + (p.pieces ? ` · SET OF ${p.pieces}` : "");
+    lb.querySelector(".walllb__price strong").textContent = "₹" + (p.pieces ? C.setPrices[p.pieces] : C.price);
+    lb.querySelector(".walllb__price small").textContent = p.pieces ? `${p.pieces} A4 sheets + free delivery` : `Any ${C.bundleQty} for ₹${C.bundlePrice} + free delivery`;
+    lb.querySelector(".walllb__rule--w b").textContent = p.pieces ? `about ${W5(id)} cm` : "21 cm";
     lb.querySelector("h3").textContent = p.title;
     lb.querySelector(".walllb__line").textContent = p.line;
     lb.querySelector(".walllb__whole").textContent = whole ? "Zoom to poster" : "See whole wall";

@@ -1,4 +1,4 @@
-"""Long-form content for the Motivational, Money and Trading category pages.
+"""Long-form content for the Motivational, Money, Trading and Car category pages.
 THEMES: (title, short text, [poster slugs])   SECTIONS: HTML prose   FAQ: (question, answer HTML)
 """
 
@@ -180,6 +180,60 @@ CONTENT = {
        "All six charts together cost ₹700 with free delivery across Tamil Nadu. Add one of each to your cart and the price applies automatically."),
       ("Can I mix trading charts with other posters in the any 3 offer?",
        "Yes. Any 3 posters from any collection cost ₹399 with free delivery across Tamil Nadu. The cart applies the price automatically."),
+      ("Is the watermark printed on the poster?",
+       "No. The logo and website name appear only on the pictures shown online. Your printed poster comes without them."),
+    ],
+  ),
+
+  "cars": dict(
+    themes=[
+      ("Night drives", "Rain, neon and headlights. Made for gaming setups and bedrooms with warm or coloured lighting.",
+       ["gt-r-car-poster", "m2-car-poster", "silvia-car-poster-set"]),
+      ("Golden hour", "Warm red and orange skies that also look good in daylight.",
+       ["supra-car-poster", "gt3-rs-car-poster", "g-wagon-car-poster-set"]),
+      ("Loud and proud", "Bright paint, tyre smoke and lava for a wall that needs energy.",
+       ["huracan-car-poster", "charger-car-poster", "aventador-car-poster-set"]),
+    ],
+    sections=f"""
+<h2>One car across three or five sheets</h2>
+<p>A split set is a single picture cut into separate A4 sheets that hang side by side. You get the look of a large panoramic print, but every sheet is standard A4, so it packs flat and fits ordinary frames.</p>
+<table>
+  <thead><tr><th>Choose</th><th>Size on the wall</th><th>Price</th></tr></thead>
+  <tbody>
+    <tr><td>Single poster</td><td>21 × 29.7 cm</td><td><span data-price>₹149</span></td></tr>
+    <tr><td>Set of 3</td><td>about 65 × 30 cm</td><td><span data-set-price="3">₹399</span>, free delivery</td></tr>
+    <tr><td>Set of 5</td><td>about 110 × 30 cm</td><td><span data-set-price="5">₹549</span>, free delivery</td></tr>
+  </tbody>
+</table>
+<p>The wall sizes include a gap of roughly 1 cm between sheets.</p>
+
+<h2>Which one fits your wall?</h2>
+<ul>
+  <li><strong>Above a bed or sofa:</strong> a set of 5 such as {P("911-gt3-rs-car-poster-set", "911 GT3 RS")} or {P("bmw-m4-car-poster-set", "BMW M4")}. Leave 15–20 cm above the headboard.</li>
+  <li><strong>Above a desk or monitor:</strong> a set of 3 such as {P("silvia-car-poster-set", "Silvia")} or {P("mustang-car-poster-set", "Mustang")}.</li>
+  <li><strong>Small walls, doors and cupboards:</strong> single posters. {P("gt-r-car-poster", "GT-R")}, {P("supra-car-poster", "Supra")} and {P("m2-car-poster", "M2")} hang well in a row.</li>
+</ul>
+
+<h2>How to hang a split set</h2>
+<ol>
+  <li>Lay the sheets on the floor in order, left to right.</li>
+  <li>Start with the middle sheet at eye level and check it with a phone spirit level.</li>
+  <li>Add the sheets on each side with the same small gap, keeping the top edges in one line.</li>
+</ol>
+
+<h2>About the cars</h2>
+<p>These are digital artworks for fans, not official merchandise. ASCENDO is not connected with, sponsored by or approved by any car maker, and car names belong to their owners. {P("fearless-car-poster-set", "Fearless")} and {P("no-limits-car-poster-set", "No Limits")} show cars we invented.</p>""",
+    faq=[
+      ("What do I get in a set of 3 or 5?",
+       "Three or five separate A4 sheets that join into one wide picture. They come unframed, packed flat."),
+      ("How big is a split set on the wall?",
+       "A set of 3 is about 65 cm wide and a set of 5 is about 110 cm wide, with a gap of around 1 cm between sheets. Both are about 30 cm tall."),
+      ("How much do the car posters cost?",
+       "Single A4 car posters are ₹149 each, or any 3 for ₹399. A set of 3 split poster is ₹399 and a set of 5 is ₹549. Split sets always have free delivery in Tamil Nadu."),
+      ("Do split sets count toward the any 3 offer?",
+       "No. A split set already has its own set price. Single car posters do count, and you can mix them with motivational, money and trading posters."),
+      ("Are these official car-brand posters?",
+       "No. They are fan-style digital artworks. ASCENDO is not connected with or approved by any car maker."),
       ("Is the watermark printed on the poster?",
        "No. The logo and website name appear only on the pictures shown online. Your printed poster comes without them."),
     ],

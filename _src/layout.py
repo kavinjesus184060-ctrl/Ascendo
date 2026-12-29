@@ -7,7 +7,7 @@ UPDATED = "29 December 2026"
 UPDATED_ISO = "2026-12-29"  # sitemap date
 from business import CERT_READY, CERT_PATH
 CERT_LINK = f'<a href="{CERT_PATH}">Dark pattern self-audit certificate</a>' if CERT_READY else ""
-ASSET_V = "2026122903"  # bump this (and the ?v= in index.html) after changing css/ or js/ so phones load the new files
+ASSET_V = "2026122904"  # bump this (and the ?v= in index.html) after changing css/ or js/ so phones load the new files
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' "
            "fill='%230A0A0A'/%3E%3Cpath d='M20 6 L34 34 H27 L20 19.5 L13 34 H6 Z' fill='%23F2E8D5'/%3E%3Cpath d='M20 6 L24 14 H16 Z' fill='%23E8B04B'/%3E%3C/svg%3E")
@@ -35,6 +35,7 @@ def header():
       <a href="/motivational-posters/">Motivation</a>
       <a href="/money-posters/">Money</a>
       <a href="/trading-chart-posters/">Trading</a>
+      <a href="/car-posters/">Cars</a>
       <a href="/posters/">All Posters</a>
       <a href="/custom-posters/">Custom</a>
       <a href="/blog/">Blog</a>
@@ -55,10 +56,10 @@ def footer():
       <div class="footer__brand">
         <p class="footer__word"><img src="/assets/logo.webp" alt="ASCENDO" width="800" height="110" loading="lazy"></p>
         <p class="footer__tag">RISE ABOVE.</p>
-        <p class="footer__desc">Motivational, money mindset, trading chart &amp; custom A4 wall posters. Made for people who want more. Chennai, India.</p>
+        <p class="footer__desc">Motivational, money mindset, trading chart, car &amp; custom A4 wall posters. Made for people who want more. Chennai, India.</p>
       </div>
       <div class="footer__cols footer__cols--4">
-        <div><h4>Shop</h4><a href="/motivational-posters/">Motivational posters</a><a href="/money-posters/">Money posters</a><a href="/trading-chart-posters/">Trading charts</a><a href="/custom-posters/">Custom posters</a><a href="/posters/">All posters</a></div>
+        <div><h4>Shop</h4><a href="/motivational-posters/">Motivational posters</a><a href="/money-posters/">Money posters</a><a href="/trading-chart-posters/">Trading charts</a><a href="/car-posters/">Car posters</a><a href="/custom-posters/">Custom posters</a><a href="/posters/">All posters</a></div>
         <div><h4>Help</h4><a href="/#how">How to order</a><a href="/wall-posters-chennai/">Wall posters in Chennai</a><a href="/shipping/">Shipping</a><a href="/refunds/">Refunds &amp; replacement</a><a href="/contact/">Contact us</a></div>
         <div><h4>Company</h4><a href="/blog/">Blog</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of service</a><a href="/terms/#grievance">Complaints &amp; grievance officer</a>{CERT_LINK}</div>
         <div><h4>Follow</h4><a href="#" data-instagram>Instagram</a><a href="#" data-whatsapp>WhatsApp</a></div>
@@ -140,7 +141,7 @@ def legal(*, path, eyebrow, h1, intro, sections, title, desc):
 def poster_strip(ids_titles):
     from posters_data import BY_ID
     cards = "".join(
-        f'<a class="minicard" href="/posters/{BY_ID[pid]["slug"]}/"><img src="/assets/posters/{pid}-sm.webp" alt="{esc(t)} poster" loading="lazy" width="360" height="504"><span>{esc(t)}</span></a>'
+        f'<a class="minicard{" minicard--set" if BY_ID[pid].get("pieces") else ""}" href="/posters/{BY_ID[pid]["slug"]}/"><img src="/assets/posters/{pid}{"" if BY_ID[pid].get("pieces") else "-sm"}.webp" alt="{esc(t)} poster" loading="lazy" width="360"{"" if BY_ID[pid].get("pieces") else " height=504"}><span>{esc(t)}</span></a>'
         for pid, t in ids_titles)
     return f'<div class="ministrip">{cards}</div>'
 

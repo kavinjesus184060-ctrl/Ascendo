@@ -3,7 +3,7 @@
 build_pages.py reads this file to make:
   - js/posters.js            (the shop on the home page)
   - /posters/<slug>/         (one page per poster)
-  - /motivational-posters/, /money-posters/, /trading-chart-posters/, /posters/  (category pages)
+  - /motivational-posters/, /money-posters/, /trading-chart-posters/, /car-posters/, /posters/  (category pages)
 
 To add a poster: put <id>.webp (720 px) and <id>-sm.webp (360 px) in assets/posters/,
 add an entry below, then run:  python _src/build_pages.py
@@ -304,6 +304,107 @@ POSTERS = [
        best_for=["Beginners", "Trading desk", "Commerce students", "Classrooms"],
        palette="Black, cream, green and red with gold levels", style="Eight-panel price structure chart",
        pairs=["candlestick-basics", "reversal-chart-patterns", "continuation-chart-patterns"]),
+  # ---- cars: single A4 posters ----
+  dict(id="bmw-m2-car-poster", slug="m2-car-poster", cat="cars",
+       title="M2", line="Sideways through the last hairpin.",
+       about="A bright blue BMW M2 slides through a wet mountain hairpin at blue hour with smoke pouring off the rear tyres. Behind it, red tail-light trails curl up the bends it has just come down.",
+       meaning="The road is the story here. Those red trails show every corner already beaten, and the car is still attacking the next one. A good pick for anyone who loves driving more than arriving.",
+       best_for=["Bedroom", "Gaming setup", "Garage", "Gift for a car lover"],
+       palette="Electric blue, white, misty navy and red", style="Cinematic night-drive scene",
+       pairs=["gt3-rs-car-poster", "supra-car-poster", "gt-r-car-poster"]),
+  dict(id="nissan-gt-r-car-poster", slug="gt-r-car-poster", cat="cars",
+       title="GT-R", line="The storm has a face.",
+       about="A dark grey Nissan GT-R stares straight at you on a rain-soaked expressway. In the clouds above, lightning lights up the shape of a giant roaring beast.",
+       meaning="Fans call this car Godzilla, so the sky roars for it. Head-on, headlights blazing and rain on the bonnet, it has the most presence of any poster in this collection.",
+       best_for=["Gaming setup", "Bedroom", "Gym", "JDM fans"],
+       palette="Black, storm grey and blood red", style="Dark cinematic front view",
+       pairs=["supra-car-poster", "m2-car-poster", "charger-car-poster"]),
+  dict(id="toyota-supra-car-poster", slug="supra-car-poster", cat="cars",
+       title="Supra", line="Chasing the last light down the coast.",
+       about="An orange Toyota Supra MK4 heads down an empty coast road into a huge red sun, palm trees in silhouette and a short blue flame leaving the exhaust.",
+       meaning="A love letter to 1990s street cars: the big rear wing, the round tail lights and one more drive before dark. The warm colours make it the easiest car poster to live with in a bedroom.",
+       best_for=["Bedroom", "Hostel room", "Cafe wall", "90s car fans"],
+       palette="Sunset red, burnt orange and cream", style="Retro sunset illustration look",
+       pairs=["gt-r-car-poster", "m2-car-poster", "huracan-car-poster"]),
+  dict(id="gt3-rs-car-poster", slug="gt3-rs-car-poster", cat="cars",
+       title="GT3 RS", line="First light. First lap.",
+       about="A black Porsche 911 GT3 RS leans into a fast curve at sunrise, its thin red light bar glowing and dry leaves spinning in the air behind the giant wing.",
+       meaning="While everyone else is asleep, the track belongs to one car. Early starts, clean lines and full attention: it works as a quiet push on slow mornings too.",
+       best_for=["Study desk", "Home office", "Garage", "Track-day fans"],
+       palette="Black, crimson and sunrise orange", style="Cinematic race-track scene",
+       pairs=["m2-car-poster", "huracan-car-poster", "charger-car-poster"]),
+  dict(id="dodge-charger-car-poster", slug="charger-car-poster", cat="cars",
+       title="Charger", line="Old iron. Zero manners.",
+       about="A black 1969 Dodge Charger launches so hard that its front wheel lifts off a desert road, headlights burning and a wall of dust rising behind it.",
+       meaning="No screens and no silence, just an engine and a straight road. For people who think cars were better when they were loud.",
+       best_for=["Garage", "Workshop", "Bedroom", "Muscle-car fans"],
+       palette="Fire orange, black and desert brown", style="Gritty muscle-car action shot",
+       pairs=["gt-r-car-poster", "gt3-rs-car-poster", "supra-car-poster"]),
+  dict(id="huracan-car-poster", slug="huracan-car-poster", cat="cars",
+       title="Huracan", line="Lava on both sides. Only one way out.",
+       about="Seen from above, a bright green Lamborghini Huracan races down a black volcanic road while rivers of lava glow on both sides and sparks trail behind it.",
+       meaning="The whole ground is on fire and the car doesn't slow down. The neon green against black and orange gives a dark wall one very bright focus point.",
+       best_for=["Gaming setup", "Kids' room", "Bedroom", "Supercar fans"],
+       palette="Neon green, black and lava orange", style="High-angle action scene",
+       pairs=["supra-car-poster", "gt3-rs-car-poster", "m2-car-poster"]),
+
+  # ---- cars: split sets (one picture across 3 or 5 A4 sheets) ----
+  dict(id="mustang-car-set", slug="mustang-car-poster-set", cat="cars", pieces=3,
+       title="Mustang", line="Smoke, chrome and a burning sky.",
+       about="A black 1967 Ford Mustang Fastback spins its rear tyre at the edge of a pine forest, round headlights glowing amber under a red evening sky.",
+       meaning="The headlights and grille sit on the first two sheets and the smoke rolls off the third, so your eye travels the full length of the car. The classic choice for a wall above a bed or sofa.",
+       best_for=["Above the bed", "Living room", "Garage", "Classic-car fans"],
+       palette="Black, blood red and amber", style="Moody muscle-car photograph look",
+       pairs=["fearless-car-poster-set", "aventador-car-poster-set", "911-gt3-rs-car-poster-set"]),
+  dict(id="silvia-car-set", slug="silvia-car-poster-set", cat="cars", pieces=3,
+       title="Silvia", line="Midnight blue, neon rain.",
+       about="A midnight-blue Nissan Silvia waits in heavy rain on an empty city street, pink neon on one side and cyan on the other, with a blue flame at the exhaust.",
+       meaning="The colour changes as you move across the three sheets, from hot pink to cold blue. It looks especially good near LED strips or a gaming monitor.",
+       best_for=["Gaming setup", "Bedroom", "Streaming background", "Drift fans"],
+       palette="Midnight blue, neon pink and cyan", style="Neon city night scene",
+       pairs=["mustang-car-poster-set", "no-limits-car-poster-set", "bmw-m4-car-poster-set"]),
+  dict(id="g-wagon-car-set", slug="g-wagon-car-poster-set", cat="cars", pieces=3,
+       title="G-Wagon", line="There was no road, so it made one.",
+       about="A matte black G-Wagon, caked in mud, climbs the last rocks onto a mountain ridge at sunrise. The long dirt track it came up winds away behind it.",
+       meaning="Look at the left sheet for the road it took, then at the right one for the sunrise it earned. A calmer, golden picture that suits offices and living rooms as well as garages.",
+       best_for=["Office", "Living room", "Above the sofa", "Off-road fans"],
+       palette="Matte black, gold and earth brown", style="Epic mountain landscape",
+       pairs=["mustang-car-poster-set", "aventador-car-poster-set", "bmw-m4-car-poster-set"]),
+  dict(id="aventador-car-set", slug="aventador-car-poster-set", cat="cars", pieces=3,
+       title="Aventador", line="Out of the dark, flat out.",
+       about="A yellow Lamborghini Aventador bursts out of a concrete tunnel, sparks flying under the floor, with its name painted in huge black letters along the lit wall.",
+       meaning="Everything points right, toward the light at the end of the tunnel. The brightest set in the collection, for a plain wall that needs energy.",
+       best_for=["Gaming setup", "Showroom", "Bedroom", "Supercar fans"],
+       palette="Bright yellow, black and gold", style="Motion-blurred tunnel shot",
+       pairs=["fearless-car-poster-set", "mustang-car-poster-set", "911-gt3-rs-car-poster-set"]),
+  dict(id="fearless-car-set", slug="fearless-car-poster-set", cat="cars", pieces=3,
+       title="Fearless", line="Red on red. Nothing to hide.",
+       about="A red racing coupe of our own design stands side-on in a crimson studio, brakes glowing orange and tyre smoke drifting past its rear wing.",
+       meaning="An invented car, not a real model, so it's about the feeling and not the badge. One word, one colour and a clean side profile that lines up neatly across three sheets.",
+       best_for=["Bedroom", "Gym", "Office", "Gift for a car lover"],
+       palette="Crimson, black and warm cream", style="Studio side profile",
+       pairs=["no-limits-car-poster-set", "mustang-car-poster-set", "aventador-car-poster-set"]),
+  dict(id="no-limits-car-set", slug="no-limits-car-poster-set", cat="cars", pieces=3,
+       title="No Limits", line="The rain didn't get a vote.",
+       about="A white track car of our own design tears through standing water on a race circuit, throwing up a wall of spray as gold light breaks through the storm.",
+       meaning="The left sheet is all storm and the right one is all sunlight, with the car driving from one into the other. An invented car with a message that also fits a study room or gym.",
+       best_for=["Gym", "Study room", "Bedroom", "Motorsport fans"],
+       palette="White, storm grey and gold", style="Rain-soaked race action",
+       pairs=["fearless-car-poster-set", "silvia-car-poster-set", "g-wagon-car-poster-set"]),
+  dict(id="911-gt3-rs-car-set", slug="911-gt3-rs-car-poster-set", cat="cars", pieces=5,
+       title="911 GT3 RS", line="Five sheets. One perfect profile.",
+       about="A silver Porsche 911 GT3 RS with deep red wheels stands in a dark hangar as the doors open behind it and sunrise pours across the polished floor.",
+       meaning="The car fills the three middle sheets and the glowing hangar doors frame it on both ends. At just over a metre wide, it becomes the main feature of a room.",
+       best_for=["Above the sofa", "Garage", "Office wall", "Showroom"],
+       palette="Silver, deep red, black and gold", style="Panoramic side profile",
+       pairs=["bmw-m4-car-poster-set", "aventador-car-poster-set", "mustang-car-poster-set"]),
+  dict(id="bmw-m4-car-set", slug="bmw-m4-car-poster-set", cat="cars", pieces=5,
+       title="BMW M4", line="From the storm to the sunrise.",
+       about="A dark green BMW M4 drives out of a black mountain storm on the left toward a golden city sunrise on the right, water still flying off its wheels.",
+       meaning="Read it from left to right like a short film: night, rain, clearing sky, morning. The storm is only one part of the road.",
+       best_for=["Living room", "Office wall", "Above the bed", "Road-trip lovers"],
+       palette="Dark green, storm black and gold", style="Panoramic journey scene",
+       pairs=["911-gt3-rs-car-poster-set", "g-wagon-car-poster-set", "silvia-car-poster-set"]),
 ]
 
 BY_SLUG = {p["slug"]: p for p in POSTERS}
@@ -313,7 +414,12 @@ CATEGORIES = {
     "motivation": dict(path="/motivational-posters/", name="Motivational Posters", short="Motivation", label="MOTIVATION"),
     "money": dict(path="/money-posters/", name="Money & Hustle Posters", short="Money", label="MONEY"),
     "trading": dict(path="/trading-chart-posters/", name="Trading Chart Posters", short="Trading chart", label="TRADING CHART"),
+    "cars": dict(path="/car-posters/", name="Car Posters", short="Car", label="CAR"),
 }
+
+def pieces(p):
+    """A4 sheets in this product: 1 for a normal poster, 3 or 5 for a split set (key "pieces")."""
+    return p.get("pieces", 1)
 
 def name(p):
     """Poster name without the trailing full stop, e.g. "Don't Follow the Crowd"."""
@@ -327,3 +433,5 @@ assert len(BY_SLUG) == len(POSTERS), "duplicate slug"
 for _p in POSTERS:
     for _s in _p["pairs"]:
         assert _s in BY_SLUG and _s != _p["slug"], f"{_p['slug']}: bad pair {_s}"
+    # "any 3 for one price" is for single posters only, so singles pair with singles and split sets with split sets
+    assert all((pieces(_p) > 1) == (pieces(BY_SLUG[_s]) > 1) for _s in _p["pairs"]), f"{_p['slug']}: mixes singles and sets"

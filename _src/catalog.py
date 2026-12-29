@@ -2,9 +2,10 @@
 import json
 from layout import page, esc, ICON, SITE, shop_cta, poster_strip
 from category_content import CONTENT
-from posters_data import POSTERS, BY_SLUG, CATEGORIES, name, url
+from posters_data import POSTERS, BY_SLUG, CATEGORIES, name, url, pieces
 
 PRICE = 149
+SET_PRICES = {3: 399, 5: 549}  # split car sets, free delivery; also set setPrices in js/config.js
 CHART_SET = 700  # all trading charts together; also set chartSetPrice in js/config.js
 WA_ICON = ICON["wa"]
 
@@ -13,19 +14,31 @@ def img(p, size=""):
 
 def alt(p):
     first = p["about"].split(". ")[0].rstrip(".")
-    return f"{name(p)} poster: {first}"
+    return f"{full_name(p)}: {first}"
+
+def full_name(p):
+    """Burn the Boats poster / M2 car poster / Mustang car poster, set of 3"""
+    if p["cat"] != "cars":
+        return f"{name(p)} poster"
+    return f"{name(p)} car poster" + (f", set of {pieces(p)}" if pieces(p) > 1 else "")
+
+def price_html(p):
+    n = pieces(p)
+    return f'<span class="price" data-set-price="{n}">₹{SET_PRICES[n]}</span>' if n > 1 else f'<span class="price" data-price>₹{PRICE}</span>'
 
 def card(p, show_cat=True):
-    cat = CATEGORIES[p["cat"]]["label"]
-    return f'''<article class="card">
+    n = pieces(p)
+    cat = CATEGORIES[p["cat"]]["label"] + (f" · SET OF {n}" if n > 1 else "")
+    pic = f'<img src="{img(p)}" alt="{esc(alt(p))}" loading="lazy" width="720">' if n > 1 else f'<img src="{img(p, "sm")}" alt="{esc(alt(p))}" loading="lazy" width="360" height="504">'
+    return f'''<article class="card{" card--set" if n > 1 else ""}">
   <div class="card__media">
-    <a class="card__img" href="{url(p)}"><img src="{img(p, 'sm')}" alt="{esc(alt(p))}" loading="lazy" width="360" height="504">{f'<span class="card__cat">{cat}</span>' if show_cat else ''}</a>
-    <button class="card__quick" type="button" data-add-cart="{p['id']}" data-toast="Added “{esc(name(p))}”">QUICK ADD <span aria-hidden="true">+</span></button>
+    <a class="card__img" href="{url(p)}">{pic}{f'<span class="card__cat">{cat}</span>' if show_cat else ''}</a>
+    <button class="card__quick" type="button" data-add-cart="{p['id']}" data-toast="Added “{esc(full_name(p)) if n > 1 else esc(name(p))}”">QUICK ADD <span aria-hidden="true">+</span></button>
   </div>
   <div class="card__body">
     <h3 class="card__title"><a href="{url(p)}">{esc(p['title'])}</a></h3>
     <p class="card__line">{esc(p['line'])}</p>
-    <div class="card__foot"><span class="price" data-price>₹{PRICE}</span><span class="card__size">A4</span></div>
+    <div class="card__foot">{price_html(p)}<span class="card__size">{f"{n} × " if n > 1 else ""}A4</span></div>
   </div>
 </article>'''
 
@@ -40,7 +53,7 @@ def wall_box(cats, heading, sub, tabs=False):
       <div class="wallpager" hidden><button type="button" data-step="-1" aria-label="Previous wall">←</button><span></span><button type="button" data-step="1" aria-label="Next wall">→</button></div>
     </div>'''
 
-ROOMS = {"motivation": "study", "money": "money", "trading": "trading"}
+ROOMS = {"motivation": "study", "money": "money", "trading": "trading", "cars": "study"}
 
 def wall_product(p, set3):
     """Poster page picture: on the wall (first view, works without JavaScript), close-up, set of 3."""
@@ -48,10 +61,28 @@ def wall_product(p, set3):
     x, y = (90 - 30) / 180 * 100, (120 - 26.5 - 33.333) / 150 * 100
     left, top = (90 - 10.5) / 180 * 100, (120 - 40 - 14.85) / 150 * 100
     a = esc(alt(p))
+    if pieces(p) > 1:
+        return wall_product_set(p)
     return f'''<div class="product__img" data-wall-product="{p['id']}" data-wall-set="{",".join(q["id"] for q in set3)}">
         <div class="wall"><div class="wall__cam" style="transform:scale({180 / 60:.4f}) translate(-{x:.4f}%, -{y:.4f}%)"><img class="wall__room" src="/assets/rooms/{ROOMS[p["cat"]]}.webp" alt="" width="1800" height="1500"><button type="button" class="wall__p" data-wp="{p['id']}" style="left:{left:.4f}%;top:{top:.4f}%" aria-label="View {esc(name(p))} up close"><img src="{img(p)}" alt="{a}" width="720" height="1008" fetchpriority="high"></button></div><span class="wall__hint">Tap a poster to see it up close</span></div>
         <div class="wallflat" hidden><img src="{img(p)}" alt="{a}" width="720" height="1008" loading="lazy"></div>
         <div class="wallviews" role="group" aria-label="Choose a view"><button type="button" class="is-active" data-wall-view="wall" aria-pressed="true">On the wall</button><button type="button" data-wall-view="flat" aria-pressed="false">Close-up</button><button type="button" data-wall-view="set" aria-pressed="false">Set of 3</button></div>
+      </div>'''
+
+def wall_product_set(p):
+    """The same for a split set: 3 or 5 sheets side by side. Numbers as in js/wall.js (sheet gap 1.2 cm, stage 4:3)."""
+    n = pieces(p)
+    w = n * 22.2 - 1.2
+    vw = w + 14
+    vh = vw * 3 / 4
+    x, y = (90 - vw / 2) / 180 * 100, (120 - 34 - vh / 2) / 150 * 100
+    left, top = (90 - w / 2) / 180 * 100, (120 - 40 - 14.85) / 150 * 100
+    a = esc(alt(p))
+    sheets = "".join(f'<img src="/assets/posters/{p["id"]}-{i + 1}.webp" alt="{a if i == 0 else ""}" width="360" height="509">' for i in range(n))
+    return f'''<div class="product__img product__img--set" data-wall-product="{p['id']}">
+        <div class="wall"><div class="wall__cam" style="transform:scale({180 / vw:.4f}) translate(-{x:.4f}%, -{y:.4f}%)"><img class="wall__room" src="/assets/rooms/{ROOMS[p["cat"]]}.webp" alt="" width="1800" height="1500"><button type="button" class="wall__p wall__p--set" data-wp="{p['id']}" style="left:{left:.4f}%;top:{top:.4f}%;width:{w / 180 * 100:.4f}%" aria-label="View {esc(name(p))}, set of {n}, up close">{sheets}</button></div><span class="wall__hint">Tap a poster to see it up close</span></div>
+        <div class="wallflat" hidden><img src="{img(p)}" alt="{a}" width="720" loading="lazy"></div>
+        <div class="wallviews" role="group" aria-label="Choose a view"><button type="button" class="is-active" data-wall-view="wall" aria-pressed="true">On the wall</button><button type="button" data-wall-view="flat" aria-pressed="false">Close-up</button></div>
       </div>'''
 
 def crumbs(items):
@@ -68,7 +99,7 @@ def crumbs_ld(items):
 
 def itemlist_ld(posters):
     return {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "url": SITE + url(p), "name": name(p) + " Poster"} for i, p in enumerate(posters)]}
+        {"@type": "ListItem", "position": i + 1, "url": SITE + url(p), "name": full_name(p)} for i, p in enumerate(posters)]}
 
 def faq_ld(qas):
     import re, html as _h
@@ -128,14 +159,21 @@ CAT_COPY = {
         h1="TRADING CHART POSTERS",
         intro="Clear, accurate A4 reference charts for your trading desk or study wall. Candlesticks, chart patterns and trend basics, with only eight or nine patterns per sheet so the names are easy to read.",
     ),
+    "cars": dict(
+        title="Car Posters: Split Sets of 3 & 5, Single A4 | ASCENDO",
+        desc="Car wall posters in A4: split sets of 3 for ₹399, sets of 5 for ₹549 and single posters for ₹149. Mustang, GT-R, Supra, 911 GT3 RS. Tamil Nadu delivery.",
+        h1="CAR POSTERS",
+        intro="One car stretched across three or five A4 sheets, or a single poster for a smaller spot. Smoke, neon rain and sunrise roads for bedrooms, gaming setups and garages.",
+    ),
 }
+CAR_NOTE = "Fan-style digital artwork, not official merchandise. ASCENDO is not connected with or approved by any car maker. Car names belong to their owners."
 TRADING_NOTE = "For decoration and general learning only. Not investment advice, and no pattern guarantees a result. All prices shown are made up."
 
 def category(cat):
     c, copy = CATEGORIES[cat], CAT_COPY[cat]
     items = [p for p in POSTERS if p["cat"] == cat]
     others = " · ".join(f'<a href="{o["path"]}">{o["name"]} →</a>' for k, o in CATEGORIES.items() if k != cat)
-    trading = cat == "trading"
+    trading, cars = cat == "trading", cat == "cars"
     setpill = f'<span class="catpill">All {len(items)} charts <span data-chart-set>₹{CHART_SET}</span></span>' if trading else ""
     allset = f'''<div class="setbox">
       <div class="setbox__head">
@@ -144,6 +182,22 @@ def category(cat):
       </div>
     </div>
     <p class="pricenote">{TRADING_NOTE}</p>''' if trading else ""
+    pills = f'<span class="catpill">Any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> + free delivery</span>{setpill}'
+    count = f'{len(items)} DESIGNS · A4 · <span data-price>₹149</span> EACH'
+    grid = f'<div class="grid{" grid--3" if trading else ""}">{"".join(card(p, show_cat=False) for p in items)}</div>'
+    if cars:
+        by = {n: [p for p in items if pieces(p) == n] for n in (1, 3, 5)}
+        count = f'{len(by[3]) + len(by[5])} SPLIT SETS · {len(by[1])} SINGLE POSTERS · A4'
+        pills = (f'<span class="catpill">Set of 3 · <span data-set-price="3">₹{SET_PRICES[3]}</span></span><span class="catpill">Set of 5 · <span data-set-price="5">₹{SET_PRICES[5]}</span></span>'
+                 '<span class="catpill">Single · <span data-price>₹149</span></span><span class="catpill">Free delivery on every set</span>')
+        head = lambda i, h, s: f'<div class="catsection" id="{i}"><div class="catsection__head"><div><h2>{h}</h2><p>{s}</p></div></div>'
+        grid = (head("sets-of-3", "SETS OF 3", f'Three A4 sheets, one wide picture, about 65 cm across. <strong><span data-set-price="3">₹{SET_PRICES[3]}</span> with free delivery.</strong>')
+                + f'<div class="grid grid--sets">{"".join(card(p, show_cat=False) for p in by[3])}</div></div>'
+                + head("sets-of-5", "SETS OF 5", f'Five A4 sheets, about 110 cm across. <strong><span data-set-price="5">₹{SET_PRICES[5]}</span> with free delivery.</strong>')
+                + f'<div class="grid grid--sets">{"".join(card(p, show_cat=False) for p in by[5])}</div></div>'
+                + head("singles", "SINGLE POSTERS", '<span data-price>₹149</span> each, or <strong>any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> with free delivery.</strong>')
+                + f'<div class="grid grid--3">{"".join(card(p, show_cat=False) for p in by[1])}</div></div>'
+                + f'<p class="pricenote">{CAR_NOTE}</p>')
     trail = [("Home", "/"), (c["name"], None)]
     extra = CONTENT[cat]
     faqs = extra["faq"] + COMMON_FAQ
@@ -154,16 +208,16 @@ def category(cat):
     body = f'''<section class="pagehero">
   <div class="wrap">
     {crumbs(trail)}
-    <p class="eyebrow"><span class="dot"></span> {len(items)} DESIGNS · A4 · <span data-price>₹149</span> EACH</p>
+    <p class="eyebrow"><span class="dot"></span> {count}</p>
     <h1>{copy["h1"]}</h1>
     <p class="pagehero__sub">{copy["intro"]}</p>
-    <div class="catpills"><span class="catpill">Any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> + free delivery</span>{setpill}<span class="catpill">Pay by UPI</span><span class="catpill">Tamil Nadu delivery</span></div>
+    <div class="catpills">{pills}<span class="catpill">Pay by UPI</span><span class="catpill">Tamil Nadu delivery</span></div>
   </div>
 </section>
 <section class="pagebody">
   <div class="wrap">
     {wall_box([cat], "See them on a wall", "Tap any poster to zoom in, then go through them one by one. Shown to A4 scale.")}
-    <div class="grid{" grid--3" if trading else ""}">{"".join(card(p, show_cat=False) for p in items)}</div>
+    {grid}
     {allset}
     <div class="catswitch">Looking for something else? {others} · <a href="/custom-posters/">Custom posters →</a></div>
     <h2 class="catcopy__h localh">SHOP BY THEME</h2>
@@ -195,7 +249,7 @@ def all_posters():
     {crumbs(trail)}
     <p class="eyebrow"><span class="dot"></span> {len(POSTERS)} ORIGINAL DESIGNS</p>
     <h1>ALL POSTERS</h1>
-    <p class="pagehero__sub">Every ASCENDO design in one place: motivational, money mindset and trading chart A4 wall posters, <span data-price>₹149</span> each or any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> with free delivery across Tamil Nadu.</p>
+    <p class="pagehero__sub">Every ASCENDO design in one place: motivational, money mindset, trading chart and car A4 wall posters. Single posters are <span data-price>₹149</span> each or any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> with free delivery across Tamil Nadu. Split car sets have their own price.</p>
   </div>
 </section>
 <section class="pagebody">
@@ -204,8 +258,8 @@ def all_posters():
   </div>
 </section>'''
     ld = [itemlist_ld(POSTERS), crumbs_ld(trail)]
-    return "/posters/", page(path="/posters/", title="All A4 Wall Posters: Motivation, Money, Trading | ASCENDO",
-                             desc=f"Browse all {len(POSTERS)} ASCENDO A4 wall posters: motivational, money mindset and trading chart designs, ₹149 each, any 3 for ₹399 with free delivery across Tamil Nadu.",
+    return "/posters/", page(path="/posters/", title="All A4 Wall Posters: Motivation, Money, Cars | ASCENDO",
+                             desc=f"Browse all {len(POSTERS)} ASCENDO A4 wall posters: motivational, money, trading chart and car designs. ₹149 each, any 3 for ₹399 with free delivery in Tamil Nadu.",
                              body=body, jsonld=ld, wall=True)
 
 # ---------------------------------------------------------------- custom
@@ -283,29 +337,44 @@ def poster(p):
     trail = [("Home", "/"), (c["name"], c["path"]), (n, None)]
     pairs = [BY_SLUG[s] for s in p["pairs"]]
     set3 = [p] + pairs[:2]
-    trading = p["cat"] == "trading"
+    trading, cars, count = p["cat"] == "trading", p["cat"] == "cars", pieces(p)
+    split, cost = count > 1, SET_PRICES.get(count, PRICE)
     n_charts = sum(x["cat"] == "trading" for x in POSTERS)
     setline = f' <a class="inline" href="{c["path"]}">All {n_charts} trading charts together: <span data-chart-set>₹{CHART_SET}</span></a>' if trading else ""
-    line = esc(p["line"]) if trading else f'“{esc(p["line"])}”'
+    line = esc(p["line"]) if trading or cars else f'“{esc(p["line"])}”'
     chips = "".join(f'<span class="tagchip">{esc(b)}</span>' for b in p["best_for"])
-    wa_msg = f'Hi ASCENDO! I\'d like to order the "{n}" A4 poster.'
-    body = f'''<section class="product">
+    wa_msg = f'Hi ASCENDO! I\'d like to order the {"%s car poster (set of %d)" % (n, count) if split else f'"{n}" A4 poster'}.'
+    offer = f'<span data-set-price="{count}">₹{cost}</span> <small>· {count} A4 sheets + free delivery</small>' if split else '<span data-price>₹149</span> <small>· Any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> + free delivery</small>'
+    note = "Price includes all taxes and delivery in Tamil Nadu. Split sets have their own price, so they are not part of the any 3 offer." if split else f'Price includes all taxes. Delivery is <span data-delivery>₹40</span> for 1–2 posters, free on <span data-free-qty>3</span>+.{setline}'
+    size = f"{count} sheets, each A4 · about {round((count * 22.2 - 1.2) / 5) * 5} × 30 cm together" if split else "A4 · 210 × 297 mm"
+    deliv = 'Anywhere in Tamil Nadu · free' if split else 'Anywhere in Tamil Nadu · <span data-delivery>₹40</span>, free on 3+ posters'
+    set3box = "" if split else f'''<div class="setbox">
+      <div class="setbox__head">
+        <div><p class="eyebrow">COMPLETE THE WALL</p><h2>Make it a set of 3</h2><p>{"This chart with two that go well beside it" if trading else "This poster with two that match its mood"}: <strong><span data-bundle>₹399</span> for all three</strong>, with free delivery across Tamil Nadu.</p></div>
+        <button class="btn btn--gold" type="button" data-add-cart="{",".join(x["id"] for x in set3)}" data-toast="Added the set of 3 to your cart">Add this set of 3</button>
+      </div>
+      <div class="setbox__row">{"".join(f'<a class="minicard" href="{url(x)}"><img src="{img(x, "sm")}" alt="{esc(alt(x))}" loading="lazy" width="360" height="504"><span>{esc(x["title"])}</span></a>' for x in set3)}</div>
+    </div>'''
+    heading = "How to use this chart" if trading else "The story" if cars else "What it means"
+    disclaimer = TRADING_NOTE if trading else CAR_NOTE if cars else ""
+    noun = f"Car Poster Set of {count}" if split else "Car Poster" if cars else "Poster"
+    body = f'''<section class="product{" product--set" if split else ""}">
   <div class="wrap">
     {crumbs(trail)}
     <div class="product__grid">
       {wall_product(p, set3)}
       <div class="product__info">
         <p class="eyebrow"><a href="{c["path"]}">{c["label"]} POSTER</a></p>
-        <h1>{esc(n)} <span>Poster</span></h1>
+        <h1>{esc(n)} <span>{noun}</span></h1>
         <p class="product__line">{line}</p>
-        <p class="product__price"><span data-price>₹{PRICE}</span> <small>· Any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span> + free delivery</small></p>
-        <p class="pricenote">Price includes all taxes. Delivery is <span data-delivery>₹40</span> for 1–2 posters, free on <span data-free-qty>3</span>+.{setline}</p>
+        <p class="product__price">{offer}</p>
+        <p class="pricenote">{note}</p>
         <div class="product__btns">
           <button class="btn btn--gold" type="button" data-add-cart="{p['id']}" data-toast="Added “{esc(n)}” to your cart">Add to cart</button>
           <a class="btn btn--wa" href="#" data-whatsapp="{esc(wa_msg)}">{WA_ICON}<span>Order on WhatsApp</span></a>
         </div>
         <ul class="speclist">
-          <li>A4 · 210 × 297 mm</li>
+          <li>{size}</li>
           <li>Premium full-colour print</li>
           <li>Unframed · packed flat</li>
           <li>Delivery across Tamil Nadu</li>
@@ -319,54 +388,50 @@ def poster(p):
   <div class="wrap">
     <div class="detailgrid">
       <div class="prose">
-        <h2>{"How to use this chart" if trading else "What it means"}</h2>
+        <h2>{heading}</h2>
         <p>{esc(p["meaning"])}</p>
         <h2>Perfect for</h2>
         <div class="tagchips">{chips}</div>
-        {f"<p>{TRADING_NOTE}</p>" if trading else ""}
+        {f"<p>{disclaimer}</p>" if disclaimer else ""}
       </div>
       <dl class="facts">
         <dt>Collection</dt><dd><a href="{c["path"]}">{c["name"]}</a></dd>
         <dt>Style</dt><dd>{esc(p["style"])}</dd>
         <dt>Colours</dt><dd>{esc(p["palette"])}</dd>
-        <dt>Size</dt><dd>A4 (210 × 297 mm / 8.3 × 11.7 in)</dd>
-        <dt>Quantity</dt><dd>1 poster</dd>
-        <dt>MRP</dt><dd><span data-price>₹{PRICE}</span>, including all taxes</dd>
+        <dt>Size</dt><dd>{size if split else "A4 (210 × 297 mm / 8.3 × 11.7 in)"}</dd>
+        <dt>Quantity</dt><dd>{f"1 set ({count} A4 sheets)" if split else "1 poster"}</dd>
+        <dt>MRP</dt><dd>{price_html(p).replace(' class="price"', "")}, including all taxes</dd>
         <dt>Made in</dt><dd>India</dd>
-        <dt>Frame</dt><dd>Unframed, fits any A4 frame</dd>
-        <dt>Delivery</dt><dd>Anywhere in Tamil Nadu · <span data-delivery>₹40</span>, free on 3+ posters · <a href="/shipping/">details</a></dd>
+        <dt>Frame</dt><dd>{"Unframed, each sheet fits any A4 frame" if split else "Unframed, fits any A4 frame"}</dd>
+        <dt>Delivery</dt><dd>{deliv} · <a href="/shipping/">details</a></dd>
         <dt>Replacement</dt><dd>Damaged, faulty or not as shown? Free replacement or refund · <a href="/refunds/">details</a></dd>
       </dl>
     </div>
 
-    <div class="setbox">
-      <div class="setbox__head">
-        <div><p class="eyebrow">COMPLETE THE WALL</p><h2>Make it a set of 3</h2><p>{"This chart with two that go well beside it" if trading else "This poster with two that match its mood"}: <strong><span data-bundle>₹399</span> for all three</strong>, with free delivery across Tamil Nadu.</p></div>
-        <button class="btn btn--gold" type="button" data-add-cart="{",".join(x["id"] for x in set3)}" data-toast="Added the set of 3 to your cart">Add this set of 3</button>
-      </div>
-      <div class="setbox__row">{"".join(f'<a class="minicard" href="{url(x)}"><img src="{img(x, "sm")}" alt="{esc(alt(x))}" loading="lazy" width="360" height="504"><span>{esc(x["title"])}</span></a>' for x in set3)}</div>
-    </div>
+    {set3box}
 
     <h2 class="catcopy__h">You may also like</h2>
-    <div class="grid grid--3">{"".join(card(x) for x in pairs)}</div>
+    <div class="grid {"grid--sets" if split else "grid--3"}">{"".join(card(x) for x in pairs[:2 if split else 3])}</div>
   </div>
 </section>'''
     desc = f'{n} A4 wall poster: {p["about"].split(". ")[0].rstrip(".")}. ₹{PRICE}, any 3 for ₹399 with free delivery across Tamil Nadu.'
     if len(desc) > 160:
         desc = f'{n} A4 {c["short"].lower()} poster. {p["line"]} ₹{PRICE}, any 3 for ₹399 + free delivery across Tamil Nadu.'
+    if cars:
+        desc = f'{n} car poster{f", split set of {count} A4 sheets" if split else " in A4"}. {p["line"]} ₹{cost}' + (" with free delivery across Tamil Nadu." if split else ", any 3 for ₹399 with free delivery across Tamil Nadu.")
     product_ld = {
         "@context": "https://schema.org", "@type": "Product",
-        "name": f"{n} Poster", "image": [SITE + img(p)],
+        "name": f"{n} {noun}", "image": [SITE + img(p)],
         "description": f'{p["about"]} {p["meaning"]}',
         "sku": f"ASC-{p['slug']}", "brand": {"@type": "Brand", "name": "ASCENDO"},
-        "category": c["name"], "size": "A4", "color": p["palette"],
-        "offers": {"@type": "Offer", "url": SITE + path, "priceCurrency": "INR", "price": str(PRICE),
+        "category": c["name"], "size": f"{count} x A4" if split else "A4", "color": p["palette"],
+        "offers": {"@type": "Offer", "url": SITE + path, "priceCurrency": "INR", "price": str(cost),
                    "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
                    "seller": {"@type": "Organization", "name": "ASCENDO"}},
     }
-    title = f"{n} Poster | A4 Wall Art | ASCENDO"
+    title = f"{n} {noun} | A4 Wall Art | ASCENDO"
     if len(title) > 60:
-        title = f"{n} Poster | ASCENDO"
+        title = f"{n} {noun} | ASCENDO"
     return path, page(path=path, title=title, desc=desc, body=body, og_image=img(p), og_type="product",
                       jsonld=[product_ld, crumbs_ld(trail)], wall=True)
 
@@ -375,6 +440,8 @@ def posters_js():
     rows = []
     for p in POSTERS:
         d = {k: p[k] for k in ("id", "slug", "title", "line", "cat")}
+        if pieces(p) > 1:
+            d["pieces"] = pieces(p)
         if p.get("featured"):
             d["featured"] = True
         rows.append("  " + json.dumps(d, ensure_ascii=False))

@@ -42,5 +42,19 @@ window.ASCENDO_POSTERS = [
   {"id": "bearish-candlestick-patterns-trading-chart", "slug": "bearish-candlestick-patterns", "title": "Bearish Candlestick Patterns", "line": "Nine patterns often read as a move down.", "cat": "trading"},
   {"id": "reversal-chart-patterns-trading-chart", "slug": "reversal-chart-patterns", "title": "Reversal Chart Patterns", "line": "When a trend may change direction.", "cat": "trading"},
   {"id": "continuation-chart-patterns-trading-chart", "slug": "continuation-chart-patterns", "title": "Continuation Chart Patterns", "line": "When a trend may carry on.", "cat": "trading"},
-  {"id": "trend-basics-trading-chart", "slug": "trend-basics", "title": "Trend Basics", "line": "Trend, support, resistance and breakout.", "cat": "trading"}
+  {"id": "trend-basics-trading-chart", "slug": "trend-basics", "title": "Trend Basics", "line": "Trend, support, resistance and breakout.", "cat": "trading"},
+  {"id": "bmw-m2-car-poster", "slug": "m2-car-poster", "title": "M2", "line": "Sideways through the last hairpin.", "cat": "cars"},
+  {"id": "nissan-gt-r-car-poster", "slug": "gt-r-car-poster", "title": "GT-R", "line": "The storm has a face.", "cat": "cars"},
+  {"id": "toyota-supra-car-poster", "slug": "supra-car-poster", "title": "Supra", "line": "Chasing the last light down the coast.", "cat": "cars"},
+  {"id": "gt3-rs-car-poster", "slug": "gt3-rs-car-poster", "title": "GT3 RS", "line": "First light. First lap.", "cat": "cars"},
+  {"id": "dodge-charger-car-poster", "slug": "charger-car-poster", "title": "Charger", "line": "Old iron. Zero manners.", "cat": "cars"},
+  {"id": "huracan-car-poster", "slug": "huracan-car-poster", "title": "Huracan", "line": "Lava on both sides. Only one way out.", "cat": "cars"},
+  {"id": "mustang-car-set", "slug": "mustang-car-poster-set", "title": "Mustang", "line": "Smoke, chrome and a burning sky.", "cat": "cars", "pieces": 3},
+  {"id": "silvia-car-set", "slug": "silvia-car-poster-set", "title": "Silvia", "line": "Midnight blue, neon rain.", "cat": "cars", "pieces": 3},
+  {"id": "g-wagon-car-set", "slug": "g-wagon-car-poster-set", "title": "G-Wagon", "line": "There was no road, so it made one.", "cat": "cars", "pieces": 3},
+  {"id": "aventador-car-set", "slug": "aventador-car-poster-set", "title": "Aventador", "line": "Out of the dark, flat out.", "cat": "cars", "pieces": 3},
+  {"id": "fearless-car-set", "slug": "fearless-car-poster-set", "title": "Fearless", "line": "Red on red. Nothing to hide.", "cat": "cars", "pieces": 3},
+  {"id": "no-limits-car-set", "slug": "no-limits-car-poster-set", "title": "No Limits", "line": "The rain didn't get a vote.", "cat": "cars", "pieces": 3},
+  {"id": "911-gt3-rs-car-set", "slug": "911-gt3-rs-car-poster-set", "title": "911 GT3 RS", "line": "Five sheets. One perfect profile.", "cat": "cars", "pieces": 5},
+  {"id": "bmw-m4-car-set", "slug": "bmw-m4-car-poster-set", "title": "BMW M4", "line": "From the storm to the sunrise.", "cat": "cars", "pieces": 5}
 ];

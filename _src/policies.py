@@ -18,6 +18,7 @@ def shipping():
   <tbody>
     <tr><td>1–2 posters</td><td><span data-delivery>₹40</span></td></tr>
     <tr><td><span data-free-qty>3</span> or more posters</td><td><strong>FREE</strong></td></tr>
+    <tr><td>Any order with a split car set (3 or 5 sheets)</td><td><strong>FREE</strong></td></tr>
   </tbody>
 </table>
 <p>The charge is the same everywhere in Tamil Nadu, and it's shown in your cart before you pay. There are no hidden fees.</p>"""),
@@ -128,11 +129,11 @@ def terms():
         intro="These terms apply when you use ascendoposters.in or buy posters from ASCENDO. By placing an order, you agree to them.",
         sections=[
             ("products", "Our products", """
-<p>We sell <strong>A4 (210 × 297 mm) printed posters</strong>, unframed, and custom posters printed from your own files. Images on the website are digital previews. The printed poster may look slightly different in colour and texture.</p>"""),
+<p>We sell <strong>A4 (210 × 297 mm) printed posters</strong>, unframed, and custom posters printed from your own files. Some car posters are split sets: one picture across 3 or 5 A4 sheets. Images on the website are digital previews. The printed poster may look slightly different in colour and texture.</p>"""),
             ("prices", "Prices &amp; offers", """
 <ul>
   <li>All prices are in Indian Rupees (₹) and <strong>include all taxes</strong>. Delivery is the only extra charge, and the cart shows it before you pay. The price shown in your cart when you pay is the price you pay.</li>
-  <li>Current pricing: <span data-price>₹149</span> per poster, any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span>, one of each of the 6 trading charts for <span data-chart-set>₹700</span>, delivery <span data-delivery>₹40</span> for 1–2 posters and free for <span data-free-qty>3</span> or more.</li>
+  <li>Current pricing: <span data-price>₹149</span> per poster, any <span data-bundle-qty>3</span> for <span data-bundle>₹399</span>, one of each of the 6 trading charts for <span data-chart-set>₹700</span>, split car sets <span data-set-price="3">₹399</span> (3 sheets) and <span data-set-price="5">₹549</span> (5 sheets) with free delivery. For other orders, delivery is <span data-delivery>₹40</span> for 1–2 posters and free for <span data-free-qty>3</span> or more.</li>
   <li>We may change prices or end offers at any time. Changes don't affect orders already confirmed.</li>
 </ul>"""),
             ("orders", "Orders &amp; payment", """

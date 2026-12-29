@@ -21,6 +21,7 @@ window.ASCENDO_CONFIG = {
   bundleQty: 3,         // "any 3" offer (0 = off)
   bundlePrice: 399,     // price for any 3
   chartSetPrice: 700,   // one of each trading chart, the full set (0 = off)
+  setPrices: { 3: 399, 5: 549 },  // split car sets: price of a set of 3 and a set of 5 (always free delivery)
   delivery: 40,         // delivery charge, anywhere in Tamil Nadu
   freeDeliveryQty: 3,   // free delivery when the order has this many posters or more
 
