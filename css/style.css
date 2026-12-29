@@ -787,7 +787,8 @@ body:has(.drawer:not([hidden])) .toast { display: none !important; }
 .slide__price strong { font-family: var(--head); font-weight: 400; font-size: clamp(2.8rem, 5.2vw, 4.8rem); line-height: 1; color: var(--gold); }
 .slide__price s { font-size: 1.25rem; font-weight: 600; opacity: .7; }
 .slide__sub { margin: 10px 0 20px; max-width: 27em; color: #EADFCB; }
-.slide .btn::after { content: ""; position: absolute; inset: 0; }
+.slide .btn::after { content: ""; position: absolute; inset: 0; z-index: 2; } /* whole banner is the link */
+.slide .btn:active { transform: none; } /* a transform here would shrink the link area during the tap */
 .btn--ink { background: var(--gold-ink); color: #FFF3DA; }
 .btn--ink:hover { background: #000; }
 .slide__art { min-width: 0; display: flex; justify-content: center; align-items: center; }
