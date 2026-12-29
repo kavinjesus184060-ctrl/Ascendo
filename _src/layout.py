@@ -7,7 +7,7 @@ UPDATED = "29 December 2026"
 UPDATED_ISO = "2026-12-29"  # sitemap date
 from business import CERT_READY, CERT_PATH
 CERT_LINK = f'<a href="{CERT_PATH}">Dark pattern self-audit certificate</a>' if CERT_READY else ""
-ASSET_V = "2026122902"  # bump this (and the ?v= in index.html) after changing css/ or js/ so phones load the new files
+ASSET_V = "2026122903"  # bump this (and the ?v= in index.html) after changing css/ or js/ so phones load the new files
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' "
            "fill='%230A0A0A'/%3E%3Cpath d='M20 6 L34 34 H27 L20 19.5 L13 34 H6 Z' fill='%23F2E8D5'/%3E%3Cpath d='M20 6 L24 14 H16 Z' fill='%23E8B04B'/%3E%3C/svg%3E")
@@ -72,9 +72,10 @@ def footer():
   </div>
 </footer>'''.replace("{CERT_LINK}", CERT_LINK)
 
-def page(*, path, title, desc, body, og_image="/assets/posters/dont-follow-the-crowd.webp", jsonld=None, og_type="website"):
+def page(*, path, title, desc, body, og_image="/assets/posters/dont-follow-the-crowd.webp", jsonld=None, og_type="website", wall=False):
     url = SITE + path
     ld = ""
+    walljs = "".join(f'\n<script src="/js/{f}.js?v={ASSET_V}" defer></script>' for f in ("posters", "wall")) if wall else ""
     if jsonld:
         ld = '\n  <script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False) + "</script>"
     return f'''<!doctype html>
@@ -107,7 +108,7 @@ def page(*, path, title, desc, body, og_image="/assets/posters/dont-follow-the-c
 {footer()}
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="/js/config.js?v={ASSET_V}" defer></script>
-<script src="/js/page.js?v={ASSET_V}" defer></script>
+<script src="/js/page.js?v={ASSET_V}" defer></script>{walljs}
 </body>
 </html>
 '''

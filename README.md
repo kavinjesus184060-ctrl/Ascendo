@@ -95,3 +95,10 @@ Every poster has its own page, e.g. `https://ascendoposters.in/posters/dont-foll
 ## Business details and yearly self-audit
 
 Legal name, address, email and the dark-pattern audit date live in `_src/business.py`. Only the owner fills them in. Empty values stay hidden, and the certificate page is built only after the audit date and legal name are added. Rebuild after editing, and repeat the audit every year.
+
+## Wall view
+
+`js/wall.js` hangs the posters on a room wall at true A4 size: on the home page, category pages and every poster page. Tap a poster to zoom in, then go through them one by one. New posters appear on the walls automatically after a rebuild.
+
+- Room pictures: `assets/rooms/` (study = motivation, money, trading). They are our own 3D scenes, each showing exactly 180 × 150 cm of wall.
+- To change a room: edit `_src/rooms/scene.js`, run `python _src/rooms/server.py`, open `http://127.0.0.1:8770/?room=study&w=1800&n=160&all=1`, then run `python _src/make_rooms.py _src/rooms` and delete the PNG files.

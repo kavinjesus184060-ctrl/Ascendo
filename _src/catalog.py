@@ -29,6 +29,31 @@ def card(p, show_cat=True):
   </div>
 </article>'''
 
+def wall_box(cats, heading, sub, tabs=False):
+    """A room wall with every poster of these categories. js/wall.js fills it in."""
+    tabhtml = '<div class="tabs" aria-label="Choose a wall">' + "".join(
+        f'<button class="tab{" is-active" if i == 0 else ""}" type="button" data-wall-cat="{c}" aria-pressed="{"true" if i == 0 else "false"}">{CATEGORIES[c]["label"].title()}</button>'
+        for i, c in enumerate(cats)) + "</div>" if tabs else ""
+    return f'''<div class="wallbox" data-wall-cats="{",".join(cats)}">
+      <div class="wallbox__head"><div><h2>{heading}</h2><p>{sub}</p></div>{tabhtml}</div>
+      <div class="wall wall--wide"></div>
+      <div class="wallpager" hidden><button type="button" data-step="-1" aria-label="Previous wall">←</button><span></span><button type="button" data-step="1" aria-label="Next wall">→</button></div>
+    </div>'''
+
+ROOMS = {"motivation": "study", "money": "money", "trading": "trading"}
+
+def wall_product(p, set3):
+    """Poster page picture: on the wall (first view, works without JavaScript), close-up, set of 3."""
+    # same numbers as js/wall.js: a 60 x 66.67 cm piece of the 180 x 150 cm room, poster centre 40 cm above the desk
+    x, y = (90 - 30) / 180 * 100, (120 - 26.5 - 33.333) / 150 * 100
+    left, top = (90 - 10.5) / 180 * 100, (120 - 40 - 14.85) / 150 * 100
+    a = esc(alt(p))
+    return f'''<div class="product__img" data-wall-product="{p['id']}" data-wall-set="{",".join(q["id"] for q in set3)}">
+        <div class="wall"><div class="wall__cam" style="transform:scale({180 / 60:.4f}) translate(-{x:.4f}%, -{y:.4f}%)"><img class="wall__room" src="/assets/rooms/{ROOMS[p["cat"]]}.webp" alt="" width="1800" height="1500"><button type="button" class="wall__p" data-wp="{p['id']}" style="left:{left:.4f}%;top:{top:.4f}%" aria-label="View {esc(name(p))} up close"><img src="{img(p)}" alt="{a}" width="720" height="1008" fetchpriority="high"></button></div><span class="wall__hint">Tap a poster to see it up close</span></div>
+        <div class="wallflat" hidden><img src="{img(p)}" alt="{a}" width="720" height="1008" loading="lazy"></div>
+        <div class="wallviews" role="group" aria-label="Choose a view"><button type="button" class="is-active" data-wall-view="wall" aria-pressed="true">On the wall</button><button type="button" data-wall-view="flat" aria-pressed="false">Close-up</button><button type="button" data-wall-view="set" aria-pressed="false">Set of 3</button></div>
+      </div>'''
+
 def crumbs(items):
     """items: list of (label, path or None)."""
     parts = []
@@ -137,6 +162,7 @@ def category(cat):
 </section>
 <section class="pagebody">
   <div class="wrap">
+    {wall_box([cat], "See them on a wall", "Tap any poster to zoom in, then go through them one by one. Shown to A4 scale.")}
     <div class="grid{" grid--3" if trading else ""}">{"".join(card(p, show_cat=False) for p in items)}</div>
     {allset}
     <div class="catswitch">Looking for something else? {others} · <a href="/custom-posters/">Custom posters →</a></div>
@@ -152,7 +178,7 @@ def category(cat):
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": c["name"], "url": SITE + c["path"], "description": copy["desc"]},
           itemlist_ld(items), crumbs_ld(trail), faq_ld(faqs)]
     return c["path"], page(path=c["path"], title=copy["title"], desc=copy["desc"], body=body,
-                           og_image=img(items[0]), jsonld=ld)
+                           og_image=img(items[0]), jsonld=ld, wall=True)
 
 def all_posters():
     trail = [("Home", "/"), ("All Posters", None)]
@@ -173,14 +199,14 @@ def all_posters():
   </div>
 </section>
 <section class="pagebody">
-  <div class="wrap">{sections}
+  <div class="wrap">{wall_box(list(CATEGORIES), "See them on a wall", "Pick a wall, then tap any poster to zoom in. Shown to A4 scale.", tabs=True)}{sections}
     <div class="catswitch">Want your own design printed? <a href="/custom-posters/">Custom posters →</a></div>
   </div>
 </section>'''
     ld = [itemlist_ld(POSTERS), crumbs_ld(trail)]
     return "/posters/", page(path="/posters/", title="All A4 Wall Posters: Motivation, Money, Trading | ASCENDO",
                              desc=f"Browse all {len(POSTERS)} ASCENDO A4 wall posters: motivational, money mindset and trading chart designs, ₹149 each, any 3 for ₹399 with free delivery across Tamil Nadu.",
-                             body=body, jsonld=ld)
+                             body=body, jsonld=ld, wall=True)
 
 # ---------------------------------------------------------------- custom
 def custom():
@@ -267,7 +293,7 @@ def poster(p):
   <div class="wrap">
     {crumbs(trail)}
     <div class="product__grid">
-      <div class="product__img"><img src="{img(p)}" alt="{esc(alt(p))}" width="720" height="1008" fetchpriority="high"></div>
+      {wall_product(p, set3)}
       <div class="product__info">
         <p class="eyebrow"><a href="{c["path"]}">{c["label"]} POSTER</a></p>
         <h1>{esc(n)} <span>Poster</span></h1>
@@ -342,7 +368,7 @@ def poster(p):
     if len(title) > 60:
         title = f"{n} Poster | ASCENDO"
     return path, page(path=path, title=title, desc=desc, body=body, og_image=img(p), og_type="product",
-                      jsonld=[product_ld, crumbs_ld(trail)])
+                      jsonld=[product_ld, crumbs_ld(trail)], wall=True)
 
 # ---------------------------------------------------------------- shop data
 def posters_js():

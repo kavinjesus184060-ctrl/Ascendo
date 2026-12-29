@@ -77,10 +77,10 @@
   }
   function setFilter(f) {
     filter = f;
-    $$(".tab").forEach(t => { const on = t.dataset.filter === f; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", on); });
+    $$(".tab[data-filter]").forEach(t => { const on = t.dataset.filter === f; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", on); });
     renderGrid();
   }
-  $$(".tab").forEach(t => t.addEventListener("click", () => setFilter(t.dataset.filter)));
+  $$(".tab[data-filter]").forEach(t => t.addEventListener("click", () => setFilter(t.dataset.filter)));
   $$("[data-filter-link]").forEach(a => a.addEventListener("click", () => { setFilter(a.dataset.filterLink); closeMenu(); }));
   $("#searchInput").addEventListener("input", e => { query = e.target.value; renderGrid(); });
   $("#searchBtn").addEventListener("click", () => { $("#shop").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("#searchInput").focus({ preventScroll: true }), 450); });
@@ -195,6 +195,7 @@
     if (p.slug) $("#modalMore").href = "posters/" + p.slug + "/";
     $("#qtyVal").textContent = 1;
     modal.hidden = false; lock(true); $(".modal__close").focus();
+    window.ASCENDO_WALL.views($("#modalWall"), id, [id])("wall");
   }
   function closeModal() {
     modal.hidden = true; lock(false);
