@@ -42,9 +42,11 @@
   $("#igLink").textContent = "Follow @" + C.instagram;
 
   /* offer banners at the top: scroll-snap track, so swiping works without this code */
-  $$(".js-bundle-was").forEach(el => { el.textContent = rs(C.bundleQty * C.price); el.hidden = C.bundleQty * C.price <= C.bundlePrice; });
+  // plain per-poster price, no crossed-out prices: the 2027 e-commerce rules limit how price cuts are shown
+  const each = (sum, n) => (sum % n ? "about " : "") + rs(Math.round(sum / n)) + " each";
+  $$(".js-bundle-each").forEach(el => (el.textContent = each(C.bundlePrice, C.bundleQty || 1)));
   $$(".js-charts").forEach(el => (el.textContent = rs(C.chartSetPrice)));
-  $$(".js-charts-was").forEach(el => { const was = P.filter(p => p.cat === "trading").length * C.price; el.textContent = rs(was); el.hidden = was <= C.chartSetPrice; });
+  $$(".js-charts-each").forEach(el => (el.textContent = each(C.chartSetPrice, P.filter(p => p.cat === "trading").length)));
   if (!(C.bundleQty > 1)) $("[data-offer=bundle]").remove();       // an offer switched off in config.js loses its banner
   if (!(C.chartSetPrice > 0)) $("[data-offer=charts]").remove();
   (() => {

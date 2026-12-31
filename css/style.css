@@ -779,13 +779,14 @@ body:has(.drawer:not([hidden])) .toast { display: none !important; }
 .promo__track { --peek: clamp(20px, 5vw, 90px); display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: max(var(--peek), calc((100vw - 1400px) / 2)); scrollbar-width: none; outline-offset: -4px; position: relative; }
 .promo__track::-webkit-scrollbar { display: none; }
 .slide { position: relative; flex: 0 0 100%; scroll-snap-align: center; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(16px, 3vw, 48px); height: clamp(380px, 35vw, 480px); padding: clamp(24px, 3.4vw, 52px); border-radius: 20px; overflow: hidden; isolation: isolate; background: #171310; }
+.slide--charts h2 { font-size: clamp(2.1rem, 3.7vw, 3.6rem); }
 .slide--car5 { grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); }
 .slide__copy { display: flex; flex-direction: column; align-items: flex-start; }
 .slide__tag { font-size: .84rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: rgba(0,0,0,.45); color: #fff; margin-bottom: 14px; }
 .slide h2 { font-size: clamp(2.3rem, 4.5vw, 4.2rem); line-height: 1; color: #FFF6E6; }
 .slide__price { display: flex; align-items: baseline; gap: 14px; margin-top: 12px; }
 .slide__price strong { font-family: var(--head); font-weight: 400; font-size: clamp(2.8rem, 5.2vw, 4.8rem); line-height: 1; color: var(--gold); }
-.slide__price s { font-size: 1.25rem; font-weight: 600; opacity: .7; }
+.slide__each { font-size: 1.15rem; font-weight: 600; opacity: .85; }
 .slide__sub { margin: 10px 0 20px; max-width: 27em; color: #EADFCB; }
 .slide .btn::after { content: ""; position: absolute; inset: 0; z-index: 2; } /* whole banner is the link */
 .slide .btn:active { transform: none; } /* a transform here would shrink the link area during the tap */
@@ -796,7 +797,7 @@ body:has(.drawer:not([hidden])) .toast { display: none !important; }
 .slide::before { content: ""; position: absolute; inset: -40px; z-index: -1; background: center / cover no-repeat; }
 .slide--any3 { background: linear-gradient(100deg, #F0BC58 0%, #E2A53A 55%, #C98A26 100%); }
 .slide--any3::before { content: none; }
-.slide--any3 h2, .slide--any3 .slide__price strong, .slide--any3 .slide__price s, .slide--any3 .slide__sub { color: var(--gold-ink); }
+.slide--any3 h2, .slide--any3 .slide__price strong, .slide--any3 .slide__each, .slide--any3 .slide__sub { color: var(--gold-ink); }
 .slide--any3 .slide__tag { background: var(--gold-ink); color: #FFF3DA; }
 .slide--car3::before { background-image: linear-gradient(90deg, rgba(24,5,3,.94) 8%, rgba(60,10,5,.6) 60%, rgba(30,6,4,.62)), url("/assets/posters/mustang-car-set-3.webp"); filter: blur(14px); }
 .slide--car5::before { background-image: linear-gradient(90deg, rgba(5,13,11,.95) 8%, rgba(9,24,20,.62) 60%, rgba(8,20,16,.55)), url("/assets/posters/bmw-m4-car-set-5.webp"); filter: blur(14px); }
@@ -807,7 +808,7 @@ body:has(.drawer:not([hidden])) .toast { display: none !important; }
 .slide__art--fan img:nth-child(3) { transform: rotate(7deg) translate(-12%, 4%); }
 .slide__art--set { gap: 1.6%; }
 .slide__art--set img { flex: 1 1 0; width: 0; min-width: 0; }
-.slide__art--charts { display: grid; grid-template-columns: repeat(3, minmax(0, 124px)); gap: 14px; }
+.slide__art--charts { display: grid; grid-template-columns: repeat(3, minmax(0, clamp(80px, 8.4vw, 124px))); gap: 12px; }
 .slide__art--charts img { width: 100%; }
 .promo__nav { display: flex; align-items: center; justify-content: center; gap: 6px; padding-top: 6px; }
 .promo__btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); }

@@ -125,7 +125,7 @@ def chennai():
         "url": SITE + "/", "logo": SITE + "/assets/brand/icon-180.png",
         "description": "Premium A4 motivational, money mindset and custom wall posters, delivered across Tamil Nadu.",
         "areaServed": {"@type": "State", "name": "Tamil Nadu"},
-        "contactPoint": {"@type": "ContactPoint", "telephone": "+91-70102-66975", "contactType": "customer service",
+        "contactPoint": {"@type": "ContactPoint", "contactType": "customer service",
                          "areaServed": "IN", "hoursAvailable": {"@type": "OpeningHoursSpecification",
                          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
                          "opens": "10:00", "closes": "19:00"}},

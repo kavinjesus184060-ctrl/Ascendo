@@ -162,7 +162,7 @@ def terms():
 <table>
   <tbody>
     <tr><th scope="row">Grievance Officer</th><td>Kavin, Founder, ASCENDO</td></tr>
-    <tr><th scope="row">WhatsApp</th><td><a href="#" data-whatsapp="Hi Kavin, I have a complaint about my ASCENDO order. Order ID: "><span data-wa-number>+91 70102 66975</span></a></td></tr>
+    <tr><th scope="row">WhatsApp</th><td><a href="#" data-whatsapp="Hi Kavin, I have a complaint about my ASCENDO order. Order ID: ">Message Kavin on WhatsApp</a></td></tr>
     <tr><th scope="row">Hours</th><td>Monday to Saturday, 10 AM – 7 PM</td></tr>
     <tr><th scope="row">Location</th><td>Chennai, Tamil Nadu, India</td></tr>
   </tbody>
@@ -172,7 +172,7 @@ def terms():
 def contact():
     EMAIL_ROW = f'\n          <tr><th scope="row">Email</th><td><a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a></td></tr>' if EMAIL else ""
     facts = [("Seller", LEGAL_NAME and f"{LEGAL_NAME}, trading as ASCENDO"), ("Address", ADDRESS), ("Website", "ascendoposters.in"),
-             ("Mobile", "+91 70102 66975"), ("Email", EMAIL)]
+             ("Email", EMAIL)]
     BUSINESS = ""
     if LEGAL_NAME:
         rows = "".join(f'<tr><th scope="row">{k}</th><td>{esc(v)}</td></tr>' for k, v in facts if v)
@@ -190,7 +190,7 @@ def contact():
       <a class="contactcard contactcard--wa" href="#" data-whatsapp="Hi ASCENDO! I have a question.">
         <span class="contactcard__icon">{ICON["wa"]}</span>
         <span class="contactcard__label">WhatsApp (fastest)</span>
-        <strong data-wa-number>+91 70102 66975</strong>
+        <strong>Message us</strong>
         <span class="contactcard__cta">Start a chat →</span>
       </a>
       <a class="contactcard" href="#" data-instagram>
@@ -229,7 +229,7 @@ def contact():
       <table>
         <tbody>
           <tr><th scope="row">Grievance Officer</th><td>Kavin, Founder, ASCENDO</td></tr>
-          <tr><th scope="row">WhatsApp</th><td><a href="#" data-whatsapp="Hi Kavin, I have a complaint about my ASCENDO order. Order ID: "><span data-wa-number>+91 70102 66975</span></a></td></tr>
+          <tr><th scope="row">WhatsApp</th><td><a href="#" data-whatsapp="Hi Kavin, I have a complaint about my ASCENDO order. Order ID: ">Message Kavin on WhatsApp</a></td></tr>
           <tr><th scope="row">Response</th><td>Complaint number and a copy of your complaint within 48 hours, resolved within one month</td></tr>{EMAIL_ROW}
           <tr><th scope="row">National Consumer Helpline</th><td>1915</td></tr>
         </tbody>

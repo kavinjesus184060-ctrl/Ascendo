@@ -7,7 +7,7 @@ UPDATED = "29 December 2026"
 UPDATED_ISO = "2026-12-29"  # sitemap date
 from business import CERT_READY, CERT_PATH
 CERT_LINK = f'<a href="{CERT_PATH}">Dark pattern self-audit certificate</a>' if CERT_READY else ""
-ASSET_V = "2026122905"  # bump this (and the ?v= in index.html) after changing css/ or js/ so phones load the new files
+ASSET_V = "2026123101"  # bump this (and the ?v= in index.html) after changing css/ or js/ so phones load the new files
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' "
            "fill='%230A0A0A'/%3E%3Cpath d='M20 6 L34 34 H27 L20 19.5 L13 34 H6 Z' fill='%23F2E8D5'/%3E%3Cpath d='M20 6 L24 14 H16 Z' fill='%23E8B04B'/%3E%3C/svg%3E")
@@ -130,7 +130,7 @@ def legal(*, path, eyebrow, h1, intro, sections, title, desc):
     <aside class="toc" aria-label="On this page"><p>On this page</p><ol>{toc}</ol></aside>
     <article class="prose">{secs}
       <div class="helpbox">
-        <p><strong>Questions?</strong> Message us on WhatsApp at <span data-wa-number>+91 70102 66975</span>. We reply Monday to Saturday, 10 AM – 7 PM.</p>
+        <p><strong>Questions?</strong> <a href="#" data-whatsapp="Hi ASCENDO! I have a question.">Message us on WhatsApp</a>. We reply Monday to Saturday, 10 AM – 7 PM.</p>
         <a class="btn btn--wa" href="#" data-whatsapp="Hi ASCENDO! I have a question.">{ICON["wa"]}<span>Chat on WhatsApp</span></a>
       </div>
     </article>

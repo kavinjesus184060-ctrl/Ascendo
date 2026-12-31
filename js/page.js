@@ -5,7 +5,6 @@
   const $$ = (s) => [...document.querySelectorAll(s)];
   const wa = `https://wa.me/${C.whatsappNumber}`;
   const ig = `https://instagram.com/${C.instagram}`;
-  const pretty = (n) => "+" + n.slice(0, 2) + " " + n.slice(2, 7) + " " + n.slice(7);
 
   $$("[data-whatsapp]").forEach((a) => {
     const msg = a.getAttribute("data-whatsapp");
@@ -13,7 +12,6 @@
     a.target = "_blank"; a.rel = "noopener";
   });
   $$("[data-instagram]").forEach((a) => { a.href = ig; a.target = "_blank"; a.rel = "noopener"; });
-  $$("[data-wa-number]").forEach((el) => (el.textContent = pretty(C.whatsappNumber || "")));
   $$("[data-ig-handle]").forEach((el) => (el.textContent = "@" + C.instagram));
   $$("[data-price]").forEach((el) => (el.textContent = "₹" + C.price));
   $$("[data-bundle]").forEach((el) => (el.textContent = "₹" + C.bundlePrice));
